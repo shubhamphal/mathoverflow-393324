@@ -513,7 +513,7 @@ theorem normal_zariskiClosure_conj_invariant {d : ℕ}
   let nMat : Matrix (Fin d) (Fin d) (MPol d) :=
     Matrix.of fun i j => MvPolynomial.C ((n : Matd d) i j)
   let Mpoly := Xmat * nMat * adjX; let _ := hNsub
-  let r : MPol d := ∑ m ∈ p.support, MvPolynomial.C (MvPolynomial.coeff m p) *
+  let r : MPol d := ∑ m ∈ p.support, MvPolynomial.C (p.coeff m) *
       detX ^ (p.totalDegree - m.sum fun _ e => e) *
       ∏ v ∈ m.support, (Mpoly v.1 v.2) ^ m v
   have hev : ∀ x : GLd d, MvPolynomial.eval (fun ij => x.val ij.1 ij.2) r =
@@ -548,7 +548,7 @@ theorem normal_zariskiClosure_conj_invariant {d : ℕ}
       · rw [Finset.prod_pow_eq_pow_sum]; rfl
       · refine Finset.prod_subset (Finset.subset_univ _) fun v _ hv => ?_
         rw [Finsupp.notMem_support_iff.mp hv, pow_zero]
-    change φ (MvPolynomial.C (MvPolynomial.coeff m p)) *
+    change φ (MvPolynomial.C (p.coeff m)) *
         φ detX ^ (p.totalDegree - m.sum fun _ e => e) *
         ∏ v ∈ m.support, φ (Mpoly v.1 v.2) ^ m v = _
     rw [eval_C, hdet, J5]
@@ -556,12 +556,12 @@ theorem normal_zariskiClosure_conj_invariant {d : ℕ}
         (x : Matd d).det ^ (m.sum fun _ e => e) =
         (x : Matd d).det ^ p.totalDegree := by
       rw [← pow_add, Nat.sub_add_cancel hdeg]
-    calc MvPolynomial.coeff m p * (x : Matd d).det ^ (p.totalDegree - m.sum fun _ e => e) *
+    calc p.coeff m * (x : Matd d).det ^ (p.totalDegree - m.sum fun _ e => e) *
           ((x : Matd d).det ^ (m.sum fun _ e => e) * ∏ v : Fin d × Fin d, ((x * n * x⁻¹ : GLd d) :
                 Matd d) v.1 v.2 ^ m v)
         = ((x : Matd d).det ^ (p.totalDegree - m.sum fun _ e => e) *
             (x : Matd d).det ^ (m.sum fun _ e => e)) *
-          (MvPolynomial.coeff m p * ∏ v : Fin d × Fin d, ((x * n * x⁻¹ : GLd d) :
+          (p.coeff m * ∏ v : Fin d × Fin d, ((x * n * x⁻¹ : GLd d) :
               Matd d) v.1 v.2 ^ m v) := by ring
       _ = _ := by rw [jgf]
   have jjj : ∀ γ ∈ (Γ : Set (GLd d)),
@@ -1114,7 +1114,7 @@ private theorem Qa {d : ℕ} (β : Fin d → ℝ) (q : MPol d) (g : Matd d)
         (diagonal (fun i => exp (r * β i)) * g) ij.1 ij.2) q = 0 := by
   let weight : ((Fin d × Fin d) →₀ ℕ) → ℝ := fun μ => μ.sum fun ij e => (e : ℝ) * β ij.1
   let termCoeff : ((Fin d × Fin d) →₀ ℕ) → ℝ := fun μ =>
-    MvPolynomial.coeff μ q * ∏ ij : Fin d × Fin d, (g ij.1 ij.2) ^ μ ij
+    q.coeff μ * ∏ ij : Fin d × Fin d, (g ij.1 ij.2) ^ μ ij
   have jcz : ∀ s : ℝ, MvPolynomial.eval (fun ij : Fin d × Fin d =>
         (diagonal (fun i => exp (s * β i)) * g) ij.1 ij.2) q =
       ∑ μ ∈ q.support, termCoeff μ * exp (s * weight μ) := by
