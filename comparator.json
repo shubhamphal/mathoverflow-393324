@@ -1,0 +1,22 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Mathoverflow393324.finite_frobNorm_ball",
+    "Mathoverflow393324.convergenceAbscissa_nonneg",
+    "Mathoverflow393324.discreteTopology_of_isZariskiDense",
+    "Mathoverflow393324.mathoverflow_393324_of_le_one",
+    "Mathoverflow393324.isZariskiDense_iff_subgroup_closure",
+    "Mathoverflow393324.normal_zariskiClosure_conj_invariant",
+    "Mathoverflow393324.frobNorm_inv_dim_two",
+    "Mathoverflow393324.dim_two_scalar_twist_poincareSeries_le",
+    "Mathoverflow393324.exists_counterexample_of_three_le",
+    "Mathoverflow393324.not_mathoverflow_393324"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

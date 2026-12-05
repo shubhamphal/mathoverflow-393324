@@ -1,0 +1,1664 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[expansion=false]{microtype}
+\usepackage[margin=1.0in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage[hidelinks,bookmarks=false]{hyperref}
+
+\raggedbottom
+\numberwithin{equation}{section}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\ub}{\_\penalty\exhyphenpenalty}
+\newcommand{\leandecl}[2]{\texttt{#1}~(\texttt{\#L#2})}
+
+\title[Poincar\'e Series of Proper Normal Subgroups in $\mathrm{GL}_d(\mathbb{R})$]{Poincar\'e Series of Proper Zariski-Closed Normal Subgroups in General Linear Groups}
+
+\author{Shubham Milind Phal}
+\author{Gemini (Google DeepMind)}
+
+\subjclass[2020]{Primary 20H20, 22E40, 37D35; Secondary 15A60, 20E05, 37C30}
+\keywords{Zariski density, Poincar\'e series, critical exponent, subsemigroup, general linear group, special linear group, Schottky group, Ruelle transfer operator, Birkhoff Hilbert metric, local central limit theorem, scalar character twist}
+
+\begin{document}
+
+\begin{abstract}
+For $d \ge 0$, a subset $S \subseteq \mathrm{GL}_d(\mathbb{R})$, and the Frobenius norm $\|g\|_F = (\sum_{i,j=1}^d g_{i,j}^2)^{1/2}$, consider the Poincar\'e series $\mathcal{P}_S(s) = \sum_{g \in S} \|g\|_F^{-s} \in [0,\infty]$, convergence set $\mathcal{C}(S) = \{s \in \mathbb{R} : \mathcal{P}_S(s) < \infty\}$, and abscissa $\delta(S) = \inf \mathcal{C}(S)$. Answering a question of Zestylemonzi in the negative, we construct for every $d \ge 3$ an explicit two-generator free discrete Zariski-dense subgroup $\Gamma < \mathrm{GL}_d(\mathbb{R})$ with $\mathcal{C}(\Gamma) \ne \varnothing$, $0 < \delta(\Gamma) < \infty$, and $\mathcal{P}_\Gamma(\delta(\Gamma)) = \infty$, whose normal subgroup $N = \Gamma \cap \mathrm{SL}_d(\mathbb{R})$ has $\Gamma/N \cong \mathbb{Z}$, is Zariski dense in $\mathrm{SL}_d(\mathbb{R})$ but not in $\mathrm{GL}_d(\mathbb{R})$, and satisfies $\mathcal{P}_N(\delta(\Gamma)) = \infty$. We twist a proximal Schottky group $\langle A_0, B_0 \rangle < \mathrm{SL}_d(\mathbb{R})$ with asymmetric trace-zero weights by $A_t = e^t A_0$, $B_t = e^t B_0$. Using Birkhoff Hilbert-metric contraction for a two-parameter Ruelle operator $\mathcal{L}_{s,u}$, we locate $\delta_* > 0$ and $u_* < 0$ with $\lambda(\delta_*,u_*) = 1 = \min_{u \in \mathbb{R}} \lambda(\delta_*,u)$ and $\delta(\Gamma_{t_*}) = \delta_*$ at $t_* = u_*/\delta_* < 0$, and prove a vanishing-drift local central limit theorem giving order $k^{-1/2}$ even-length slices on $N$. We also prove the affirmative case $d \le 1$, Zariski-closure invariance for subsemigroups and normal subgroups, and a $d = 2$ scalar-twist obstruction leaving $d = 2$ open.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Main Results}
+
+\subsection{The problem and historical context}
+
+Let $d \ge 0$ be an integer, and let $\mathrm{GL}_d(\mathbb{R})$ denote the group of invertible $d \times d$ real matrices, equipped with the Frobenius (Hilbert--Schmidt) norm
+
+\begin{equation}\label{eq:1}
+\|g\|_F = \left(\sum_{i = 1}^d \sum_{j = 1}^d g_{i, j}^2\right)^{1/2} \qquad (g \in \mathrm{GL}_d(\mathbb{R})).
+\end{equation}
+
+(Since any two norms on $\mathrm{M}_d(\mathbb{R})$ are comparable up to positive multiplicative constants depending only on $d$, the convergence or divergence of matrix-norm Poincar\'e series at any given real exponent is independent of the choice of matrix norm; we fix $\|g\|_F$ for concreteness.) For any subset $S \subseteq \mathrm{GL}_d(\mathbb{R})$ and any $s \in \mathbb{R}$, the associated \emph{Poincar\'e series} is
+
+\begin{equation}\label{eq:2}
+\mathcal{P}_S(s) = \sum_{g \in S} \|g\|_F^{-s} \in [0, \infty],
+\end{equation}
+
+with \emph{convergence set} and \emph{abscissa of convergence} (or \emph{critical exponent})
+
+\begin{equation}\label{eq:3}
+\mathcal{C}(S) = \{s \in \mathbb{R} : \mathcal{P}_S(s) < \infty\}, \qquad \delta(S) = \inf \mathcal{C}(S),
+\end{equation}
+
+where for subsets $E \subseteq \mathbb{R}$ that are empty or not bounded below we follow the convention $\inf E = 0$. Whenever $d \ge 1$ and $S$ is Zariski dense in $\mathrm{GL}_d(\mathbb{R})$ with $\mathcal{C}(S) \ne \varnothing$, every element of $\mathcal{C}(S)$ is strictly positive (Theorem~\ref{thm:1.2}(a)), so $\mathcal{C}(S)$ is nonempty and bounded below by $0$, and $\delta(S) \in [0, \infty)$ is its genuine greatest lower bound in $\mathbb{R}$. We say that a subset $S \subseteq \mathrm{GL}_d(\mathbb{R})$ is \emph{Zariski dense} in $\mathrm{GL}_d(\mathbb{R})$ if every polynomial $p \in \mathbb{R}[X_{i, j} : 1 \le i, j \le d]$ vanishing on the matrix entries of every $g \in S$ vanishes on the matrix entries of every $g \in \mathrm{GL}_d(\mathbb{R})$. Note that this coincides with Zariski density in the affine algebraic group $\mathrm{GL}_d(\mathbb{R}) = \{(X, T) \in \mathrm{M}_d(\mathbb{R}) \times \mathbb{R} : T \det(X) = 1\}$: if $q(X, T) \in \mathbb{R}[X_{i, j}, T]$ satisfies $q(g, \det(g)^{-1}) = 0$ for all $g \in S$, then choosing $m \ge \deg_T(q)$ makes $p(X) = \det(X)^m q(X, \det(X)^{-1})$ a polynomial in the matrix entries alone with the exact same vanishing locus in $\mathrm{GL}_d(\mathbb{R})$.
+
+On MathOverflow (question 393324, posed May 20, 2021 and revised July 9, 2021), Zestylemonzi~\cite{Zes21} asked the following question: let $\Gamma < \mathrm{GL}_d(\mathbb{R})$ be a Zariski-dense subgroup whose Poincar\'e series $\mathcal{P}_\Gamma(s)$ has a nonempty convergence set, has abscissa of convergence $\delta = \delta(\Gamma)$, and diverges at $s = \delta$, and let $N \subseteq \Gamma$ be a subsemigroup (automatically nonempty since $\mathcal{P}_\varnothing(\delta) = 0$) such that $\mathcal{P}_N(\delta) = \infty$; must $N$ be Zariski dense in $\mathrm{GL}_d(\mathbb{R})$. The question remained unanswered, generating a thread of ten comments by Benjamin Steinberg, Zestylemonzi, YCor, and rpotrie~\cite{Zes21}: Benjamin Steinberg and Zestylemonzi clarified the finiteness assumption $\mathcal{C}(\Gamma) \ne \varnothing$ (which forces discreteness of $\Gamma$) and the crucial hypothesis that $N$ diverges at the critical exponent $\delta(\Gamma)$ itself rather than being an arbitrary proper subsemigroup; YCor highlighted the precise meaning of Zariski density in $\mathrm{GL}_d(\mathbb{R})$ as an affine algebraic group (where $\mathrm{SL}_d(\mathbb{R})$ is a proper Zariski-closed subgroup cut out by $\det(X) - 1 = 0$) and noted the behavior in $\mathrm{GL}_1(\mathbb{R})$; and rpotrie contrasted the general reductive setting with the familiar case of normal subgroups of Zariski-dense subgroups in semisimple algebraic groups, to which Zestylemonzi responded by noting that even in the normal-subgroup setting the non-semisimple nature of $\mathrm{GL}_d(\mathbb{R})$ leaves the conclusion unclear.
+
+Indeed, when the ambient group $G$ is connected and \emph{simple} (such as $\mathrm{SL}_d(\mathbb{R})$ for $d \ge 2$), the Zariski closure of any nontrivial normal subgroup $N \trianglelefteq \Gamma$ of a Zariski-dense subgroup $\Gamma < G$ is normalized by $G$ and positive-dimensional (as soon as $N$ is infinite), hence equals $G$ automatically; more generally, Benoist~\cite{Ben97} proved fundamental rigidity theorems connecting the Zariski closure of discrete subsemigroups of reductive groups to their asymptotic limit cones and Jordan projections. From the counting viewpoint, the interaction between critical exponents and normal subgroups has a rich history in both rank one and higher rank. In rank one (and for Anosov flows), Brooks~\cite{Bro85}, Roblin~\cite{Rob05}, and Dougall and Sharp~\cite{DS16} characterized equality of critical exponents $\delta(N) = \delta(\Gamma)$ for normal subgroups $N \trianglelefteq \Gamma$ by coamenability of $\Gamma / N$. Finer still, divergence \emph{at} the critical exponent $\delta(\Gamma)$ distinguishes low-rank abelian quotients from high-rank ones: Rees~\cite{Ree81} proved that the Poincar\'e series of a $\mathbb{Z}^r$-cover of a convex cocompact hyperbolic manifold at the critical exponent of the base diverges for $r \in \{1, 2\}$ and converges for $r \ge 3$, reflecting the local central limit theorem with Gaussian decay $k^{-r/2}$ along homology classes developed for hyperbolic and Anosov systems via Ruelle transfer operators by Sharp~\cite{Sha93} and for convex projective and Anosov linear representations by Sambarino~\cite{Sam14}.
+
+In higher-rank semisimple Lie groups, Quint~\cite{Qui02} introduced the concave growth indicator $\psi_\Gamma$ on the Cartan subspace, showing how matrix-norm critical exponents are governed by the point of contact between $\psi_\Gamma$ and the level set of the norm functional, while Burger, Landesberg, Lee, and Oh~\cite{BLLO23} established a higher-rank Hopf--Tsuji--Sullivan dichotomy for directional Poincar\'e series and applications to normal subgroups of Anosov subgroups. Recently, Dey, Oh, and Tsouvalas~\cite{DOT26} studied directional growth indicators of coamenable normal subgroups in semisimple groups, exhibiting both rigidity phenomena and obstructions in restricted Cartan directions. In a connected semisimple group, none of those normal subgroups can refute Zestylemonzi's implication when the ambient simple factor is irreducible, because an infinite normal subgroup of a Zariski-dense subgroup is already Zariski dense in a simple group. By contrast, $\mathrm{GL}_d(\mathbb{R})$ splits up to a two-element intersection as $\mathbb{R}_{> 0} I_d \times \mathrm{SL}_d(\mathbb{R})$ (for odd $d$, directly as $\mathbb{R}^\times I_d \times \mathrm{SL}_d(\mathbb{R})$), so the unimodular kernel $N = \Gamma \cap \mathrm{SL}_d(\mathbb{R})$ is a proper Zariski-closed normal subgroup with abelian quotient. Yet for a naive product or untwisted extension of a subgroup $\Gamma_0 < \mathrm{SL}_d(\mathbb{R})$ by a central dilation $e^t I_d$ ($t \ne 0$), elements along the $\mathrm{SL}_d$-slice are strictly overshadowed or balanced in a way that depends delicately on the maximal-to-minimal singular-value asymmetry of $\Gamma_0$: in particular, for an inversion-symmetric norm profile (as forced automatically on $\mathrm{SL}_2(\mathbb{R})$ because the two singular values are $\sigma$ and $\sigma^{-1}$), the radial drift of any scalar character twist achieves its minimum growth rate at zero twist and \emph{strictly increases} the critical exponent whenever the twist is nontrivial (Theorem~\ref{thm:1.3}).
+
+\subsection{Statement of main results}
+
+Our main theorem shows that in every dimension $d \ge 3$, top-to-bottom Lyapunov asymmetry in $\mathrm{SL}_d(\mathbb{R})$ reverses this balance: an explicitly tuned negative scalar character twist on a rank-two free Schottky group aligns the unique minimum-pressure hyperplane of the Frobenius-norm Poincar\'e series of $\Gamma$ \emph{precisely} with the unimodular hyperplane $\det = 1$, producing simultaneous critical divergence $\mathcal{P}_N(\delta(\Gamma)) = \mathcal{P}_\Gamma(\delta(\Gamma)) = \infty$ on the proper Zariski-closed normal subgroup $N = \Gamma \cap \mathrm{SL}_d(\mathbb{R})$ and resolving Zestylemonzi's question~\cite{Zes21} in the negative.
+
+\begin{theorem}[Counterexamples in every dimension $d \ge 3$]\label{thm:1.1}
+For every integer $d \ge 3$, there exist subgroups $N \trianglelefteq \Gamma < \mathrm{GL}_d(\mathbb{R})$ satisfying simultaneously:
+
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em]
+
+\item $N$ is a normal subgroup of $\Gamma$ (in particular, a nonempty subsemigroup contained in $\Gamma$), with $N = \Gamma \cap \mathrm{SL}_d(\mathbb{R})$ and $\Gamma / N \cong \mathbb{Z}$;
+\item $\Gamma$ is freely generated by two matrices (so $\Gamma \cong F_2$) and is discrete in the subspace topology inherited from $\mathrm{GL}_d(\mathbb{R})$;
+\item $\Gamma$ is Zariski dense in $\mathrm{GL}_d(\mathbb{R})$;
+\item the convergence set $\mathcal{C}(\Gamma)$ is nonempty and the abscissa of convergence satisfies $0 < \delta(\Gamma) < \infty$;
+\item both $\Gamma$ and $N$ have divergent Poincar\'e series at $s = \delta(\Gamma)$,
+
+\begin{equation}\label{eq:4}
+\mathcal{P}_\Gamma(\delta(\Gamma)) = \infty \qquad \text{and} \qquad \mathcal{P}_N(\delta(\Gamma)) = \infty,
+\end{equation}
+
+whence $\delta(N) = \delta(\Gamma)$; and
+
+\item $\det(n) = 1$ for every $n \in N$, so $N$ is not Zariski dense in $\mathrm{GL}_d(\mathbb{R})$, whereas $N$ is Zariski dense in $\mathrm{SL}_d(\mathbb{R})$.
+
+\end{enumerate}
+
+In particular, taking $d = 3$ and viewing $N$ as a subsemigroup of $\Gamma$, the answer to Zestylemonzi's question~\cite{Zes21} is negative.
+
+\end{theorem}
+
+In fact, $\Gamma = \Gamma_{t_*}$ and $N$ are given by a completely explicit one-parameter family for each $d \ge 3$ (Definitions~\ref{def:3.1} and~\ref{def:3.5}), with small critical exponent $0 < \delta(\Gamma_{t_*}) < \mu_d^{-1}$ (for $d = 3$, $\delta(\Gamma_{t_*}) \approx 8.931962 \times 10^{-5}$ and $t_* \approx -3354.62$; see Table~\ref{tab:params}) and sharp polynomial-root slice asymptotics $\sum_{w \in W_{2 k}, \, \chi(w) = 0} \|g_{t_*}(w)\|_F^{-\delta(\Gamma_{t_*})} \asymp k^{-1/2}$ as $k \to \infty$ (Table~\ref{tab:slices}).
+
+To situate the threshold $d \ge 3$, we prove two complementary results in low and general dimensions. First, we establish the foundational discreteness and abscissa properties of Zariski-dense subgroups with $\mathcal{C}(\Gamma) \ne \varnothing$, resolve Zestylemonzi's question affirmatively for $d \le 1$ (without even requiring $N \subseteq \Gamma$ or $\mathcal{P}_\Gamma(\delta(\Gamma)) = \infty$), and record two algebraic invariance principles for Zariski closures of subsemigroups and normal subgroups.
+
+\begin{theorem}[General properties and affirmative answer for $d \le 1$]\label{thm:1.2}
+\leavevmode
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2.2em]
+
+\item For every $d \ge 1$ and every Zariski-dense subgroup $\Gamma < \mathrm{GL}_d(\mathbb{R})$, one has $\mathcal{C}(\Gamma) \subseteq (0, \infty)$ and $\delta(\Gamma) \ge 0$. If in addition $\mathcal{C}(\Gamma) \ne \varnothing$, then $\{g \in \Gamma : \|g\|_F \le R\}$ is finite for every $R \in \mathbb{R}$, and $\Gamma$ is discrete in $\mathrm{GL}_d(\mathbb{R})$.
+\item For $d \in \{0, 1\}$, let $\Gamma < \mathrm{GL}_d(\mathbb{R})$ be a Zariski-dense subgroup with $\mathcal{C}(\Gamma) \ne \varnothing$, and let $N \subseteq \mathrm{GL}_d(\mathbb{R})$ be any subsemigroup with $\mathcal{P}_N(\delta(\Gamma)) = \infty$. Then $N$ is Zariski dense in $\mathrm{GL}_d(\mathbb{R})$.
+\item For every $d \ge 0$ and every nonempty subsemigroup $N \subseteq \mathrm{GL}_d(\mathbb{R})$, $N$ is Zariski dense in $\mathrm{GL}_d(\mathbb{R})$ if and only if the subgroup $\langle N \rangle < \mathrm{GL}_d(\mathbb{R})$ generated by $N$ is Zariski dense in $\mathrm{GL}_d(\mathbb{R})$.
+\item For every $d \ge 0$, every Zariski-dense subgroup $\Gamma < \mathrm{GL}_d(\mathbb{R})$, and every normal subgroup $N \trianglelefteq \Gamma$, every polynomial $p \in \mathbb{R}[X_{i, j}]$ vanishing on $N$ satisfies $p(g n g^{-1}) = 0$ for all $g \in \mathrm{GL}_d(\mathbb{R})$ and all $n \in N$.
+
+\end{enumerate}
+
+\end{theorem}
+
+Note that Theorem~\ref{thm:1.2}(c) implies that a \emph{group} cannot admit a proper subsemigroup counterexample unless it already admits a proper \emph{subgroup} counterexample with the same Zariski closure, while Theorem~\ref{thm:1.2}(d) explains why any normal-subgroup counterexample $N \trianglelefteq \Gamma$ must have its Zariski closure cut out by a normal algebraic subgroup of $\mathrm{GL}_d(\mathbb{R})$ (such as $\mathrm{SL}_d(\mathbb{R})$).
+
+Second, in dimension $d = 2$ we prove that the scalar-character-twist mechanism fails unconditionally because of an exact Frobenius-norm inversion symmetry on $\mathrm{SL}_2^{\pm}(\mathbb{R}) = \{h \in \mathrm{GL}_2(\mathbb{R}) : |\det(h)| = 1\}$. For $t \in \mathbb{R}$ and $h \in \mathrm{GL}_d(\mathbb{R})$, write $e^t h \in \mathrm{GL}_d(\mathbb{R})$ for the scalar multiple $(e^t I_d) h$.
+
+\begin{theorem}[Dimension-two scalar-twist obstruction]\label{thm:1.3}
+\leavevmode
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2.2em]
+\item Every $h \in \mathrm{GL}_2(\mathbb{R})$ satisfies
+
+\begin{equation}\label{eq:5}
+\|h^{-1}\|_F = |\det(h)|^{-1} \|h\|_F.
+\end{equation}
+
+\end{enumerate}
+
+In particular, $\|h^{-1}\|_F = \|h\|_F$ whenever $|\det(h)| = 1$.
+
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2.2em]
+
+\item Let $\Gamma_0 < \mathrm{GL}_2(\mathbb{R})$ be any subgroup with $|\det(h)| = 1$ for all $h \in \Gamma_0$, let $\chi : \Gamma_0 \to (\mathbb{R}, +)$ be any group homomorphism, and let $t \in \mathbb{R}$ be such that the map $h \mapsto e^{t \chi(h)} h$ is injective on $\Gamma_0$, and set $\Gamma_t = \{e^{t \chi(h)} h : h \in \Gamma_0\}$. Then for every $s > 0$,
+
+\begin{equation}\label{eq:6}
+\mathcal{P}_{\Gamma_0}(s) \le \mathcal{P}_{\Gamma_t}(s).
+\end{equation}
+
+Consequently, if $\mathcal{C}(\Gamma_t) \ne \varnothing$ and $\Gamma_0$ is infinite, then $\delta(\Gamma_0) \le \delta(\Gamma_t)$.
+
+\end{enumerate}
+
+\end{theorem}
+
+\begin{remark}[The remaining case $d = 2$]\label{rem:1.4}
+Pairing each $h \in \Gamma_0$ with $h^{-1}$ via~\eqref{eq:5} transforms $\|e^{t \chi(h)} h\|_F^{-s} + \|e^{-t \chi(h)} h^{-1}\|_F^{-s}$ into $2 \cosh(s t \chi(h)) \|h\|_F^{-s}$. Since $\cosh(x) > 1$ for every $x \ne 0$, whenever $\Gamma_0 < \mathrm{SL}_2(\mathbb{R})$ is a Schottky group and $t \chi \not\equiv 0$, the strict convexity of the associated twisted pressure forces $\delta(\Gamma_t) > \delta(\Gamma_0) \ge \delta(\ker \chi)$, so the unimodular kernel $N = \ker \chi$ actually \emph{converges} at $s = \delta(\Gamma_t)$: $\mathcal{P}_N(\delta(\Gamma_t)) \le \mathcal{P}_{\Gamma_0}(\delta(\Gamma_t)) < \infty$. On the other hand, if $t = 0$, then $\Gamma_0 \subseteq \mathrm{SL}_2^{\pm}(\mathbb{R})$ is not Zariski dense in $\mathrm{GL}_2(\mathbb{R})$. Any proper Zariski-closed positive-dimensional normal algebraic subgroup of $\mathrm{GL}_2(\mathbb{R})$ is either central (one-dimensional, with critical exponent $0$ for discrete intersections) or lies between $\mathrm{SL}_2(\mathbb{R})$ and $\mathrm{SL}_2^{\pm}(\mathbb{R})$, so no scalar twist of a unimodular group produces a counterexample in $\mathrm{GL}_2(\mathbb{R})$. Whether Zestylemonzi's question has an affirmative answer for $d = 2$ (including for non-normal subsemigroups, such as semigroups sitting inside parabolic or solvable subgroups, or non-scalar deformations) remains an interesting open problem.
+
+\end{remark}
+
+\subsection{Mechanism of the construction and outline of the proof}
+
+To see how $d \ge 3$ breaks the inversion barrier~\eqref{eq:5}, take an integer vector $v = (v_0, \dots, v_{d - 1}) \in \mathbb{Z}^d$ with $\sum_{i = 0}^{d - 1} v_i = 0$ and strictly decreasing coordinates $v_0 > v_1 > \dots > v_{d - 1}$, and write $a_+ = v_0 > 0$ and $a_- = -v_{d - 1} > 0$. As soon as $d \ge 3$, we can distribute the negative weight across $d - 1 \ge 2$ coordinates so that $a_+ > a_-$; concretely, for $d = 3$ we set $v = (21, -9, -12)$, giving $a_+ = 21 > 12 = a_-$ (together with pairwise distinct differences $v_i - v_j$ for $i \ne j$ and strict top and bottom gaps $v_0 - v_1 = 30 \ge 3$, $v_1 - v_2 = 3 \ge 3$). Let $\mu_d = 100 d \ln(4 d)$, let $A_0 = \mathrm{diag}(e^{\mu_d v_0}, \dots, e^{\mu_d v_{d - 1}}) \in \mathrm{SL}_d(\mathbb{R})$, and let $B_0 = R_d A_0 R_d^{\mathsf{T}} \in \mathrm{SL}_d(\mathbb{R})$, where $R_d \in \mathrm{O}_d(\mathbb{R})$ is the signed Householder matrix obtained from $I_d - (2 / d) \mathbf{1} \mathbf{1}^{\mathsf{T}}$ by negating column $1$. The four alphabet letters $\mathcal{A} = \{a, a^{-1}, b, b^{-1}\}$ correspond to $A_0, A_0^{-1}, B_0, B_0^{-1}$, with top Lyapunov exponents $a(a) = a(b) = a_+$ and $a(a^{-1}) = a(b^{-1}) = a_-$.
+
+Now twist both generators by the same real scalar factor $e^t$: $A_t = e^t A_0$, $B_t = e^t B_0$, and $\Gamma_t = \langle A_t, B_t \rangle$. On the free group $F_2 = \langle a, b \rangle$, let $\chi : F_2 \to \mathbb{Z}$ be the word-sum homomorphism with $\chi(a) = \chi(b) = 1$ and $\chi(a^{-1}) = \chi(b^{-1}) = -1$. Then every reduced word $w = x_1 \dots x_n$ maps to $g_t(w) = e^{t \chi(w)} g_0(w)$ with $\det(g_t(w)) = e^{d t \chi(w)}$, so for $t \ne 0$ the unimodular normal subgroup $N = \Gamma_t \cap \mathrm{SL}_d(\mathbb{R})$ coincides with $\{g_0(w) : \chi(w) = 0\} = \ker \chi$ and is independent of $t$. Moreover, because every coupling $|\langle c_x, c_y \rangle|$ between non-inverse attracting unit eigenvectors equals $1$ (if $x = y$), $1 - 2 / d$, or $2 / d$, strong proximality implies
+
+\begin{equation}\label{eq:7}
+\ln \|g_t(w)\|_F = \mu_d \sum_{r = 1}^n a(x_r) + t \chi(w) + \sum_{r = 1}^{n - 1} \ln |\langle c_{x_r}, c_{x_{r + 1}} \rangle| + O(1).
+\end{equation}
+
+Up to the subleading transition couplings, weighting $g_t(w)$ by $\|g_t(w)\|_F^{-s}$ and setting $u = s t$ assigns weight $e^{-s \mu_d a_+ - u}$ to each positive letter $x \in \{a, b\}$ and weight $e^{-s \mu_d a_- + u}$ to each inverse letter $x \in \{a^{-1}, b^{-1}\}$. All four weights are simultaneously equalized to their common geometric mean $e^{-s \mu_d (a_+ + a_-) / 2}$ at the negative tilt
+
+\begin{equation}\label{eq:8}
+u = -\frac{s \mu_d (a_+ - a_-)}{2} < 0, \qquad \text{that is,} \qquad t = -\frac{\mu_d (a_+ - a_-)}{2} < 0.
+\end{equation}
+
+At $t = 0$, the positive generators $a, b$ carry exponent $\mu_d a_+$ while the inverse generators $a^{-1}, b^{-1}$ carry the strictly smaller exponent $\mu_d a_-$, so the untwisted Poincar\'e series is exponentially biased toward inverse-rich words ($\chi(w) < 0$). Shifting $t$ to $-\mu_d (a_+ - a_-) / 2 < 0$ symmetrically balances all four generators to the common effective log-norm $\mu_d (a_+ + a_-) / 2$ and strictly lowers the Perron--Frobenius eigenvalue $\lambda(s, u)$ below $\lambda(s, 0)$ (in dimension $d = 3$, at the resulting critical exponent $\delta_*$, from $\lambda(\delta_*, 0) \approx 1.086975$ down to $\lambda(\delta_*, u_*) = 1$ at $u_* \approx -0.299634$).
+
+Even more crucially, the balanced exponent $\mu_d (a_+ + a_-) / 2$ remains strictly positive (in fact $> 4 \mu_d$, since $(a_+ + a_-) / 2 \ge 11 \cdot 3^{d - 2} / 2 > 16$), so $\ln \|g_{t_*}(w)\|_F$ still grows linearly in the word length $n$ for \emph{every} reduced word $w$, guaranteeing $\mathcal{C}(\Gamma_{t_*}) = (\delta_*, \infty)$ with $\delta_* > 0$. Setting $t_* = u_* / \delta_* < 0$, where $(\delta_*, u_*)$ satisfies simultaneously
+
+\begin{equation}\label{eq:9}
+\lambda(\delta_*, u_*) = 1 \qquad \text{and} \qquad \lambda(\delta_*, u) \ge 1 \quad \text{for all } u \in \mathbb{R},
+\end{equation}
+
+has two decisive consequences:
+
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em]
+\item Because $\lambda(\delta_*, u_*) = 1$ with a positive eigenfunction $h_{\delta_*, u_*}$ controlling the full additive norm cocycle, the critical exponent of $\Gamma_{t_*}$ equals $\delta_*$ exactly.
+\item Because $u \mapsto \lambda(\delta_*, u)$ attains its global minimum at $u = u_*$, the normalized Markov transfer operator $\mathcal{M}_z$ associated with $\mathcal{L}_{\delta_*, u_* - z}$ has \emph{vanishing first-order drift} $\lambda'(0) = 0$ and \emph{strictly positive cohomological variance} $2 \sigma^2 = \lambda''(0) > 0$. Along the imaginary axis $z = i \theta$, we therefore have $\lambda(i \theta) = 1 - \sigma^2 \theta^2 + O(|\theta|^3)$ near $\theta = 0$ and strict exponential contraction on $\theta_1 \le |\theta| \le \pi / 2$ (since $\chi(x) \in \{-1, 1\}$ is odd for every letter, every word of even length $2 k$ has even character value $\chi(w) \in 2 \mathbb{Z}$, making $\theta \mapsto \mathcal{M}_{i \theta}^{2 k}$ periodic of period $\pi$ with no peripheral spectrum inside $[-\pi / 2, \pi / 2] \setminus \{0\}$). Integrating $\mathrm{Re}(\mathcal{M}_{i \theta}^{2 k} \mathbf{1})$ over $[-\pi / 2, \pi / 2]$ isolates the unimodular slice $\chi(w) = 0$ and yields
+\end{enumerate}
+
+\begin{equation}\label{eq:10}
+\sum_{w \in W_{2 k}, \, \chi(w) = 0} \|g_{t_*}(w)\|_F^{-\delta_*} \ge \frac{c}{\sqrt{k}} \qquad (k \ge K_*),
+\end{equation}
+
+for an explicit constant $c > 0$. Since the slices $W_{2 k}$ inject pairwise disjointly into $\Gamma_{t_*}$ and $\sum_{k \ge K_*} k^{-1/2} = \infty$, we obtain $\mathcal{P}_N(\delta_*) = \infty$, and a fortiori $\mathcal{P}_{\Gamma_{t_*}}(\delta_*) = \infty$.
+
+To make the entire argument unconditional and completely self-contained, we prove every ingredient directly without appealing to external black-box theorems on algebraic groups, thermodynamic formalism, or quasi-compactness (such as the Ionescu-Tulcea--Marinescu theorem):
+
+\begin{itemize}[leftmargin=1.8em]
+\item \textbf{Section 2} proves Theorem~\ref{thm:1.2} and Theorem~\ref{thm:1.3}.
+\item \textbf{Section 3} defines the weight vector $v_d$, the signed Householder matrix $R_d$, and the groups $N \trianglelefteq \Gamma_t$, and establishes Zariski density of $\Gamma_t$ in $\mathrm{GL}_d(\mathbb{R})$ for all $t \ne 0$ (and of $N$ in $\mathrm{SL}_d(\mathbb{R})$) directly from the Lie--Trotter and commutator product formulas, Vandermonde extraction of all root matrices $E_{i, j}$, and elementary-transvection generation of $\mathrm{SL}_d(\mathbb{R})$.
+\item \textbf{Section 4} develops the four-cap ping-pong geometry, uniform $1 / 4$-contraction of the projective branch maps, additive norm-cocycle comparison, freeness $\Gamma_t \cong F_2$, and equality $N = \{g_t(w) : \chi(w) = 0\}$.
+\item \textbf{Section 5} introduces the transfer operator $\mathcal{L}_{s, u}$, establishes strict log-Lipschitz cone invariance and Birkhoff Hilbert-metric contraction~\cite{Bir57} in two steps, constructs $(\lambda(s, u), h_{s, u})$, proves the explicit test-exponent asymmetry gap, locates a critical pair $(\delta_*, u_*)$ satisfying~\eqref{eq:9}, and proves $\delta(\Gamma_{t_*}) = \delta_*$.
+\item \textbf{Section 6} constructs the invariant probability functional $\ell$ and exponential spectral gap of $\mathcal{M}_0$ on complex Lipschitz functions directly from the cone contraction, proves the local perturbation expansion $\lambda(z) = 1 + \sigma^2 z^2 + O(|z|^3)$ with $\sigma^2 > 0$ via an explicit Neumann resolvent and Banach fixed point, establishes uniform exponential decay on $\theta_1 \le |\theta| \le \pi / 2$ via explicit phase cancellation, and executes a seven-interval Fourier estimate proving~\eqref{eq:10}, $\mathcal{P}_N(\delta_*) = \infty$, and Theorem~\ref{thm:1.1}.
+\item \textbf{Section 7} tabulates the explicit numerical invariants of the canonical counterexample family across dimensions $d \in \{3, 4, 5, 6, 8\}$ and the even-length slice convergence to the Gaussian constant at $d = 3$.
+\end{itemize}
+
+Every definition and exported theorem in this paper is formally verified in Lean~4 (toolchain 	exttt{v4.35.0-rc2} with Mathlib) in the companion module 	exttt{Mathoverflow393324.lean}, with zero 	exttt{sorry}, zero 	exttt{decide} or 	exttt{native\_decide}, and only the standard axioms 	exttt{propext}, 	exttt{Classical.choice}, and 	exttt{Quot.sound}; Table~
+ef{tab:lean} records the exact one-to-one correspondence between our definitions and theorems and the sixteen public declarations of 	exttt{Mathoverflow393324.lean} in ascending line order.
+
+\section{General Properties, Low Dimensions, and the Dimension-Two Obstruction}
+
+In this section we prove Theorem~\ref{thm:1.2} and Theorem~\ref{thm:1.3}.
+
+\subsection{Norm bounds, discreteness, and dimensions $d \le 1$}
+
+For any $M \in \mathrm{M}_d(\mathbb{R})$, write $\|M\|_F = (\sum_{i, j} M_{i, j}^2)^{1/2} \ge 0$. Clearly $|M_{i, j}| \le \|M\|_F$ for all $i, j$, and $\|M\|_F > 0$ whenever $M \ne 0$. In particular, for $d \ge 1$ and $g \in \mathrm{GL}_d(\mathbb{R})$, one has $g \ne 0$ (since $g g^{-1} = I_d$ has $(1, 1)$-entry $1$), so $\|g\|_F > 0$. By the Cauchy--Schwarz inequality,
+
+\[
+\|A B\|_F^2 = \sum_{i, k} \left(\sum_j A_{i, j} B_{j, k}\right)^2 \le \sum_{i, k} \left(\sum_j A_{i, j}^2\right) \left(\sum_j B_{j, k}^2\right) = \|A\|_F^2 \|B\|_F^2,
+\]
+
+so $\|A B\|_F \le \|A\|_F \|B\|_F$, while $\|I_d\|_F = \sqrt{d}$. For $d \ge 1$ and $g \in \mathrm{GL}_d(\mathbb{R})$, this gives $1 \le \sqrt{d} = \|g g^{-1}\|_F \le \|g\|_F \|g^{-1}\|_F$, hence
+
+\begin{equation}\label{eq:11}
+\max(\|g\|_F, \|g^{-1}\|_F) \ge 1.
+\end{equation}
+
+\begin{lemma}\label{lem:2.1}
+If $d \ge 1$ and $S \subseteq \mathrm{GL}_d(\mathbb{R})$ is Zariski dense, then $S$ is infinite.
+\end{lemma}
+
+\begin{proof}
+Suppose for contradiction that $S$ is finite, and form the polynomial $p(X) = \prod_{h \in S} (X_{1, 1} - h_{1, 1}) \in \mathbb{R}[X_{i, j}]$. Clearly $p(g) = 0$ for every $g \in S$. Choose a real number $c > \max(\{1\} \cup \{|h_{1, 1}| : h \in S\})$; then $c I_d \in \mathrm{GL}_d(\mathbb{R})$ satisfies $p(c I_d) = \prod_{h \in S} (c - h_{1, 1}) \ne 0$, contradicting Zariski density of $S$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:1.2}(a)]
+Let $d \ge 1$ and let $\Gamma < \mathrm{GL}_d(\mathbb{R})$ be Zariski dense. We first show that every $s \in \mathcal{C}(\Gamma)$ satisfies $s > 0$. Suppose $s \le 0$ and $\mathcal{P}_\Gamma(s) < \infty$. Consider the subset $\Gamma_{\ge 1} = \{g \in \Gamma : \|g\|_F \ge 1\}$. For every $g \in \Gamma_{\ge 1}$, $-s \ge 0$ implies $\|g\|_F^{-s} \ge 1$, so $\mathcal{P}_\Gamma(s) \ge |\Gamma_{\ge 1}|$ forces $\Gamma_{\ge 1}$ to be finite. By~\eqref{eq:11}, every $g \in \Gamma$ satisfies $g \in \Gamma_{\ge 1}$ or $g^{-1} \in \Gamma_{\ge 1}$, so $\Gamma \subseteq \Gamma_{\ge 1} \cup \Gamma_{\ge 1}^{-1}$ is finite, contradicting Lemma~\ref{lem:2.1}. Hence $\mathcal{C}(\Gamma) \subseteq (0, \infty)$. If $\mathcal{C}(\Gamma)$ is empty then $\delta(\Gamma) = 0$ by convention; if $\mathcal{C}(\Gamma)$ is nonempty then $0$ is a lower bound for $\mathcal{C}(\Gamma)$, so $\delta(\Gamma) = \inf \mathcal{C}(\Gamma) \ge 0$.
+
+Assume now that there exists $s_0 \in \mathcal{C}(\Gamma)$, so $s_0 > 0$ and $\mathcal{P}_\Gamma(s_0) < \infty$. Fix $R \in \mathbb{R}$ and set $B_R = \{g \in \Gamma : \|g\|_F \le R\}$. If $R \le 0$, then $B_R = \varnothing$ since $\|g\|_F > 0$ for all $g \in \Gamma$. If $R > 0$, then every $g \in B_R$ satisfies $0 < \|g\|_F \le R$ and hence $\|g\|_F^{-s_0} \ge R^{-s_0} > 0$, giving $R^{-s_0} |B_R| \le \mathcal{P}_\Gamma(s_0) < \infty$, so $B_R$ is finite.
+
+Finally, to verify that $\Gamma$ carries the discrete topology, since $\Gamma$ is a topological group it suffices to isolate the identity $I_d$. The set $B = \{g \in \Gamma : \|g\|_F \le \sqrt{d} + 1\}$ is finite, and $U = \{g \in \mathrm{GL}_d(\mathbb{R}) : \|g\|_F < \sqrt{d} + 1\} \setminus (B \setminus \{I_d\})$ is open in $\mathrm{GL}_d(\mathbb{R})$ (by continuity of $\|\cdot\|_F$ and finiteness of $B \setminus \{I_d\}$) and satisfies $U \cap \Gamma = \{I_d\}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:1.2}(b)]
+Since $d \le 1$, either $d = 0$ or $d = 1$.
+
+If $d = 0$, then $\mathrm{GL}_0(\mathbb{R})$ is a singleton $\{g_0\}$ and the index set $\mathrm{Fin}(0) \times \mathrm{Fin}(0)$ is empty. Since $\mathcal{P}_N(\delta(\Gamma)) = \infty \ne 0$, the set $N$ is nonempty, so $g_0 \in N$ and every polynomial vanishing on $N$ trivially vanishes on $\mathrm{GL}_0(\mathbb{R})$.
+
+Now let $d = 1$, identifying $\mathrm{GL}_1(\mathbb{R})$ with $\mathbb{R}^\times$ via $g \mapsto g_{1, 1}$, under which $\|g\|_F = |g_{1, 1}|$ and $\mathbb{R}[X_{1, 1}] \cong \mathbb{R}[X]$ is the univariate polynomial ring. If a polynomial $p \in \mathbb{R}[X]$ vanishes on an infinite subset of $\mathbb{R}^\times$, then $p = 0$ because a nonzero polynomial over a field has only finitely many roots; hence a subset of $\mathrm{GL}_1(\mathbb{R})$ is Zariski dense if and only if it is infinite. Thus it suffices to show that $N$ is infinite, which follows immediately from $\mathcal{P}_N(\delta(\Gamma)) = \infty$, since a finite sum of finite real numbers $|g_{1, 1}|^{-\delta(\Gamma)}$ is finite. (In fact, the hypotheses are also vacuously satisfied for subgroups in $d = 1$: any infinite discrete subgroup of $\mathbb{R}^\times$ contains elements with $|g_{1, 1}| = \rho^{-m} < 1$ for some $\rho > 1$ and all $m \ge 1$, giving $\sum_{m = 1}^\infty \rho^{m s} = \infty$ for every $s > 0$; deducing $|N| = \infty$ directly from $\mathcal{P}_N(\delta(\Gamma)) = \infty$ applies equally even if $\Gamma$ were replaced by a Zariski-dense subsemigroup such as $\{2^m : m \ge 0\}$ with $\delta = 0$.)
+\end{proof}
+
+\subsection{Zariski-closure invariance for subsemigroups and normal subgroups}
+
+For any $g \in \mathrm{GL}_d(\mathbb{R})$, define the algebra endomorphism $L_g : \mathbb{R}[X_{i, j}] \to \mathbb{R}[X_{i, j}]$ sending each indeterminate $X_{i, j}$ to $\sum_{k = 1}^d g_{i, k} X_{k, j}$. Evaluation satisfies $(L_g p)(x) = p(g x)$ for all $x \in \mathrm{GL}_d(\mathbb{R})$, and matrix associativity gives $L_g \circ L_h = L_{g h}$ and $L_{I_d} = \mathrm{id}$ (checked on generators $X_{i, j}$). Moreover, for every integer $D \ge 0$, the finite-dimensional real subspace
+
+\begin{equation}\label{eq:12}
+V_D = \{q \in \mathbb{R}[X_{i, j}] : \deg(q) \le D\}
+\end{equation}
+
+(where $\deg$ denotes total degree, bounded in finite dimension by $\dim_{\mathbb{R}} V_D \le \binom{D + d^2}{d^2} < \infty$) is mapped into itself by $L_g$, because each $L_g(X_{i, j})$ is homogeneous of degree $1$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:1.2}(c)]
+Since $N \subseteq \langle N \rangle$, Zariski density of $N$ trivially implies Zariski density of $\langle N \rangle$. Conversely, suppose $\langle N \rangle$ is Zariski dense, and let $p \in \mathbb{R}[X_{i, j}]$ vanish on $N$. Set
+
+\[
+I_N = \{q \in \mathbb{R}[X_{i, j}] : q(x) = 0 \text{ for all } x \in N\}.
+\]
+
+For every $a \in N$ and $q \in I_N$, semigroup closure $a x \in N$ ($x \in N$) gives $(L_a q)(x) = q(a x) = 0$, so $L_a(I_N) \subseteq I_N$. Fix any $D \ge \deg(p)$ and consider the finite-dimensional subspace $W = I_N \cap V_D \subseteq V_D$. For every $a \in N$, the restriction $L_a|_W : W \to W$ is a linear map that is injective because $L_{a^{-1}} \circ L_a = L_{I_d} = \mathrm{id}$. Since $\dim_{\mathbb{R}} W < \infty$, every injective linear endomorphism of $W$ is surjective; thus for every $w \in W$ there exists $w' \in W$ with $L_a(w') = w$, whence $L_{a^{-1}}(w) = L_{a^{-1}}(L_a(w')) = w' \in W$.
+
+Consequently, the subset $H = \{g \in \mathrm{GL}_d(\mathbb{R}) : L_g(W) = W\}$ is a subgroup of $\mathrm{GL}_d(\mathbb{R})$ containing $N$, hence $\langle N \rangle \subseteq H$. Pick an element $a_0 \in N$ (using $N \ne \varnothing$). For any $g \in \langle N \rangle$, since $p \in W$ and $g a_0^{-1} \in \langle N \rangle \subseteq H$, we have $L_{g a_0^{-1}}(p) \in W \subseteq I_N$. Evaluating at $a_0 \in N$ yields
+
+\[
+p(g) = p((g a_0^{-1}) a_0) = (L_{g a_0^{-1}} p)(a_0) = 0.
+\]
+
+Thus $p$ vanishes on $\langle N \rangle$, and by Zariski density of $\langle N \rangle$ it vanishes on all of $\mathrm{GL}_d(\mathbb{R})$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:1.2}(d)]
+Let $p \in \mathbb{R}[X_{i, j}]$ vanish on $N$, and fix $n \in N$. For $g \in \mathrm{GL}_d(\mathbb{R})$, recall the classical adjugate identity $g^{-1} = \det(g)^{-1} \mathrm{adj}(g)$, where each entry $\mathrm{adj}(g)_{k, j} = (-1)^{j + k} \det(g^{(j, k)})$ is a polynomial function of the matrix entries of $g$. Let $D = \deg(p)$ and write $p(X) = \sum_{\alpha} c_\alpha \prod_{i, j} X_{i, j}^{\alpha_{i, j}}$, where each multi-index $\alpha$ has total weight $|\alpha| = \sum_{i, j} \alpha_{i, j} \le D$. Define $q \in \mathbb{R}[X_{i, j}]$ by
+
+\begin{equation}\label{eq:13}
+q(X) = \sum_{\alpha} c_\alpha \det(X)^{D - |\alpha|} \prod_{i, j} (X n \, \mathrm{adj}(X))_{i, j}^{\alpha_{i, j}}.
+\end{equation}
+
+For every $g \in \mathrm{GL}_d(\mathbb{R})$, substituting $g n \, \mathrm{adj}(g) = \det(g) (g n g^{-1})$ converts each term of~\eqref{eq:13} into $c_\alpha \det(g)^D \prod_{i, j} (g n g^{-1})_{i, j}^{\alpha_{i, j}}$, yielding the identity
+
+\begin{equation}\label{eq:14}
+q(g) = \det(g)^D p(g n g^{-1}) \qquad (g \in \mathrm{GL}_d(\mathbb{R})).
+\end{equation}
+
+For every $\gamma \in \Gamma$, normality of $N$ in $\Gamma$ gives $\gamma n \gamma^{-1} \in N$, so $p(\gamma n \gamma^{-1}) = 0$ and thus $q(\gamma) = 0$. Since $\Gamma$ is Zariski dense in $\mathrm{GL}_d(\mathbb{R})$, we obtain $q(g) = 0$ for every $g \in \mathrm{GL}_d(\mathbb{R})$. Because $\det(g) \ne 0$, dividing~\eqref{eq:14} by $\det(g)^D$ gives $p(g n g^{-1}) = 0$.
+\end{proof}
+
+\subsection{The two-dimensional inversion symmetry and scalar-twist obstruction}
+
+\begin{proof}[Proof of Theorem~\ref{thm:1.3}]
+(a) Write $h = \begin{pmatrix} a & b \\ c & e \end{pmatrix} \in \mathrm{GL}_2(\mathbb{R})$, with $\Delta = \det(h) = a e - b c \ne 0$. Directly checking multiplication verifies that
+
+\[
+h^{-1} = \Delta^{-1} \begin{pmatrix} e & -b \\ -c & a \end{pmatrix}.
+\]
+
+Summing the squares of the four entries gives
+
+\[
+\|h^{-1}\|_F^2 = \Delta^{-2} (e^2 + (-b)^2 + (-c)^2 + a^2) = \Delta^{-2} \|h\|_F^2.
+\]
+
+Taking nonnegative square roots yields $\|h^{-1}\|_F = |\Delta|^{-1} \|h\|_F$.
+
+(b) For every $h \in \Gamma_0$ and $r \in \mathbb{R}$, homogeneity of the Frobenius norm gives $\|e^r h\|_F = e^r \|h\|_F$. Write $\Phi(h) = e^{t \chi(h)} h$, which by hypothesis yields a bijection $\Phi : \Gamma_0 \to \Gamma_t$. Thus
+
+\[
+\mathcal{P}_{\Gamma_t}(s) = \sum_{h \in \Gamma_0} \|e^{t \chi(h)} h\|_F^{-s} = \sum_{h \in \Gamma_0} e^{-s t \chi(h)} \|h\|_F^{-s}.
+\]
+
+Because $h \mapsto h^{-1}$ is a bijection of $\Gamma_0$ onto itself, reindexing the same series in $[0, \infty]$ and using $\chi(h^{-1}) = -\chi(h)$ together with $\|h^{-1}\|_F = |\det(h)|^{-1} \|h\|_F = \|h\|_F$ from (a) and $|\det(h)| = 1$ gives
+
+\[
+\mathcal{P}_{\Gamma_t}(s) = \sum_{h \in \Gamma_0} e^{s t \chi(h)} \|h^{-1}\|_F^{-s} = \sum_{h \in \Gamma_0} e^{s t \chi(h)} \|h\|_F^{-s}.
+\]
+
+Adding the two identities in $[0, \infty]$ and applying the inequality of arithmetic and geometric means $e^{-x} + e^x = 2 + (e^{x / 2} - e^{-x / 2})^2 \ge 2$ termwise (with $\|h\|_F^{-s} > 0$) yields
+
+\[
+2 \mathcal{P}_{\Gamma_t}(s) = \sum_{h \in \Gamma_0} (e^{-s t \chi(h)} + e^{s t \chi(h)}) \|h\|_F^{-s} \ge \sum_{h \in \Gamma_0} 2 \|h\|_F^{-s} = 2 \mathcal{P}_{\Gamma_0}(s).
+\]
+
+Cancelling the positive factor $2$ in $[0, \infty]$ proves~\eqref{eq:6}. If $s \in \mathcal{C}(\Gamma_t)$ and $\Gamma_0$ is infinite, then $\Gamma_t$ is infinite and the same argument as in Theorem~\ref{thm:1.2}(a) forces $s > 0$, so $s \in \mathcal{C}(\Gamma_0)$; hence $\mathcal{C}(\Gamma_t) \subseteq \mathcal{C}(\Gamma_0)$ and $\delta(\Gamma_0) \le \delta(\Gamma_t)$.
+\end{proof}
+
+\section{The Asymmetric Schottky Family and Zariski Density}
+
+Throughout Sections 3--6, fix an integer $d \ge 3$ and index coordinates in $\mathbb{R}^d$ and $\mathrm{M}_d(\mathbb{R})$ by $\{0, 1, \dots, d - 1\}$.
+
+\subsection{The weight vector and the signed Householder matrix}
+
+\begin{definition}[Weight vector and signed Householder rotation]\label{def:3.1}
+Define $v_d : \{0, \dots, d - 1\} \to \mathbb{Z}$ by
+
+\begin{equation}\label{eq:15}
+v_d(i) = \begin{cases}
+7 \cdot 3^{d - 2} + \sum_{k = 0}^{d - 4} 3^k & \text{if } i = 0, \\
+-3^{i - 1} & \text{if } 1 \le i \le d - 3, \\
+-3 \cdot 3^{d - 2} & \text{if } i = d - 2, \\
+-4 \cdot 3^{d - 2} & \text{if } i = d - 1,
+\end{cases}
+\end{equation}
+
+with the empty sum equal to $0$ when $d = 3$ (so $v_3 = (21, -9, -12)$ and $v_4 = (64, -1, -27, -36)$). Write $a_+ = v_d(0)$ and $a_- = -v_d(d - 1) = 4 \cdot 3^{d - 2}$. Define the symmetric Householder reflection $H_d \in \mathrm{M}_d(\mathbb{R})$ and the signed Householder matrix $R_d \in \mathrm{M}_d(\mathbb{R})$ by
+
+\begin{equation}\label{eq:16}
+(H_d)_{i, j} = \delta_{i, j} - \frac{2}{d}, \qquad (R_d)_{i, j} = (H_d)_{i, j} \cdot \varepsilon_j, \qquad \varepsilon_j = \begin{cases} -1 & \text{if } j = 1, \\ 1 & \text{if } j \ne 1. \end{cases}
+\end{equation}
+
+(Here $R_d$ has determinant $+1$ since $\det(H_d) = -1$ and negating column $1$ flips the sign; in our proofs only the orthogonality $R_d R_d^{\mathsf{T}} = R_d^{\mathsf{T}} R_d = I_d$ is needed, since $\det(R_d A R_d^{\mathsf{T}}) = \det(A)$ for every $R_d \in \mathrm{O}_d(\mathbb{R})$.)
+
+\end{definition}
+
+\begin{lemma}[Arithmetic properties of $v_d$]\label{lem:3.2}
+For every $d \ge 3$, the vector $v_d$ satisfies:
+
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em]
+
+\item $\sum_{i = 0}^{d - 1} v_d(i) = 0$ (trace zero);
+\item $v_d$ is strictly decreasing: $v_d(0) > v_d(1) > \dots > v_d(d - 1)$;
+\item uniform top and bottom gaps: $v_d(0) - v_d(i) \ge 3$ for all $i \ne 0$, and $v_d(i) - v_d(d - 1) \ge 3$ for all $i \ne d - 1$;
+\item nonvanishing pairwise sums: $v_d(i) + v_d(j) \ne 0$ for all $i \ne j$; and
+\item injective directed differences: if $i_1 \ne j_1$, $i_2 \ne j_2$, and $v_d(i_1) - v_d(j_1) = v_d(i_2) - v_d(j_2)$, then $(i_1, j_1) = (i_2, j_2)$.
+
+\end{enumerate}
+
+\end{lemma}
+
+\begin{proof}
+Observe first the geometric-sum identity $2 \sum_{k = 0}^{r - 1} 3^k = 3^r - 1$, which implies $\sum_{k = 0}^{r - 1} 3^k < 3^r$ for every $r \ge 0$; in particular, $0 \le S_d = \sum_{k = 0}^{d - 4} 3^k < 3^{d - 3} < 3^{d - 2}$.
+
+(1) Summing over $i \in \{0, \dots, d - 1\}$ gives
+
+\[
+\sum_{i = 0}^{d - 1} v_d(i) = \left(7 \cdot 3^{d - 2} + \sum_{k = 0}^{d - 4} 3^k\right) - \sum_{i = 1}^{d - 3} 3^{i - 1} - 3 \cdot 3^{d - 2} - 4 \cdot 3^{d - 2} = 0.
+\]
+
+(2) Since $v_d(0) \ge 7 \cdot 3^{d - 2} > 0 > v_d(i)$ for all $i \ge 1$, for $1 \le i < j \le d - 3$ we have $-3^{i - 1} > -3^{j - 1}$, for $1 \le i \le d - 3$ we have $3^{i - 1} \le 3^{d - 4} < 3 \cdot 3^{d - 2}$ so $v_d(i) > v_d(d - 2)$, and finally $v_d(d - 2) = -3 \cdot 3^{d - 2} > -4 \cdot 3^{d - 2} = v_d(d - 1)$.
+
+(3) Since $3^{d - 2} \ge 3$, for every $i \ne 0$ we have $v_d(0) - v_d(i) > 7 \cdot 3^{d - 2} \ge 21 \ge 3$, and for every $i \ne d - 1$ we have $v_d(i) - v_d(d - 1) \ge v_d(d - 2) - v_d(d - 1) = 3^{d - 2} \ge 3$.
+
+(4) Let $i \ne j$. If neither index is $0$, then $v_d(i) < 0$ and $v_d(j) < 0$, so $v_d(i) + v_d(j) < 0$. If $i = 0$ and $j \ge 1$, then $v_d(j) \ge -4 \cdot 3^{d - 2}$, so $v_d(0) + v_d(j) \ge 3 \cdot 3^{d - 2} > 0$. By symmetry the same holds if $j = 0$.
+
+(5) Suppose $v_d(i_1) - v_d(j_1) = v_d(i_2) - v_d(j_2)$ with $i_1 \ne j_1$ and $i_2 \ne j_2$. By strict monotonicity (2), the two sides have the same sign, so exchanging $(i_1, j_1) \leftrightarrow (j_1, i_1)$ and $(i_2, j_2) \leftrightarrow (j_2, i_2)$ simultaneously (negating both differences) reduces to the case $i_1 < j_1$ and $i_2 < j_2$, where both differences are strictly positive. Set $M = 3^{d - 2}$. We compare the ranges of $v_d(i) - v_d(j)$ across the five structural types of pairs $i < j$:
+
+\begin{itemize}[leftmargin=1.8em]
+\item \emph{Type I ($i = 0$):} $v_d(0) - v_d(j) > 7 M$, because $v_d(0) \ge 7 M$ and $v_d(j) < 0$.
+\item \emph{Type II ($1 \le i \le d - 3$, $j = d - 1$):} $v_d(i) - v_d(d - 1) = 4 M - 3^{i - 1} \in (3 M, 4 M)$, since $1 \le 3^{i - 1} \le 3^{d - 4} < M$.
+\item \emph{Type III ($1 \le i \le d - 3$, $j = d - 2$):} $v_d(i) - v_d(d - 2) = 3 M - 3^{i - 1} \in (2 M, 3 M)$.
+\item \emph{Type IV ($i = d - 2$, $j = d - 1$):} $v_d(d - 2) - v_d(d - 1) = M$.
+\item \emph{Type V ($1 \le i < j \le d - 3$):} $v_d(i) - v_d(j) = 3^{j - 1} - 3^{i - 1} < 3^{d - 4} < M$.
+\end{itemize}
+
+These five intervals $(7 M, \infty)$, $(3 M, 4 M)$, $(2 M, 3 M)$, $\{M\}$, and $(0, M)$ are pairwise disjoint, so $(i_1, j_1)$ and $(i_2, j_2)$ belong to the same type. Within Types I, II, and III, one coordinate is fixed and the other is uniquely determined by strict monotonicity (2); Type IV is a singleton; and within Type V, if $3^{j_1 - 1} - 3^{i_1 - 1} = 3^{j_2 - 1} - 3^{i_2 - 1}$ with $1 \le i_r < j_r$, then $j_1 = j_2$ because if say $j_1 < j_2$ then $3^{j_1 - 1} - 3^{i_1 - 1} < 3^{j_1 - 1} \le 3^{j_2 - 2} < 2 \cdot 3^{j_2 - 2} \le 3^{j_2 - 1} - 3^{i_2 - 1}$, and cancelling $3^{j_1 - 1}$ then gives $3^{i_1 - 1} = 3^{i_2 - 1}$, hence $i_1 = i_2$.
+\end{proof}
+
+\begin{lemma}[Orthogonality and off-diagonal nondegeneracy of $R_d$]\label{lem:3.3}
+For every $d \ge 3$, $H_d^{\mathsf{T}} = H_d$, $H_d^2 = I_d$, and $R_d R_d^{\mathsf{T}} = R_d^{\mathsf{T}} R_d = I_d$. Moreover, for any vector $w : \{0, \dots, d - 1\} \to \mathbb{R}$ and any $i \ne j$,
+
+\begin{equation}\label{eq:17}
+(R_d \, \mathrm{diag}(w) \, R_d^{\mathsf{T}})_{i, j} = -\frac{2}{d} (w(i) + w(j)) + \frac{4}{d^2} \sum_{k = 0}^{d - 1} w(k).
+\end{equation}
+
+In particular, for $w = v_d$ and every $i \ne j$, $(R_d \, \mathrm{diag}(v_d) \, R_d^{\mathsf{T}})_{i, j} = -(2 / d)(v_d(i) + v_d(j)) \ne 0$.
+
+\end{lemma}
+
+\begin{proof}
+Symmetry of $H_d$ is immediate, and for any $i, j$,
+
+\[
+(H_d^2)_{i, j} = \sum_{k = 0}^{d - 1} \left(\delta_{i, k} - \frac{2}{d}\right) \left(\delta_{k, j} - \frac{2}{d}\right) = \delta_{i, j} - \frac{2}{d} - \frac{2}{d} + d \cdot \frac{4}{d^2} = \delta_{i, j}.
+\]
+
+Since $\varepsilon_k^2 = 1$ for every $k$, we have $(R_d R_d^{\mathsf{T}})_{i, j} = \sum_k (H_d)_{i, k} \varepsilon_k^2 (H_d)_{j, k} = (H_d^2)_{i, j} = \delta_{i, j}$, and hence also $R_d^{\mathsf{T}} R_d = I_d$ (or directly $(R_d^{\mathsf{T}} R_d)_{i, j} = \varepsilon_i \varepsilon_j (H_d^2)_{i, j} = \delta_{i, j}$). Likewise, because $\varepsilon_k^2 = 1$, for $i \ne j$,
+
+\[
+(R_d \, \mathrm{diag}(w) \, R_d^{\mathsf{T}})_{i, j} = \sum_{k = 0}^{d - 1} \left(\delta_{i, k} - \frac{2}{d}\right) w(k) \left(\delta_{j, k} - \frac{2}{d}\right) = -\frac{2}{d} w(i) - \frac{2}{d} w(j) + \frac{4}{d^2} \sum_{k = 0}^{d - 1} w(k),
+\]
+
+since $\delta_{i, k} \delta_{j, k} = 0$ when $i \ne j$. Substituting $w = v_d$ and invoking parts (1) and (4) of Lemma~\ref{lem:3.2} gives $(R_d \, \mathrm{diag}(v_d) \, R_d^{\mathsf{T}})_{i, j} = -(2 / d)(v_d(i) + v_d(j)) \ne 0$.
+\end{proof}
+
+\begin{remark}\label{rem:3.4}
+Notice that~\eqref{eq:17} collapses $R_d \, \mathrm{diag}(w) \, R_d^{\mathsf{T}}$ to $H_d \, \mathrm{diag}(w) \, H_d$ regardless of the column signs $\varepsilon_k \in \{-1, 1\}$, and shows why Lemma~\ref{lem:3.2}(4) ($v_d(i) + v_d(j) \ne 0$ for all $i \ne j$) is essential: every single off-diagonal entry of $Y_0 = R_d \, \mathrm{diag}(v_d) \, R_d^{\mathsf{T}}$ is nonzero simultaneously.
+\end{remark}
+
+\begin{definition}[The twisted Schottky family $\Gamma_t$ and its unimodular kernel $N$]\label{def:3.5}
+Set
+
+\begin{equation}\label{eq:18}
+\mu_d = 100 d \ln(4 d) > 0, \qquad A_0 = \mathrm{diag}(e^{\mu_d v_d(0)}, \dots, e^{\mu_d v_d(d - 1)}), \qquad B_0 = R_d A_0 R_d^{\mathsf{T}}.
+\end{equation}
+
+By Lemma~\ref{lem:3.2}(1) and Lemma~\ref{lem:3.3}, $\det(A_0) = \exp(\mu_d \sum_{i = 0}^{d - 1} v_d(i)) = 1$ and hence $\det(B_0) = \det(R_d R_d^{\mathsf{T}}) \det(A_0) = 1$, giving $A_0, B_0 \in \mathrm{SL}_d(\mathbb{R})$. For each $t \in \mathbb{R}$, set
+
+\begin{equation}\label{eq:19}
+A_t = e^t A_0 \in \mathrm{GL}_d(\mathbb{R}), \qquad B_t = e^t B_0 \in \mathrm{GL}_d(\mathbb{R}),
+\end{equation}
+
+let $\Gamma_t = \langle A_t, B_t \rangle < \mathrm{GL}_d(\mathbb{R})$ be the subgroup generated by $\{A_t, B_t\}$, and define the unimodular normal subgroup
+
+\begin{equation}\label{eq:20}
+N_t = \{g \in \Gamma_t : \det(g) = 1\} = \Gamma_t \cap \mathrm{SL}_d(\mathbb{R}) \trianglelefteq \Gamma_t.
+\end{equation}
+
+(We verify in Section 4 that for all $t \ne 0$, $N_t$ consists of the exact same unimodular matrices $\{g_0(w) : \chi(w) = 0\}$, independent of $t$.)
+
+\begin{proposition}\label{prop:3.6}
+For every $d \ge 3$ and every $t \in \mathbb{R}$, $N_t$ is a normal subgroup of $\Gamma_t$, $\det(n) = 1$ for all $n \in N_t$, and $N_t$ is not Zariski dense in $\mathrm{GL}_d(\mathbb{R})$.
+\end{proposition}
+
+\end{definition}
+
+\begin{proof}
+Normality follows from $\det(\gamma n \gamma^{-1}) = \det(\gamma) \det(n) \det(\gamma)^{-1} = 1$ for $n \in N_t$ and $\gamma \in \Gamma_t$. The polynomial $p(X) = \det(X) - 1 \in \mathbb{R}[X_{i, j}]$ vanishes on every $n \in N_t$, whereas $g = \mathrm{diag}(2, 1, \dots, 1) \in \mathrm{GL}_d(\mathbb{R})$ satisfies $p(g) = 2 - 1 = 1 \ne 0$.
+\end{proof}
+
+\subsection{Exponential Zariski closure and self-contained Lie--Trotter calculus}
+
+To prove that $\Gamma_t$ is Zariski dense in $\mathrm{GL}_d(\mathbb{R})$ for every $t \ne 0$, we use the matrix exponential $\exp(X) = \sum_{m = 0}^\infty X^m / m!$ on $\mathrm{M}_d(\mathbb{R})$, equipped with the $\ell^\infty$-operator norm $\|X\|_\infty = \max_{0 \le i < d} \sum_{j = 0}^{d - 1} |X_{i, j}|$, which satisfies $|X_{i, j}| \le \|X\|_\infty$, $\|X Y\|_\infty \le \|X\|_\infty \|Y\|_\infty$, and $\|I_d\|_\infty = 1$ (since $d \ge 1$).
+
+\begin{lemma}[Interpolation from cyclic powers to one-parameter subgroups]\label{lem:3.7}
+
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em]
+
+\item If $w_1, \dots, w_k \in \mathbb{R}$ are pairwise distinct and $c_1, \dots, c_k \in \mathbb{R}$ obey $\sum_{r = 1}^k c_r e^{n w_r} = 0$ for every integer $n \ge 0$, then $c_1 = \dots = c_k = 0$.
+\item Let $\beta = (\beta_0, \dots, \beta_{d - 1}) \in \mathbb{R}^d$ and $p \in \mathbb{R}[X_{i, j}]$. If $p(\mathrm{diag}(e^{n \beta_0}, \dots, e^{n \beta_{d - 1}})) = 0$ for all $n \in \mathbb{Z}$ (or even all $n \ge 0$), then $p(\mathrm{diag}(e^{s \beta_0}, \dots, e^{s \beta_{d - 1}})) = 0$ for all $s \in \mathbb{R}$.
+
+\end{enumerate}
+
+\end{lemma}
+
+\begin{proof}
+(1) The numbers $u_r = e^{w_r} > 0$ are pairwise distinct since $\exp$ is injective on $\mathbb{R}$. Specializing to $n = 0, 1, \dots, k - 1$ gives the homogeneous Vandermonde system $\sum_{r = 1}^k u_r^n c_r = 0$ ($0 \le n < k$). Since $\det(u_r^n) = \prod_{1 \le a < b \le k} (u_b - u_a) \ne 0$, we obtain $c_1 = \dots = c_k = 0$.
+
+(2) Expanding $p(\mathrm{diag}(e^{s \beta_0}, \dots, e^{s \beta_{d - 1}}))$ yields a finite sum $\sum_{\alpha} a_\alpha e^{s \langle \alpha, \beta \rangle}$ over multi-indices $\alpha \in \mathbb{Z}_{\ge 0}^d$. Grouping terms according to the distinct real values $w_1, \dots, w_k$ of $\langle \alpha, \beta \rangle$ writes this expression as $\sum_{r = 1}^k c_r e^{s w_r}$. By hypothesis it vanishes for every integer $n \ge 0$, so $c_1 = \dots = c_k = 0$ by (1), and therefore the sum vanishes identically for all $s \in \mathbb{R}$.
+\end{proof}
+
+\begin{lemma}[Lie--Trotter and commutator product limits]\label{lem:3.8}
+For any $X, Y \in \mathrm{M}_d(\mathbb{R})$, as $n \to \infty$ in $\mathrm{M}_d(\mathbb{R})$,
+
+\begin{equation}\label{eq:21}
+\left(\exp\left(\frac{X}{n}\right) \exp\left(\frac{Y}{n}\right)\right)^n \longrightarrow \exp(X + Y)
+\end{equation}
+
+and, writing $[X, Y] = X Y - Y X$,
+
+\begin{equation}\label{eq:22}
+\left(\exp\left(\frac{X}{n}\right) \exp\left(\frac{Y}{n}\right) \exp\left(-\frac{X}{n}\right) \exp\left(-\frac{Y}{n}\right)\right)^{n^2} \longrightarrow \exp([X, Y]).
+\end{equation}
+
+\end{lemma}
+
+\begin{proof}
+First observe that whenever $\|Z\|_\infty \le 1$, we have $\|\exp(Z) - I_d - Z\|_\infty \le \sum_{m = 2}^\infty \|Z\|_\infty^m / m! \le \|Z\|_\infty^2 \sum_{m = 0}^\infty 2^{-m} = 2 \|Z\|_\infty^2$, and similarly $\|\exp(Z) - I_d - Z - \frac{1}{2} Z^2\|_\infty \le \|Z\|_\infty^3$ (since $1 / m! \le 1 / (6 \cdot 2^{m - 3})$ for $m \ge 3$ gives sum $\le \|Z\|_\infty^3 / 3 \le \|Z\|_\infty^3$). For all $Z \in \mathrm{M}_d(\mathbb{R})$, $\|\exp(Z)\|_\infty \le e^{\|Z\|_\infty}$. Second, for any $P, Q \in \mathrm{M}_d(\mathbb{R})$, $M \ge \max(\|P\|_\infty, \|Q\|_\infty)$, and $m \ge 1$, the telescoping identity $P^m - Q^m = \sum_{r = 0}^{m - 1} P^r (P - Q) Q^{m - 1 - r}$ yields
+
+\begin{equation}\label{eq:23}
+\|P^m - Q^m\|_\infty \le m M^{m - 1} \|P - Q\|_\infty.
+\end{equation}
+
+To prove~\eqref{eq:21}, put $R = \|X\|_\infty + \|Y\|_\infty$. For $n > R$, write $P_n = \exp(X / n) \exp(Y / n)$ and $Q_n = \exp((X + Y) / n)$. Both satisfy $\|P_n\|_\infty \le e^{R / n}$ and $\|Q_n\|_\infty \le e^{R / n}$, and $Q_n^n = \exp(X + Y)$. Expanding $P_n = (I_d + X / n + E_1)(I_d + Y / n + E_2)$ and $Q_n = I_d + (X + Y) / n + E_3$ with $\|E_1\|_\infty, \|E_2\|_\infty, \|E_3\|_\infty \le 2 (R / n)^2$ cancels $I_d + (X + Y) / n$ and gives $\|P_n - Q_n\|_\infty \le C_1 / n^2$ for a constant $C_1$ depending only on $R$. Applying~\eqref{eq:23} with $m = n$ and $M = e^{R / n}$ gives $\|P_n^n - \exp(X + Y)\|_\infty \le n e^R (C_1 / n^2) = C_1 e^R / n \to 0$.
+
+To prove~\eqref{eq:22}, for $n > 2 R + 1$ write $P_n = \exp(X / n) \exp(Y / n) \exp(-X / n) \exp(-Y / n)$ and $Q_n = \exp([X, Y] / n^2)$. Using the quadratic expansion $\exp(Z) = I_d + Z + \frac{1}{2} Z^2 + F(Z)$ with $\|F(Z)\|_\infty \le \|Z\|_\infty^3$ for each of the four factors, the algebraic identity
+
+\[
+\left(I_d + u + \tfrac{1}{2} u^2\right) \left(I_d + v + \tfrac{1}{2} v^2\right) \left(I_d - u + \tfrac{1}{2} u^2\right) \left(I_d - v + \tfrac{1}{2} v^2\right) = I_d + (u v - v u) + G(u, v),
+\]
+
+where every monomial in $G(u, v)$ has total degree at least $3$ in $(u, v)$ (explicitly, the degree-$1$ terms cancel by $u + v - u - v = 0$, and the degree-$2$ terms are $\frac{1}{2} u^2 + \frac{1}{2} v^2 + \frac{1}{2} u^2 + \frac{1}{2} v^2 + u v - u^2 - u v - v u - v^2 + u v = u v - v u$), gives $P_n = I_d + [X, Y] / n^2 + \widetilde{E}_n$ with $\|\widetilde{E}_n\|_\infty \le C_2 / n^3$. Since $Q_n = I_d + [X, Y] / n^2 + E_n'$ with $\|E_n'\|_\infty \le 2 (\|[X, Y]\|_\infty / n^2)^2 \le C_2' / n^4$, we obtain $\|P_n - Q_n\|_\infty \le C_3 / n^3$. Moreover, because $\|P_n - I_d\|_\infty \le (\|[X, Y]\|_\infty + C_2) / n^2 = C_4 / n^2$ (for large $n$), we have $\|P_n\|_\infty \le 1 + C_4 / n^2 \le e^{C_4 / n^2}$ and $\|Q_n\|_\infty \le e^{C_4 / n^2}$. Applying~\eqref{eq:23} with $m = n^2$ and $M = e^{C_4 / n^2}$ (so $M^{n^2 - 1} \le e^{C_4}$) and using $Q_n^{n^2} = \exp([X, Y])$ gives $\|P_n^{n^2} - \exp([X, Y])\|_\infty \le n^2 e^{C_4} (C_3 / n^3) = C_3 e^{C_4} / n \to 0$.
+\end{proof}
+
+For any subset $S \subseteq \mathrm{GL}_d(\mathbb{R})$, let $\overline{S}^{Z} = \{g \in \mathrm{GL}_d(\mathbb{R}) : p(g) = 0 \text{ for all } p \in \mathbb{R}[X_{i, j}] \text{ vanishing on } S\}$ be its Zariski closure in $\mathrm{GL}_d(\mathbb{R})$, and define its \emph{Lie wedge}
+
+\begin{equation}\label{eq:24}
+\mathfrak{L}(S) = \{X \in \mathrm{M}_d(\mathbb{R}) : \exp(s X) \in \overline{S}^{Z} \text{ for all } s \in \mathbb{R}\}.
+\end{equation}
+
+(Note that $\exp(s X) \in \mathrm{GL}_d(\mathbb{R})$ with inverse $\exp(-s X)$ since $s X$ and $-s X$ commute.)
+
+\begin{corollary}\label{cor:3.9}
+If $H < \mathrm{GL}_d(\mathbb{R})$ is a subgroup, then $\overline{H}^{Z}$ is a subgroup of $\mathrm{GL}_d(\mathbb{R})$ that is closed in the Euclidean topology of $\mathrm{GL}_d(\mathbb{R})$, and $\mathfrak{L}(H)$ is a real Lie subalgebra of $\mathrm{M}_d(\mathbb{R})$: it is closed under scalar multiplication, addition, and the commutator bracket $[X, Y] = X Y - Y X$.
+\end{corollary}
+
+\begin{proof}
+By the proof of Theorem~\ref{thm:1.2}(c) (or more directly for a subgroup $H$: if $p$ vanishes on $H$, then for every $h \in H$, $x \mapsto p(h x)$ vanishes on $H$ so vanishes on $\overline{H}^{Z}$; then for every $g_2 \in \overline{H}^{Z}$, $x \mapsto p(x g_2)$ vanishes on $H$ so vanishes on $\overline{H}^{Z}$, giving $p(g_1 g_2) = 0$ for all $g_1, g_2 \in \overline{H}^{Z}$; and via~\eqref{eq:14}, $x \mapsto \det(x)^D p(x^{-1})$ vanishes on $H$, hence on $\overline{H}^{Z}$, giving $p(g^{-1}) = 0$ for all $g \in \overline{H}^{Z}$), $\overline{H}^{Z}$ is a subgroup of $\mathrm{GL}_d(\mathbb{R})$. Because every polynomial map $p : \mathrm{M}_d(\mathbb{R}) \to \mathbb{R}$ is continuous, $\overline{H}^{Z}$ is closed under limits in $\mathrm{GL}_d(\mathbb{R})$.
+
+For $X, Y \in \mathfrak{L}(H)$ and $c, s \in \mathbb{R}$, $\exp(s (c X)) = \exp((s c) X) \in \overline{H}^{Z}$, so $c X \in \mathfrak{L}(H)$. Next, $(\exp(s X / n) \exp(s Y / n))^n \in \overline{H}^{Z}$ for all $n \ge 1$, so taking $n \to \infty$ via~\eqref{eq:21} yields $\exp(s (X + Y)) \in \overline{H}^{Z}$ and hence $X + Y \in \mathfrak{L}(H)$. Finally, for $s \ge 0$, setting $r = \sqrt{s}$ gives $[r X, r Y] = s [X, Y]$ and applying~\eqref{eq:22} yields $\exp(s [X, Y]) \in \overline{H}^{Z}$, while for $s < 0$ setting $r = \sqrt{-s}$ gives $[-r X, r Y] = s [X, Y]$ and~\eqref{eq:22} again yields $\exp(s [X, Y]) \in \overline{H}^{Z}$; hence $[X, Y] \in \mathfrak{L}(H)$.
+\end{proof}
+
+\subsection{Vandermonde root extraction and Zariski density of $\Gamma_t$ and $N_t$}
+
+Write $E_{i, j} \in \mathrm{M}_d(\mathbb{R})$ for the standard matrix unit with $(i, j)$-entry $1$ and all other entries $0$, and set $\mathfrak{sl}_d(\mathbb{R}) = \{Z \in \mathrm{M}_d(\mathbb{R}) : \mathrm{tr}(Z) = 0\}$.
+
+\begin{lemma}[Generation of $\mathfrak{sl}_d(\mathbb{R})$ and $\mathrm{SL}_d(\mathbb{R})$]\label{lem:3.10}
+
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em]
+
+\item Let $\mathfrak{g} \subseteq \mathrm{M}_d(\mathbb{R})$ be a real Lie subalgebra containing $X_0 = \mathrm{diag}(v_d)$ and $Y_0 = R_d X_0 R_d^{\mathsf{T}}$. Then $\mathfrak{sl}_d(\mathbb{R}) \subseteq \mathfrak{g}$; in particular, $E_{i, j} \in \mathfrak{g}$ for all $i \ne j$.
+\item Every matrix in $\mathrm{SL}_d(\mathbb{R})$ is a finite product of elementary transvections $T_{i, j}(c) = I_d + c E_{i, j} = \exp(c E_{i, j})$ ($i \ne j$, $c \in \mathbb{R}$).
+
+\end{enumerate}
+
+\end{lemma}
+
+\begin{proof}
+(1) Define inductively $Y^{(0)} = Y_0$ and $Y^{(m + 1)} = [X_0, Y^{(m)}] \in \mathfrak{g}$. Since $([X_0, Z])_{i, j} = (v_d(i) - v_d(j)) Z_{i, j}$, induction gives
+
+\begin{equation}\label{eq:25}
+Y^{(m)} = \sum_{i \ne j} (v_d(i) - v_d(j))^m (Y_0)_{i, j} E_{i, j} \qquad (m \ge 1),
+\end{equation}
+
+because the diagonal entries $i = j$ are multiplied by $v_d(i) - v_d(i) = 0$ for all $m \ge 1$. Let $\mathcal{O} = \{(i, j) : 0 \le i, j < d, \, i \ne j\}$ be the set of all $K = d (d - 1)$ off-diagonal pairs. By Lemma~\ref{lem:3.2}(5), the real numbers $\omega_{i, j} = v_d(i) - v_d(j)$ for $(i, j) \in \mathcal{O}$ are pairwise distinct and all nonzero. Therefore the $K \times K$ shifted Vandermonde matrix $(\omega_{i, j}^{m})_{(i, j) \in \mathcal{O}, \, 1 \le m \le K}$ is invertible (its determinant is $(\prod_{(i, j) \in \mathcal{O}} \omega_{i, j}) \prod (\omega_{i', j'} - \omega_{i, j}) \ne 0$; equivalently, for each fixed $(i_0, j_0) \in \mathcal{O}$, the Lagrange polynomial $Q(T) = T \prod_{(i, j) \in \mathcal{O} \setminus \{(i_0, j_0)\}} (T - \omega_{i, j}) / (\omega_{i_0, j_0} - \omega_{i, j})$ has zero constant term and satisfies $Q(\omega_{i_0, j_0}) = \omega_{i_0, j_0} \ne 0$ and $Q(\omega_{i, j}) = 0$ for all other $(i, j) \in \mathcal{O}$). Applying $Q(\mathrm{ad}_{X_0})$ to $Y_0$ produces $\omega_{i_0, j_0} (Y_0)_{i_0, j_0} E_{i_0, j_0} \in \mathfrak{g}$. Since $(Y_0)_{i_0, j_0} \ne 0$ by Lemma~\ref{lem:3.3} and $\omega_{i_0, j_0} \ne 0$, dividing gives $E_{i_0, j_0} \in \mathfrak{g}$ for every $(i_0, j_0) \in \mathcal{O}$. Then $E_{i, i} - E_{0, 0} = [E_{i, 0}, E_{0, i}] \in \mathfrak{g}$ for every $1 \le i < d$, and every $Z \in \mathfrak{sl}_d(\mathbb{R})$ decomposes as $\sum_{i \ne j} Z_{i, j} E_{i, j} + \sum_{i = 1}^{d - 1} Z_{i, i} (E_{i, i} - E_{0, 0}) \in \mathfrak{g}$ (using $Z_{0, 0} = -\sum_{i = 1}^{d - 1} Z_{i, i}$).
+
+(2) Since $E_{i, j}^2 = 0$ for $i \ne j$, we have $\exp(c E_{i, j}) = I_d + c E_{i, j} = T_{i, j}(c)$. Let $\mathcal{T} < \mathrm{SL}_d(\mathbb{R})$ be the subgroup generated by all $T_{i, j}(c)$ ($i \ne j$, $c \in \mathbb{R}$). First, for every $i \ne j$ and $a \in \mathbb{R}^\times$, the Whitehead identity
+
+\begin{equation}\label{eq:26}
+D_{i, j}(a) = T_{j, i}(a^{-1} - 1) T_{i, j}(1) T_{j, i}(a - 1) T_{i, j}(-a^{-1}) = I_d + (a - 1) E_{i, i} + (a^{-1} - 1) E_{j, j}
+\end{equation}
+
+(verified directly in the $2 \times 2$ block on $\{i, j\}$: $\begin{pmatrix} 1 & 0 \\ a^{-1} - 1 & 1 \end{pmatrix} \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix} \begin{pmatrix} 1 & 0 \\ a - 1 & 1 \end{pmatrix} \begin{pmatrix} 1 & -a^{-1} \\ 0 & 1 \end{pmatrix} = \begin{pmatrix} a & 0 \\ 0 & a^{-1} \end{pmatrix}$) lies in $\mathcal{T}$, and so does the signed swap $S_{i, j} = T_{i, j}(1) T_{j, i}(-1) T_{i, j}(1)$, which sends $(e_i, e_j) \mapsto (-e_j, e_i)$ and fixes all other basis vectors. Now take any $M \in \mathrm{SL}_d(\mathbb{R})$ and perform Gauss--Jordan elimination using left and right multiplications by elements of $\mathcal{T}$: proceeding inductively on the pivot index $r = 0, 1, \dots, d - 2$, column $r$ has a nonzero entry in some row $k \ge r$ (since $\det(M) = 1$); if $k > r$, left-multiplying by $T_{r, k}((1 - M_{r, r}) / M_{k, r})$ makes the $(r, r)$-entry equal to $1$, while if $k = r$ and $M_{r, r} \ne 0$, left-multiplying by $D_{r, r + 1}(M_{r, r}^{-1}) \in \mathcal{T}$ makes the $(r, r)$-entry equal to $1$; then left-multiplying by $\prod_{m > r} T_{m, r}(-M_{m, r})$ and right-multiplying by $\prod_{m > r} T_{r, m}(-M_{r, m})$ clears all other entries in column $r$ and row $r$ without disturbing rows or columns $< r$. After stage $r = d - 2$, the resulting matrix is diagonal with entries $(1, \dots, 1, u)$ and determinant $1$, so $u = 1$ and the matrix is $I_d$. Hence $M \in \mathcal{T}$.
+\end{proof}
+
+\begin{proposition}[Zariski density of $\Gamma_t$ in $\mathrm{GL}_d(\mathbb{R})$ and of $N_t$ in $\mathrm{SL}_d(\mathbb{R})$]\label{prop:3.11}
+For every $d \ge 3$:
+
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em]
+
+\item For every $t \ne 0$, the subgroup $\Gamma_t < \mathrm{GL}_d(\mathbb{R})$ is Zariski dense in $\mathrm{GL}_d(\mathbb{R})$.
+\item For every $t \in \mathbb{R}$, the normal subgroup $N_t = \Gamma_t \cap \mathrm{SL}_d(\mathbb{R})$ is Zariski dense in $\mathrm{SL}_d(\mathbb{R})$: every $p \in \mathbb{R}[X_{i, j}]$ vanishing on $N_t$ vanishes on $\mathrm{SL}_d(\mathbb{R})$.
+
+\end{enumerate}
+
+\end{proposition}
+
+\begin{proof}
+(1) Fix $t \ne 0$ and write $\mathfrak{g} = \mathfrak{L}(\Gamma_t)$ and $G = \overline{\Gamma_t}^{Z}$. Put $X_0 = \mathrm{diag}(v_d)$ and $Y_0 = R_d X_0 R_d^{\mathsf{T}}$. For every $n \in \mathbb{Z}$, $A_t^n = \mathrm{diag}(e^{n (t + \mu_d v_d(i))}) \in \Gamma_t \subseteq G$, so Lemma~\ref{lem:3.7}(2) yields $W_A = t I_d + \mu_d X_0 \in \mathfrak{g}$. Likewise, for every $n \in \mathbb{Z}$, $B_t^n = R_d \, \mathrm{diag}(e^{n (t + \mu_d v_d(i))}) \, R_d^{\mathsf{T}} \in \Gamma_t \subseteq G$. For any $p \in \mathbb{R}[X_{i, j}]$ vanishing on $\Gamma_t$, applying Lemma~\ref{lem:3.7}(2) to the conjugated polynomial $\widetilde{p}(Z) = p(R_d Z R_d^{\mathsf{T}})$ gives $p(R_d \exp(s (t I_d + \mu_d X_0)) R_d^{\mathsf{T}}) = 0$ for all $s \in \mathbb{R}$. Since $R_d R_d^{\mathsf{T}} = I_d$, orthogonal conjugation commutes with matrix exponentials and yields $\exp(s (t I_d + \mu_d Y_0)) \in G$ for all $s \in \mathbb{R}$, so $W_B = t I_d + \mu_d Y_0 \in \mathfrak{g}$.
+
+Because $t I_d$ lies in the center of $\mathrm{M}_d(\mathbb{R})$, we have $[W_A, Z] = \mu_d [X_0, Z]$ for every $Z \in \mathrm{M}_d(\mathbb{R})$, and in particular $[W_A, W_B] = \mu_d^2 [X_0, Y_0]$. By Corollary~\ref{cor:3.9} and induction on $m \ge 1$, the Lie subalgebra $\mathfrak{g}$ contains $\mu_d^{-(m + 1)} \mathrm{ad}_{W_A}^m(W_B) = \mathrm{ad}_{X_0}^m(Y_0)$ for every $m \ge 1$. Applying the shifted Vandermonde formula~\eqref{eq:25} and the zero-constant-term Lagrange polynomial $Q$ from the proof of Lemma~\ref{lem:3.10}(1) yields $E_{i_0, j_0} \in \mathfrak{g}$ for all $i_0 \ne j_0$, and hence $\mathfrak{sl}_d(\mathbb{R}) \subseteq \mathfrak{g}$. Since $X_0 \in \mathfrak{sl}_d(\mathbb{R})$ by Lemma~\ref{lem:3.2}(1), we have $\mu_d X_0 \in \mathfrak{g}$, so $t I_d = W_A - \mu_d X_0 \in \mathfrak{g}$; because $t \ne 0$, scaling by $t^{-1}$ gives $I_d \in \mathfrak{g}$.
+
+From $\mathfrak{sl}_d(\mathbb{R}) \subseteq \mathfrak{g}$ and Lemma~\ref{lem:3.10}(2), every elementary transvection $T_{i, j}(c) = \exp(c E_{i, j})$ lies in the subgroup $G$, so $\mathrm{SL}_d(\mathbb{R}) \subseteq G$. Moreover, $E_{0, 0} = \frac{1}{d} (I_d + \sum_{i = 1}^{d - 1} (E_{0, 0} - E_{i, i})) \in \mathfrak{g}$, so $\Delta(e^s) = \exp(s E_{0, 0}) = \mathrm{diag}(e^s, 1, \dots, 1) \in G$ for every $s \in \mathbb{R}$, that is, $\Delta(c) \in G$ for all $c > 0$. Let $p \in \mathbb{R}[X_{i, j}]$ vanish on $\Gamma_t$ (hence on $G$), and let $g \in \mathrm{GL}_d(\mathbb{R})$ with $\delta_g = \det(g) \in \mathbb{R}^\times$. Writing $h = \Delta(\delta_g^{-1}) g \in \mathrm{SL}_d(\mathbb{R}) \subseteq G$, we have $g = \Delta(\delta_g) h$, and the univariate polynomial $f(T) = p(\Delta(T) h) \in \mathbb{R}[T]$ vanishes at every $c > 0$ (since $\Delta(c) h \in G$), hence vanishes identically on $\mathbb{R}$. In particular, $p(g) = f(\delta_g) = 0$, so $\Gamma_t$ is Zariski dense in $\mathrm{GL}_d(\mathbb{R})$.
+
+(2) For every $n \in \mathbb{Z}$, the element $A_t^n B_t^{-n} = A_0^n B_0^{-n} = \mathrm{diag}(e^{n \mu_d v_d}) R_d \, \mathrm{diag}(e^{-n \mu_d v_d}) \, R_d^{\mathsf{T}}$ has determinant $1$ and lies in $N_t$. For any $p \in \mathbb{R}[X_{i, j}]$ vanishing on $N_t$, writing $\exp(-s \mu_d Y_0) = R_d \, \mathrm{diag}(e^{-s \mu_d v_d}) \, R_d^{\mathsf{T}}$, expanding $p(\exp(s \mu_d X_0) \exp(-s \mu_d Y_0))$ as a finite linear combination of distinct real exponentials $e^{s w_r}$, and applying Lemma~\ref{lem:3.7}(1) to the integer values $s = n \ge 0$ shows that $\exp(s X_0) \exp(-s Y_0) \in \overline{N_t}^{Z}$ for every $s \in \mathbb{R}$. Since $\overline{N_t}^{Z}$ is a subgroup closed in $\mathrm{GL}_d(\mathbb{R})$ (Corollary~\ref{cor:3.9}), taking $(\exp(s X_0 / n) \exp(-s Y_0 / n))^n \in \overline{N_t}^{Z}$ and letting $n \to \infty$ via Lemma~\ref{lem:3.8}~\eqref{eq:21} yields $\exp(s (X_0 - Y_0)) \in \overline{N_t}^{Z}$ for all $s \in \mathbb{R}$, so $X_0 - Y_0 \in \mathfrak{L}(N_t)$. For every $k \in \mathbb{Z}$, normality of $N_t$ in $\Gamma_t$ shows that $N_t$ (and hence $\overline{N_t}^{Z}$) is invariant under conjugation by $A_t^k$, which equals conjugation by $A_0^k$; therefore $A_0^k (X_0 - Y_0) A_0^{-k} = X_0 - A_0^k Y_0 A_0^{-k} \in \mathfrak{L}(N_t)$. Subtracting from $X_0 - Y_0$ puts $Z_k = A_0^k Y_0 A_0^{-k} - Y_0 = \sum_{(i, j) \in \mathcal{O}} (\zeta_{i, j}^k - 1) (Y_0)_{i, j} E_{i, j} \in \mathfrak{L}(N_t)$ for all $k \ge 1$, where the positive reals $\zeta_{i, j} = e^{\mu_d (v_d(i) - v_d(j))}$ ($(i, j) \in \mathcal{O}$) are pairwise distinct and distinct from $1$ by Lemma~\ref{lem:3.2}(5) and $\mu_d > 0$. For each fixed $(i_0, j_0) \in \mathcal{O}$, expand $Q_0(T) = (T - 1) \prod_{(i, j) \in \mathcal{O} \setminus \{(i_0, j_0)\}} (T - \zeta_{i, j}) = \sum_{k = 0}^K q_k T^k$; since $Q_0(1) = 0$, we have $\sum_{k = 1}^K q_k (\zeta^k - 1) = Q_0(\zeta)$, so $\sum_{k = 1}^K q_k Z_k = Q_0(\zeta_{i_0, j_0}) (Y_0)_{i_0, j_0} E_{i_0, j_0} \in \mathfrak{L}(N_t)$ with $Q_0(\zeta_{i_0, j_0}) (Y_0)_{i_0, j_0} \ne 0$ by Lemma~\ref{lem:3.3}. Thus $E_{i_0, j_0} \in \mathfrak{L}(N_t)$ for all $i_0 \ne j_0$, and Lemma~\ref{lem:3.10}(2) yields $\mathrm{SL}_d(\mathbb{R}) \subseteq \overline{N_t}^{Z}$.
+\end{proof}
+
+\section{Four-Cap Ping-Pong Geometry, Freeness, and the Additive Norm Cocycle}
+
+\subsection{Alphabet, unit-sphere caps, and transition couplings}
+
+Let $\mathcal{A} = \mathrm{Bool} \times \mathrm{Bool}$ be the four-letter generator alphabet
+
+\begin{equation}\label{eq:27}
+a^+ = (\mathrm{false}, \mathrm{true}), \quad a^- = (\mathrm{false}, \mathrm{false}), \quad b^+ = (\mathrm{true}, \mathrm{true}), \quad b^- = (\mathrm{true}, \mathrm{false}),
+\end{equation}
+
+with formal-inverse involution $x^{-1} = (x_1, \neg x_2)$ (so $(x^{-1})^{-1} = x$ and $x^{-1} \ne x$ for all $x \in \mathcal{A}$), unimodular matrices $M(a^+) = A_0$, $M(a^-) = A_0^{-1}$, $M(b^+) = B_0$, $M(b^-) = B_0^{-1}$, twisted elements $g_t(x) = e^{t \chi(x)} M(x) \in \mathrm{GL}_d(\mathbb{R})$, and letter character
+
+\begin{equation}\label{eq:28}
+\chi(a^+) = \chi(b^+) = 1, \qquad \chi(a^-) = \chi(b^-) = -1,
+\end{equation}
+
+satisfying $\chi(x^{-1}) = -\chi(x)$. For each word $w = x_1 \dots x_n \in \mathcal{A}^*$, set $\chi(w) = \sum_{r = 1}^n \chi(x_r) \in \mathbb{Z}$ and $g_t(w) = g_t(x_1) \dots g_t(x_n) = e^{t \chi(w)} M(x_1) \dots M(x_n)$. A word $x_1 \dots x_n$ is \emph{reduced} (or \emph{admissible}) if $x_r \ne x_{r + 1}^{-1}$ for all $1 \le r < n$, and is \emph{admissible from} $y \in \mathcal{A}$ if in addition $x_n \ne y^{-1}$ when $n \ge 1$. Write $a(x) = a_+$ if $x \in \{a^+, b^+\}$ and $a(x) = a_-$ if $x \in \{a^-, b^-\}$ for the top exponent of $M(x)$, so that the largest eigenvalue of the symmetric positive-definite matrix $M(x)$ is $e^{\mu_d a(x)}$, while by Lemma~\ref{lem:3.2}(3) every other eigenvalue of $M(x)$ is at most $e^{\mu_d (a(x) - 3)}$.
+
+Equip $\mathbb{R}^d$ with the standard Euclidean inner product $\langle v, w \rangle = \sum_{i = 0}^{d - 1} v_i w_i$ and norm $\|v\|_2 = \langle v, v \rangle^{1/2}$. Let $e_0, \dots, e_{d - 1}$ be the standard orthonormal basis of $\mathbb{R}^d$, and attach to each $x \in \mathcal{A}$ its attracting unit eigenvector $c_x$ and compact spherical cap $C_x$:
+
+\begin{equation}\label{eq:29}
+c_{a^+} = e_0, \quad c_{a^-} = e_{d - 1}, \quad c_{b^+} = R_d e_0, \quad c_{b^-} = R_d e_{d - 1},
+\end{equation}
+
+\begin{equation}\label{eq:30}
+C_x = \left\{v \in \mathbb{R}^d : \|v\|_2 = 1 \text{ and } \|v - c_x\|_2 \le \frac{1}{2 d}\right\},
+\end{equation}
+
+with metric $d_F(v, w) = \|v - w\|_2$, satisfying $d_F(v, w) \le d_F(v, c_x) + d_F(c_x, w) \le 1 / d$ on $C_x$. Each $C_x$ is a closed subset of the unit sphere $S^{d - 1}$ containing $c_x$, hence nonempty and compact. Write $y_0 = a^+$ and $v_0 = c_{a^+} \in C_{y_0}$ for the basepoint.
+
+\begin{lemma}[Exact center couplings, cap disjointness, and branch contraction]\label{lem:4.1}
+Let $d \ge 3$ and recall $\mu_d = 100 d \ln(4 d)$.
+
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em]
+
+\item For all $x, y \in \mathcal{A}$ with $x \ne y^{-1}$, the inner product $\langle c_x, c_y \rangle$ takes values in $\{1, 1 - 2 / d, -2 / d\}$:
+
+\begin{equation}\label{eq:31}
+\langle c_x, c_y \rangle = \begin{cases}
+1 & \text{if } x = y, \\
+1 - 2 / d & \text{if } \{x, y\} \in \{\{a^+, b^+\}, \{a^-, b^-\}\}, \\
+-2 / d & \text{if } \{x, y\} \in \{\{a^+, b^-\}, \{a^-, b^+\}\},
+\end{cases}
+\end{equation}
+
+whereas $\langle c_x, c_{x^{-1}} \rangle = 0$. In particular, for all $x \ne y^{-1}$,
+
+\begin{equation}\label{eq:32}
+\frac{1}{d} \le \min\left(1 - \frac{2}{d}, \frac{2}{d}\right) \le |\langle c_x, c_y \rangle| \le 1,
+\end{equation}
+
+and for every $v \in C_y$, $\langle c_x, v \rangle$ has the same strict sign $\sigma(x, y) = \mathrm{sgn}(\langle c_x, c_y \rangle) \in \{1, -1\}$ as $\langle c_x, c_y \rangle$, with
+
+\begin{equation}\label{eq:33}
+\frac{1}{2 d} \le \sigma(x, y) \langle c_x, v \rangle \le 1.
+\end{equation}
+
+\item The four caps $\{C_x : x \in \mathcal{A}\}$ are pairwise disjoint.
+\item For each $x \in \mathcal{A}$, write the rank-one spectral decomposition $e^{-\mu_d a(x)} M(x) v = \langle c_x, v \rangle c_x + r_x(v)$, where $\langle c_x, r_x(v) \rangle = 0$ and $\|r_x(v)\|_2 \le e^{-3 \mu_d} \|v\|_2$, with $e^{-3 \mu_d} = (4 d)^{-300 d} < (4 d)^{-4}$. Define for $x \ne y^{-1}$ and $v \in \mathbb{R}^d$ the signed rescaled linear map
+
+\begin{equation}\label{eq:34}
+\widetilde{T}_{x, y}(v) = \sigma(x, y) e^{-\mu_d a(x)} M(x) v = (\sigma(x, y) \langle c_x, v \rangle) c_x + \sigma(x, y) r_x(v).
+\end{equation}
+
+Then for every $x \ne y^{-1}$ and every $v \in C_y$,
+
+\begin{equation}\label{eq:35}
+\frac{1}{2 d} \le \|\widetilde{T}_{x, y}(v)\|_2 \le 1 + e^{-3 \mu_d}, \qquad T_{x, y}(v) = \frac{\widetilde{T}_{x, y}(v)}{\|\widetilde{T}_{x, y}(v)\|_2} \in C_x,
+\end{equation}
+
+and for all $v, w \in C_y$,
+
+\begin{equation}\label{eq:36}
+d_F(T_{x, y}(v), T_{x, y}(w)) \le \frac{1}{4} d_F(v, w).
+\end{equation}
+
+\end{enumerate}
+
+\end{lemma}
+
+\begin{proof}
+(1) Since $e_0$ and $e_{d - 1}$ are orthogonal unit vectors and $R_d$ is orthogonal, $\langle c_x, c_{x^{-1}} \rangle = 0$ and $\langle c_x, c_x \rangle = 1$. Since $0 \ne 1$ and $d - 1 \ne 1$ (as $d \ge 3$), columns $0$ and $d - 1$ of $R_d$ have sign $\varepsilon_0 = \varepsilon_{d - 1} = 1$, so $\langle e_0, R_d e_0 \rangle = (H_d)_{0, 0} = 1 - 2 / d$, $\langle e_{d - 1}, R_d e_{d - 1} \rangle = (H_d)_{d - 1, d - 1} = 1 - 2 / d$, and $\langle e_0, R_d e_{d - 1} \rangle = \langle e_{d - 1}, R_d e_0 \rangle = (H_d)_{0, d - 1} = -2 / d$. Since $d \ge 3$, both $1 - 2 / d = (d - 2) / d \ge 1 / d$ and $2 / d > 1 / d$, giving~\eqref{eq:32}. For every $v \in C_y$, Cauchy--Schwarz yields $|\langle c_x, v \rangle - \langle c_x, c_y \rangle| \le \|v - c_y\|_2 \le 1 / (2 d)$, so
+
+\begin{equation}\label{eq:37}
+\sigma(x, y) \langle c_x, v \rangle \ge |\langle c_x, c_y \rangle| - \frac{1}{2 d} \ge \frac{1}{d} - \frac{1}{2 d} = \frac{1}{2 d} > 0,
+\end{equation}
+
+and $\sigma(x, y) \langle c_x, v \rangle \le \|c_x\|_2 \|v\|_2 = 1$, proving~\eqref{eq:33}.
+
+(2) For any distinct $x, y \in \mathcal{A}$, the formula above gives $\langle c_x, c_y \rangle \le \max(0, 1 - 2 / d, -2 / d) = 1 - 2 / d$, so $\|c_x - c_y\|_2^2 = 2 - 2 \langle c_x, c_y \rangle \ge 4 / d$, whence $\|c_x - c_y\|_2 \ge 2 / \sqrt{d} > 1 / d$ (as $4 d > 1$). If $v \in C_x \cap C_y$, the triangle inequality would give $\|c_x - c_y\|_2 \le 1 / (2 d) + 1 / (2 d) = 1 / d$, a contradiction.
+
+(3) For $x \in \{a^+, a^-\}$, $e^{-\mu_d a(x)} M(x)$ is diagonal with entry $1$ at the index $i_x \in \{0, d - 1\}$ of $c_x$ and positive entries $\le e^{-3 \mu_d}$ at all $i \ne i_x$ by Lemma~\ref{lem:3.2}(3); conjugating by the orthogonal matrix $R_d$ yields the identical orthogonal splitting for $x \in \{b^+, b^-\}$. Since $\mu_d = 100 d \ln(4 d)$ and $d \ge 3$, $e^{-3 \mu_d} = (4 d)^{-300 d} \le (4 d)^{-900}$. Writing $\alpha(v) = \sigma(x, y) \langle c_x, v \rangle \in [1 / (2 d), 1]$ for $v \in C_y$, orthogonality $\langle c_x, r_x(v) \rangle = 0$ yields
+
+\[
+\|\widetilde{T}_{x, y}(v)\|_2^2 = \alpha(v)^2 + \|r_x(v)\|_2^2, \qquad \frac{1}{2 d} \le \alpha(v) \le \|\widetilde{T}_{x, y}(v)\|_2 \le \alpha(v) + \|r_x(v)\|_2 \le 1 + e^{-3 \mu_d}.
+\]
+
+Moreover, $T_{x, y}(v)$ is a unit vector, and writing $s(v) = \|\widetilde{T}_{x, y}(v)\|_2 \ge \alpha(v) \ge 1 / (2 d)$, we have $0 \le s(v) - \alpha(v) \le \|r_x(v)\|_2$ and therefore
+
+\[
+\|T_{x, y}(v) - c_x\|_2 = \left\|\frac{\alpha(v) - s(v)}{s(v)} c_x + \frac{\sigma(x, y)}{s(v)} r_x(v)\right\|_2 \le \frac{2 \|r_x(v)\|_2}{s(v)} \le 4 d e^{-3 \mu_d} < \frac{1}{2 d},
+\]
+
+since $8 d^2 < (4 d)^2 < (4 d)^{300 d} = e^{3 \mu_d}$. Thus $T_{x, y}(v) \in C_x$. Finally, for $v, w \in C_y$, write $u_1 = \widetilde{T}_{x, y}(v) = \alpha(v) c_x + \widetilde{r}(v)$ and $u_2 = \widetilde{T}_{x, y}(w) = \alpha(w) c_x + \widetilde{r}(w)$ with $\widetilde{r} = \sigma(x, y) r_x$. Notice that subtracting the $c_x$-direction gives
+
+\[
+\left\|\frac{u_1}{\|u_1\|_2} - \frac{u_2}{\|u_2\|_2}\right\|_2 \le \left|\frac{\alpha(v)}{\|u_1\|_2} - \frac{\alpha(w)}{\|u_2\|_2}\right| + \left\|\frac{\widetilde{r}(v)}{\|u_1\|_2} - \frac{\widetilde{r}(w)}{\|u_2\|_2}\right\|_2.
+\]
+
+For the second term, linearity of $\widetilde{r}$, $\|\widetilde{r}(z)\|_2 \le e^{-3 \mu_d} \|z\|_2$, and $|\|u_1\|_2 - \|u_2\|_2| \le \|u_1 - u_2\|_2 \le (1 + e^{-3 \mu_d}) \|v - w\|_2 \le 2 \|v - w\|_2$ yield
+
+\[
+\left\|\frac{\widetilde{r}(v)}{\|u_1\|_2} - \frac{\widetilde{r}(w)}{\|u_2\|_2}\right\|_2 \le \frac{\|\widetilde{r}(v - w)\|_2}{\|u_1\|_2} + \frac{\|\widetilde{r}(w)\|_2 \, |\|u_2\|_2 - \|u_1\|_2|}{\|u_1\|_2 \|u_2\|_2} \le (2 d + 8 d^2) e^{-3 \mu_d} \|v - w\|_2.
+\]
+
+For the first term, write $f(z) = \|u(z)\|_2 - \alpha(z) = \|\widetilde{r}(z)\|_2^2 / (\|u(z)\|_2 + \alpha(z))$, so that
+\[
+\left|\frac{\alpha(v)}{\|u_1\|_2} - \frac{\alpha(w)}{\|u_2\|_2}\right| = \frac{|\alpha(v) f(w) - \alpha(w) f(v)|}{\|u_1\|_2 \|u_2\|_2},
+\]
+where gives $0 \le f(w) \le 2 d e^{-6 \mu_d}$ and $|f(v) - f(w)| \le 12 d^2 e^{-6 \mu_d} \|v - w\|_2$, bounding the first term by $60 d^4 e^{-6 \mu_d} \|v - w\|_2$. Since $(2 d + 8 d^2) e^{-3 \mu_d} + 60 d^4 e^{-6 \mu_d} \le (4 d)^4 e^{-3 \mu_d} < 1 / 4$, we obtain~\eqref{eq:36}.
+\end{proof}
+
+\subsection{Ping-pong freeness, the roof function, and norm comparison}
+
+Define the \emph{roof function} $\tau(x, y, v)$ for $x, y \in \mathcal{A}$ with $x \ne y^{-1}$ and $v \in C_y$ by
+
+\begin{equation}\label{eq:38}
+\tau(x, y, v) = \mu_d a(x) + \ln \|\widetilde{T}_{x, y}(v)\|_2 = \ln \|M(x) v\|_2,
+\end{equation}
+
+where the second equality holds because $|\sigma(x, y)| = 1$ gives $\|\widetilde{T}_{x, y}(v)\|_2 = e^{-\mu_d a(x)} \|M(x) v\|_2$. By Lemma~\ref{lem:4.1}(3),
+
+\begin{equation}\label{eq:39}
+\mu_d a(x) - \ln(2 d) \le \tau(x, y, v) \le \mu_d a(x) + e^{-3 \mu_d},
+\end{equation}
+
+and relative to the exact center coupling $|\langle c_x, c_y \rangle|$ we have the sharper approximation (for $v \in C_y$): if $v = c_y$, then $|\langle c_x, c_y \rangle| \le \|\widetilde{T}_{x, y}(c_y)\|_2 \le |\langle c_x, c_y \rangle| + e^{-3 \mu_d}$, so
+
+\begin{equation}\label{eq:40}
+\mu_d a(x) + \ln |\langle c_x, c_y \rangle| \le \tau(x, y, c_y) \le \mu_d a(x) + \ln |\langle c_x, c_y \rangle| + d e^{-3 \mu_d},
+\end{equation}
+
+and for general $v, w \in C_y$, since $|\|\widetilde{T}_{x, y}(v)\|_2 - \|\widetilde{T}_{x, y}(w)\|_2| \le (1 + e^{-3 \mu_d}) \|v - w\|_2$ and $\|\widetilde{T}_{x, y}(z)\|_2 \ge 1 / (2 d)$, the mean value inequality $|\ln p - \ln q| \le |p - q| / \min(p, q)$ gives the Lipschitz estimate
+
+\begin{equation}\label{eq:41}
+|\tau(x, y, v) - \tau(x, y, w)| \le 2 d (1 + e^{-3 \mu_d}) d_F(v, w) \le \frac{9}{4} d \, d_F(v, w) \le 3 d \, d_F(v, w).
+\end{equation}
+
+In particular, substituting $w = c_y$ into~\eqref{eq:41} and using $d_F(v, c_y) \le 1 / (2 d)$ shows $|\tau(x, y, v) - \tau(x, y, c_y)| \le 3 / 2$ uniformly over all $v \in C_y$.
+
+For any word $w = x_1 \dots x_n$ admissible from $y \in \mathcal{A}$ and any $v \in C_y$, define recursively the additive cocycle $\tau_0(\varepsilon, y, v) = 0$ and, for $w = x_1 \dots x_{n - 1} x_n$ (reading right to left as $M(w) v = M(x_1) \dots M(x_n) v$),
+
+\begin{equation}\label{eq:42}
+\tau_n(x_1 \dots x_n, y, v) = \tau(x_n, y, v) + \tau_{n - 1}(x_1 \dots x_{n - 1}, x_n, T_{x_n, y}(v)).
+\end{equation}
+
+\begin{proposition}[Cocycle identity, two-sided Frobenius-norm comparison, freeness, and kernel]\label{prop:4.2}
+Let $d \ge 3$ and $t \in \mathbb{R}$.
+
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em]
+
+\item For every word $w = x_1 \dots x_n$ admissible from $y \in \mathcal{A}$ and every $v \in C_y$, the vector $M(w) v$ is nonzero, its positive normalization along the sign chain belongs to $C_{x_1}$ (when $n \ge 1$), and
+
+\begin{equation}\label{eq:43}
+\|g_t(w) v\|_2 = \exp(\tau_n(w, y, v) + t \chi(w)).
+\end{equation}
+
+\item For every word $w = x_1 \dots x_n$ admissible from $y \in \mathcal{A}$,
+
+\begin{equation}\label{eq:44}
+\exp(\tau_n(w, y, c_y) + t \chi(w)) \le \|g_t(w)\|_F \le 4 d^{3 / 2} \exp(\tau_n(w, y, c_y) + t \chi(w)).
+\end{equation}
+
+\item The homomorphism $\Psi_t : F_2 \to \Gamma_t$ from the free group on $\mathrm{Bool} = \{\mathrm{false}, \mathrm{true}\}$ sending $\mathrm{false} \mapsto A_t$ and $\mathrm{true} \mapsto B_t$ is a group isomorphism $\Gamma_t \cong F_2$. Equivalently, distinct reduced words in $\mathcal{A}^*$ represent distinct elements of $\Gamma_t$, and every element of $\Gamma_t$ is represented by a unique reduced word.
+\item Whenever $t \ne 0$, an element $g_t(w) \in \Gamma_t$ (with $w$ reduced) belongs to $N_t = \Gamma_t \cap \mathrm{SL}_d(\mathbb{R})$ if and only if $\chi(w) = 0$. In particular, $\Gamma_t / N_t \cong \mathbb{Z}$ via $g_t(w) \mapsto \chi(w)$.
+
+\end{enumerate}
+
+\end{proposition}
+
+\begin{proof}
+(1) Induct on $n$. The base case $n = 0$ is immediate ($\|v\|_2 = 1 = e^0$). For $w = w' x_n$ with $x_n \ne y^{-1}$ and $w'$ admissible from $x_n$, setting $v' = T_{x_n, y}(v) \in C_{x_n}$ gives $M(x_n) v = \sigma(x_n, y) e^{\tau(x_n, y, v)} v'$, so by the induction hypothesis $\|M(w) v\|_2 = e^{\tau(x_n, y, v)} \|M(w') v'\|_2 = e^{\tau_n(w, y, v)}$, and when $w'$ is nonempty the signed unit vector lies in $C_{x_1}$ (while if $w' = \varepsilon$ then $v' \in C_{x_1}$). Multiplying by $e^{t \chi(w)} > 0$ yields~\eqref{eq:43}.
+
+(2) For any matrix $G \in \mathrm{M}_d(\mathbb{R})$ and unit vector $u \in \mathbb{R}^d$, Cauchy--Schwarz gives $\|G u\|_2^2 = \sum_i (\sum_j G_{i, j} u_j)^2 \le \sum_i (\sum_j G_{i, j}^2) \|u\|_2^2 = \|G\|_F^2$, so taking $u = c_y$ and $G = g_t(w)$ yields the lower bound in~\eqref{eq:44} by~\eqref{eq:43}. For the upper bound, since $\|g_t(w)\|_F = (\sum_{j = 0}^{d - 1} \|g_t(w) e_j\|_2^2)^{1/2} \le \sqrt{d} \max_j \|g_t(w) e_j\|_2$, it suffices to bound $\|M(w) u\|_2 \le 4 d \|M(w) c_y\|_2$ for every unit vector $u \in \mathbb{R}^d$. If $n = 0$ this is trivial ($1 \le 4 d$). Suppose $n \ge 1$ and write $w = w' x_n$. The spectral decomposition $e^{-\mu_d a(x_n)} M(x_n) u = \langle c_{x_n}, u \rangle c_{x_n} + r_{x_n}(u)$ holds with $\|r_{x_n}(u)\|_2 \le e^{-3 \mu_d}$, so by the triangle inequality,
+
+\[
+e^{-\mu_d a(x_n)} \|M(w) u\|_2 \le |\langle c_{x_n}, u \rangle| \, \|M(w') c_{x_n}\|_2 + \|M(w') r_{x_n}(u)\|_2.
+\]
+
+For the first term, $|\langle c_{x_n}, u \rangle| \le 1$, and writing $v_1 = T_{x_n, y}(c_y) \in C_{x_n}$, the cocycle contraction inequality (from~\eqref{eq:36} and~\eqref{eq:41}, $|\tau_{n - 1}(w', x_n, c_{x_n}) - \tau_{n - 1}(w', x_n, v_1)| \le 3 d \sum_{m = 0}^{n - 2} 4^{-m} d_F(c_{x_n}, v_1) \le 4 d \cdot 4 d e^{-3 \mu_d} = 16 d^2 e^{-3 \mu_d} < \ln(3 / 2)$) gives $\|M(w') c_{x_n}\|_2 \le (3 / 2) \|M(w') v_1\|_2$. Moreover, $\|M(w) c_y\|_2$ equals $e^{\mu_d a(x_n)} \|\widetilde{T}_{x_n, y}(c_y)\|_2 \|M(w') v_1\|_2 \ge (2 d)^{-1} e^{\mu_d a(x_n)} \|M(w') v_1\|_2$, bounding the first term by $3 d e^{-\mu_d a(x_n)} \|M(w) c_y\|_2$. For the second term, since $w'$ is admissible from $x_n$, the induction hypothesis gives $\|M(w')\|_F \le 4 d^{3 / 2} \|M(w') c_{x_n}\|_2$, whence
+\[
+\begin{aligned}
+\|M(w') r_{x_n}(u)\|_2 &\le 4 d^{3 / 2} e^{-3 \mu_d} \|M(w') c_{x_n}\|_2 \\
+&\le 12 d^{5 / 2} e^{-3 \mu_d} e^{-\mu_d a(x_n)} \|M(w) c_y\|_2 \le d e^{-\mu_d a(x_n)} \|M(w) c_y\|_2.
+\end{aligned}
+\] Adding the two bounds gives $\|M(w) u\|_2 \le 4 d \|M(w) c_y\|_2$, and multiplying by $\sqrt{d} e^{t \chi(w)}$ closes the induction and proves~\eqref{eq:44}.
+
+(3) Surjectivity of $\Psi_t : F_2 \to \Gamma_t$ is immediate from the definition of $\Gamma_t = \langle A_t, B_t \rangle$. For injectivity, let $w = x_1 \dots x_n$ be any nonempty reduced word in $\mathcal{A}^*$; we must show $g_t(w) \ne I_d$. Pick a letter $y \in \mathcal{A} \setminus \{x_1, x_n^{-1}\}$ (which exists because $|\mathcal{A}| = 4 > 2$). Then $w$ is admissible from $y$, so by (1) the image $M(w) c_y$ is a nonzero scalar multiple of a point $z \in C_{x_1}$, and so is $g_t(w) c_y = e^{t \chi(w)} M(w) c_y$. If $g_t(w) = I_d$, then $g_t(w) c_y = c_y$ is positive-proportional to $z \in C_{x_1}$; either $z = c_y \in C_{x_1} \cap C_y$, contradicting Lemma~\ref{lem:4.1}(2) since $y \ne x_1$, or $z = -c_y$, which gives $\langle c_{x_1}, c_y \rangle = -\langle c_{x_1}, z \rangle \le -(1 - 1 / (8 d^2)) < -2 / d$, contradicting~\eqref{eq:31} (where every inner product $\langle c_{x_1}, c_y \rangle$ is at least $-2 / d \ge -2 / 3$, while $\langle c_{x_1}, z \rangle = 1 - \frac{1}{2} \|z - c_{x_1}\|_2^2 \ge 1 - 1 / (8 d^2) \ge 71 / 72$). Hence $g_t(w) \ne I_d$, and $\Psi_t$ is an isomorphism.
+
+(4) Since $\det(M(x)) = 1$ and $\det(g_t(x)) = e^{d t \chi(x)}$ for every $x \in \mathcal{A}$, multiplicativity gives $\det(g_t(w)) = e^{d t \chi(w)}$. Because $d \ge 3$ and $t \ne 0$, we have $d t \ne 0$, so $e^{d t \chi(w)} = 1$ holds if and only if $d t \chi(w) = 0$, that is, $\chi(w) = 0$. The induced homomorphism $\Gamma_t \to \mathbb{Z}$, $g_t(w) \mapsto \chi(w)$, is surjective (since $\chi(a^+) = 1$) with kernel $N_t$, so $\Gamma_t / N_t \cong \mathbb{Z}$.
+\end{proof}
+
+For later indexing, define for each $y \in \mathcal{A}$ and $n \ge 0$ the finite set $\mathcal{W}_n(y)$ of words of length $n$ admissible from $y$ (so $|\mathcal{W}_0(y)| = 1$ and $|\mathcal{W}_n(y)| = 3^n$, since at each step there are $3$ letters $x \ne y^{-1}$). Recall $y_0 = a^+$; every word in $\mathcal{W}_n(y_0)$ is reduced, so $w \mapsto g_t(w)$ is injective on $\bigsqcup_{n = 0}^\infty \mathcal{W}_n(y_0)$, while every reduced word $w \in \mathcal{A}^*$ of length $n$ belongs to $\mathcal{W}_n(y)$ for at least one $y \in \mathcal{A}$ (since $|\mathcal{A}| = 4 > 1$), so $(n, y, w) \mapsto g_t(w)$ maps $\bigsqcup_{n = 0}^\infty \bigsqcup_{y \in \mathcal{A}} \mathcal{W}_n(y)$ surjectively onto $\Gamma_t$.
+
+\section{Transfer Operator, Birkhoff Contraction, and the Tilted Critical Point}
+
+\subsection{Positive log-Lipschitz cones and Hilbert-metric contraction}
+
+Let $\mathcal{X} = \bigsqcup_{y \in \mathcal{A}} C_y$ be the compact disjoint union of the four caps, and write $\mathcal{F}_{\mathbb{R}}$ for the real vector space of functions $f : \mathcal{X} \to \mathbb{R}$, written $f(y, v)$ ($y \in \mathcal{A}$, $v \in C_y$). For each $(s, u) \in \mathbb{R}^2$, define the Ruelle transfer operator $\mathcal{L}_{s, u} : \mathcal{F}_{\mathbb{R}} \to \mathcal{F}_{\mathbb{R}}$ by
+
+\begin{equation}\label{eq:45}
+(\mathcal{L}_{s, u} f)(y, v) = \sum_{x \in \mathcal{A}, \, x \ne y^{-1}} e^{-s \tau(x, y, v) - u \chi(x)} f(x, T_{x, y}(v)).
+\end{equation}
+
+By induction on $n \ge 0$ and the cocycle recurrence~\eqref{eq:42}, iterates of $\mathcal{L}_{s, u}$ satisfy
+
+\begin{equation}\label{eq:46}
+(\mathcal{L}_{s, u}^n f)(y, v) = \sum_{w \in \mathcal{W}_n(y)} e^{-s \tau_n(w, y, v) - u \chi(w)} f(e(w, y), T_w(y, v)),
+\end{equation}
+
+where $e(\varepsilon, y) = y$, $T_\varepsilon(y, v) = v$, and for $w = w' x_n$, $e(w, y) = e(w', x_n)$ and $T_w(y, v) = T_{w'}(x_n, T_{x_n, y}(v))$; in particular, $(\mathcal{L}_{s, u}^n \mathbf{1})(y, v) = \sum_{w \in \mathcal{W}_n(y)} e^{-s \tau_n(w, y, v) - u \chi(w)}$.
+
+For any $\Lambda > 0$, define the closed nonnegative log-Lipschitz cone $\overline{\mathcal{K}}_\Lambda$ and strict positive cone $\mathcal{K}_\Lambda$ by
+
+\begin{equation}\label{eq:47}
+\overline{\mathcal{K}}_\Lambda = \{f \in \mathcal{F}_{\mathbb{R}} : f(y, v) \ge 0 \text{ and } f(y, v) \le e^{\Lambda d_F(v, w)} f(y, w) \text{ for all } y \in \mathcal{A}, \, v, w \in C_y\},
+\end{equation}
+
+\begin{equation}\label{eq:48}
+\mathcal{K}_\Lambda = \{f \in \overline{\mathcal{K}}_\Lambda : f(y, v) > 0 \text{ for all } y \in \mathcal{A}, \, v \in C_y\},
+\end{equation}
+
+and write $f \preceq_\Lambda g$ when $g - f \in \overline{\mathcal{K}}_\Lambda$. Clearly $\overline{\mathcal{K}}_\Lambda$ is closed under addition, nonnegative scalar multiplication, and pointwise limits, and $\overline{\mathcal{K}}_{\Lambda_1} \subseteq \overline{\mathcal{K}}_{\Lambda_2}$ whenever $0 < \Lambda_1 \le \Lambda_2$.
+
+\begin{lemma}[Strict cone tightening, two-step Harnack inequality, and Birkhoff contraction]\label{lem:5.1}
+Fix $s > 0$ and $u \in \mathbb{R}$, and let $B(s, u) = s \sup_{x \ne y^{-1}, \, v} |\tau(x, y, v)| + |u| < \infty$.
+
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em]
+
+\item For every $\Lambda > 0$, one has
+
+\begin{equation}\label{eq:49}
+\mathcal{L}_{s, u}(\overline{\mathcal{K}}_\Lambda) \subseteq \overline{\mathcal{K}}_{(17 / 8) d s + \Lambda / 4}.
+\end{equation}
+
+\end{enumerate}
+
+In particular, $\mathcal{L}_{s, u}$ preserves both $\overline{\mathcal{K}}_{4 d s}$ and $\mathcal{K}_{3 d s}$, and contracts the log-Lipschitz constant strictly in two steps:
+
+\begin{equation}\label{eq:50}
+\mathcal{L}_{s, u}(\overline{\mathcal{K}}_{4 d s}) \subseteq \overline{\mathcal{K}}_{(25 / 8) d s} \subseteq \overline{\mathcal{K}}_{4 d s}, \qquad \mathcal{L}_{s, u}^2(\mathcal{K}_{4 d s}) \subseteq \mathcal{K}_{3 d s}.
+\end{equation}
+
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em]
+
+\item With $H(s, u) = 64 e^{4 B(s, u) + 8 s} \ge 1$, every $f \in \mathcal{K}_{4 d s}$ satisfies the global two-step Harnack bound
+
+\begin{equation}\label{eq:51}
+(\mathcal{L}_{s, u}^2 f)(y_1, v_1) \le H(s, u) (\mathcal{L}_{s, u}^2 f)(y_2, v_2) \qquad (y_1, y_2 \in \mathcal{A}, \, v_1 \in C_{y_1}, \, v_2 \in C_{y_2}).
+\end{equation}
+
+\item There is an explicit projective-diameter bound $\Delta(s, u) > 1$ (depending only on $d, s, u$) such that for every $g_1, g_2 \in \mathcal{L}_{s, u}^2(\mathcal{K}_{4 d s})$, there exist $0 < m \le M$ with $M / m \le \Delta(s, u)$ and $m g_2 \preceq_{4 d s} g_1 \preceq_{4 d s} M g_2$. Consequently, with $\kappa(s, u) = (\sqrt{\Delta(s, u)} - 1) / (\sqrt{\Delta(s, u)} + 1) \in (0, 1)$, whenever $f, g \in \mathcal{K}_{4 d s}$ satisfy $\alpha g \preceq_{4 d s} f \preceq_{4 d s} \beta g$ with $0 < \alpha \le \beta$, there exist $0 < \alpha' \le \beta'$ such that $\alpha' \mathcal{L}_{s, u}^2 g \preceq_{4 d s} \mathcal{L}_{s, u}^2 f \preceq_{4 d s} \beta' \mathcal{L}_{s, u}^2 g$ and
+
+\begin{equation}\label{eq:52}
+\ln\left(\frac{\beta'}{\alpha'}\right) \le \kappa(s, u) \ln\left(\frac{\beta}{\alpha}\right).
+\end{equation}
+
+\end{enumerate}
+
+\end{lemma}
+
+\begin{proof}
+(1) Since $e^{-3 \mu_d} < 1 / 16$,~\eqref{eq:41} gives $|\tau(x, y, v) - \tau(x, y, w)| \le 2 d (1 + 1 / 16) d_F(v, w) = \frac{17}{8} d \, d_F(v, w)$. For any $f \in \overline{\mathcal{K}}_\Lambda$, each summand of $(\mathcal{L}_{s, u} f)(y, v)$ is bounded by
+
+\[
+e^{s (\tau(x, y, w) - \tau(x, y, v))} e^{-s \tau(x, y, w) - u \chi(x)} e^{\Lambda d_F(T_{x, y}(v), T_{x, y}(w))} f(x, T_{x, y}(w))
+\]
+
+\[
+\le e^{((17 / 8) d s + \Lambda / 4) d_F(v, w)} e^{-s \tau(x, y, w) - u \chi(x)} f(x, T_{x, y}(w))
+\]
+
+by~\eqref{eq:36}. Summing over $x \ne y^{-1}$ gives $\mathcal{L}_{s, u}(\overline{\mathcal{K}}_\Lambda) \subseteq \overline{\mathcal{K}}_{(17 / 8) d s + \Lambda / 4}$. Taking $\Lambda = 4 d s$ gives $\frac{17}{8} d s + d s = \frac{25}{8} d s$, and applying $\mathcal{L}_{s, u}$ a second time gives $(\frac{17}{8} + \frac{25}{32}) d s = \frac{93}{32} d s < 3 d s$, proving~\eqref{eq:50} (since there are $3 \ge 1$ strictly positive summands when $f > 0$).
+
+(2) Let $f \in \mathcal{K}_{4 d s}$ and set $S = \sum_{z \in \mathcal{A}} f(z, c_z) > 0$. Since $d_F(v, w) \le 1 / d$ on each $C_z$, $e^{-4 s} f(z, c_z) \le f(z, w) \le e^{4 s} f(z, c_z)$ for all $w \in C_z$. Upper-bounding each weight by $e^{B(s, u)}$ gives $(\mathcal{L}_{s, u} f)(x, w) \le e^{B(s, u) + 4 s} S$, and iterating once more (using $3 < 4$ summands) gives $(\mathcal{L}_{s, u}^2 f)(y_1, v_1) \le 3 e^{2 B(s, u) + 4 s} S \le 4 e^{2 B(s, u) + 4 s} S$. Conversely, given any $y_2 \in \mathcal{A}$ and any target $z \in \mathcal{A}$, since $|\mathcal{A}| = 4$ we can pick an intermediate letter $x_0 \in \mathcal{A} \setminus \{y_2^{-1}, z^{-1}\}$, so that both transitions $y_2 \to x_0$ and $x_0 \to z$ are admissible. Lower-bounding sums by that single path and weights by $e^{-B(s, u)}$ yields $(\mathcal{L}_{s, u}^2 f)(y_2, v_2) \ge e^{-2 B(s, u) - 4 s} f(z, c_z)$ for every $z \in \mathcal{A}$. Averaging over the $4$ elements $z \in \mathcal{A}$ gives $(\mathcal{L}_{s, u}^2 f)(y_2, v_2) \ge \frac{1}{4} e^{-2 B(s, u) - 4 s} S$. Therefore $(\mathcal{L}_{s, u}^2 f)(y_1, v_1) \le 16 e^{4 B(s, u) + 8 s} (\mathcal{L}_{s, u}^2 f)(y_2, v_2) \le H(s, u) (\mathcal{L}_{s, u}^2 f)(y_2, v_2)$.
+
+(3) We first verify a uniform cone-dominance lemma: if $p, q \in \mathcal{K}_{3 d s}$ satisfy $p(y, v) \ge c q(y, v)$ everywhere with $c > 0$, then setting $\eta = \min(1 / 2, 1 / (8 e^{4 s})) \in (0, 1 / 2]$ gives $p - \eta c q \in \overline{\mathcal{K}}_{4 d s}$. Indeed, $p - \eta c q \ge (1 - \eta) c q > 0$, and for $v, w \in C_y$ with $r = d s \, d_F(v, w) \in [0, s]$, we need
+
+\[
+p(y, v) - \eta c q(y, v) \le e^{4 r} (p(y, w) - \eta c q(y, w)).
+\]
+
+Since $p(y, v) \le e^{3 r} p(y, w)$ and $q(y, w) \le e^{3 r} q(y, v) \le e^{4 s} q(y, v)$ while $p(y, w) \ge c q(y, w)$, the difference of the right-hand side minus the left-hand side is at least
+
+\[
+(e^{4 r} - e^{3 r}) p(y, w) - \eta c (e^{4 r} q(y, w) - q(y, v)) \ge c q(y, w) \left[e^{3 r} (e^r - 1) - \eta (e^{4 r} - e^{-3 r})\right].
+\]
+
+Because $e^r - 1 \ge r$ and $e^{4 r} - e^{-3 r} \le 7 r e^{4 r} \le 7 r e^{4 s}$ (by the mean value theorem on $[-3 r, 4 r]$), the bracket is at least $r (1 - 7 \eta e^{4 s}) \ge \frac{1}{8} r \ge 0$.
+
+Applying this lemma to any $g_1 = \mathcal{L}_{s, u}^2 f_1$ and $g_2 = \mathcal{L}_{s, u}^2 f_2$ with $f_1, f_2 \in \mathcal{K}_{4 d s}$ (so $g_1, g_2 \in \mathcal{K}_{3 d s}$ by~\eqref{eq:50}): let $\rho = g_1(y_0, v_0) / g_2(y_0, v_0) > 0$. By~\eqref{eq:51}, $H^{-1} \rho g_2 \le g_1 \le H \rho g_2$ everywhere (writing $H = H(s, u)$), so $m g_2 \preceq_{4 d s} g_1$ with $m = \eta H^{-1} \rho$, and symmetrically $m' g_1 \preceq_{4 d s} g_2$ with $m' = \eta H^{-1} \rho^{-1}$, giving $g_1 \preceq_{4 d s} M g_2$ with $M = (m')^{-1} = \eta^{-1} H \rho$. Thus $M / m = \eta^{-2} H^2 = \Delta(s, u) > 1$ (since $H \ge 1$ and $\eta \le 1 / 2$ give $\Delta \ge 4 > 1$).
+
+Now follow Birkhoff's hyperbolic-tangent contraction identity~\cite{Bir57}: suppose $f, g \in \mathcal{K}_{4 d s}$ satisfy $\alpha g \preceq_{4 d s} f \preceq_{4 d s} \beta g$ with $0 < \alpha \le \beta$. If $\alpha = \beta$, then $f = \alpha g$ and $\alpha' = \beta' = \alpha$ gives $\ln(\beta' / \alpha') = 0$. In general, for every $\varepsilon \in (0, \alpha)$, set $\widetilde{\alpha} = \alpha - \varepsilon > 0$ and $\widetilde{\beta} = \beta + \varepsilon > \widetilde{\alpha}$; then $f_1 = f - \widetilde{\alpha} g = (f - \alpha g) + \varepsilon g$ and $f_2 = \widetilde{\beta} g - f = (\beta g - f) + \varepsilon g$ both lie in the strict cone $\mathcal{K}_{4 d s}$. Writing $\mathcal{T} = \mathcal{L}_{s, u}^2$, linearity puts $\mathcal{T} f_1, \mathcal{T} f_2 \in \mathcal{T}(\mathcal{K}_{4 d s})$, so there exist $0 < m \le M$ with $M / m \le \Delta = \Delta(s, u)$ and $m \mathcal{T} f_2 \preceq_{4 d s} \mathcal{T} f_1 \preceq_{4 d s} M \mathcal{T} f_2$. Rearranging $\mathcal{T} f_1 = \mathcal{T} f - \widetilde{\alpha} \mathcal{T} g$ and $\mathcal{T} f_2 = \widetilde{\beta} \mathcal{T} g - \mathcal{T} f$ gives $\alpha_\varepsilon \mathcal{T} g \preceq_{4 d s} \mathcal{T} f \preceq_{4 d s} \beta_\varepsilon \mathcal{T} g$, where
+
+\[
+\alpha_\varepsilon = \frac{\widetilde{\alpha} + m \widetilde{\beta}}{1 + m}, \qquad \beta_\varepsilon = \frac{\widetilde{\alpha} + M \widetilde{\beta}}{1 + M}.
+\]
+
+Setting $r = \widetilde{\beta} / \widetilde{\alpha} > 1$ and using $M \le \Delta m$, we compute
+
+\[
+\frac{\beta_\varepsilon}{\alpha_\varepsilon} = \frac{(1 + m)(1 + M r)}{(1 + M)(1 + m r)} \le \frac{(1 + m)(1 + \Delta m r)}{(1 + \Delta m)(1 + m r)}.
+\]
+
+Write $q(t) = \ln \frac{(1 + t)(1 + \Delta t r)}{(1 + \Delta t)(1 + t r)}$ for $t > 0$. Differentiating with respect to $\ln r$ (at fixed $t > 0$) gives
+
+\[
+\begin{aligned}
+r \frac{\partial q}{\partial r} &= \frac{\Delta t r}{1 + \Delta t r} - \frac{t r}{1 + t r} = \frac{(\Delta - 1) t r}{(1 + t r)(1 + \Delta t r)} \\
+&= \frac{\Delta - 1}{(t r)^{-1} + \Delta (t r) + (\Delta + 1)} \le \frac{\Delta - 1}{2 \sqrt{\Delta} + \Delta + 1} = \frac{\sqrt{\Delta} - 1}{\sqrt{\Delta} + 1} = \kappa,
+\end{aligned}
+\]
+
+by AM--GM $(t r)^{-1} + \Delta (t r) \ge 2 \sqrt{\Delta}$. Since $q(t) = 0$ at $r = 1$, integrating over $[1, \widetilde{\beta} / \widetilde{\alpha}]$ yields $\ln(\beta_\varepsilon / \alpha_\varepsilon) \le \kappa \ln((\beta + \varepsilon) / (\alpha - \varepsilon))$. Because $\alpha_\varepsilon \in [\alpha - \varepsilon, \beta + \varepsilon]$ and $\beta_\varepsilon \in [\alpha - \varepsilon, \beta + \varepsilon]$ lie in a compact interval and $\overline{\mathcal{K}}_{4 d s}$ is closed under pointwise limits, passing to a convergent subsequence as $\varepsilon \downarrow 0$ produces $0 < \alpha' \le \beta'$ satisfying $\alpha' \mathcal{T} g \preceq_{4 d s} \mathcal{T} f \preceq_{4 d s} \beta' \mathcal{T} g$ and~\eqref{eq:52}.
+\end{proof}
+
+\begin{theorem}[Positive Perron--Frobenius eigenpair and regularity]\label{thm:5.2}
+For every $d \ge 3$, $s > 0$, and $u \in \mathbb{R}$, there exist a real number $\lambda(s, u) > 0$ and a function $h_{s, u} \in \mathcal{K}_{3 d s}$ such that:
+
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em]
+
+\item $\mathcal{L}_{s, u} h_{s, u} = \lambda(s, u) h_{s, u}$, $h_{s, u}(y_0, v_0) = 1$, and $H(s, u)^{-1} \le h_{s, u}(y, v) \le H(s, u)$ for all $(y, v) \in \mathcal{X}$;
+\item comparison principle: if $f \in \mathcal{K}_{4 d s}$ (or any continuous $f > 0$ on $\mathcal{X}$) satisfies $\mathcal{L}_{s, u} f \le \mu f$ everywhere, then $\lambda(s, u) \le \mu$, and if $\mathcal{L}_{s, u} f \ge \mu f$ everywhere, then $\lambda(s, u) \ge \mu$; in particular, $\lambda(s, u)$ is unique; and
+\item global log-Lipschitz continuity: for all $s_1, s_2 > 0$ and $u_1, u_2 \in \mathbb{R}$,
+
+\begin{equation}\label{eq:53}
+|\ln \lambda(s_1, u_1) - \ln \lambda(s_2, u_2)| \le \tau_{\max} |s_1 - s_2| + |u_1 - u_2|,
+\end{equation}
+
+where $\tau_{\max} = \sup_{x \ne y^{-1}, \, v} |\tau(x, y, v)| < \infty$. In particular, $(s, u) \mapsto \lambda(s, u)$ is jointly continuous on $(0, \infty) \times \mathbb{R}$.
+
+\end{enumerate}
+
+\end{theorem}
+
+\begin{proof}
+(1) Write $\mathcal{L} = \mathcal{L}_{s, u}$, $\mathcal{T} = \mathcal{L}^2$, $H = H(s, u)$, $\Delta = \Delta(s, u)$, and $\kappa = \kappa(s, u) \in (0, 1)$. For each $n \ge 1$, define the basepoint-normalized even iterate
+
+\[
+f_n(y, v) = \frac{(\mathcal{T}^n \mathbf{1})(y, v)}{(\mathcal{T}^n \mathbf{1})(y_0, v_0)}.
+\]
+
+Since $\mathbf{1} \in \mathcal{K}_{4 d s}$, each $f_n$ belongs to $\mathcal{T}(\mathcal{K}_{4 d s}) \subseteq \mathcal{K}_{3 d s}$, satisfies $f_n(y_0, v_0) = 1$, and satisfies $H^{-1} \le f_n(y, v) \le H$ by~\eqref{eq:51}. For any $m \ge 1$ and $k \ge 0$, both $\mathcal{T} \mathbf{1}$ and $\mathcal{T}^{k + 1} \mathbf{1}$ lie in $\mathcal{T}(\mathcal{K}_{4 d s})$, so by Lemma~\ref{lem:5.1}(3) there exist $0 < \alpha_0 \le \beta_0$ with $\ln(\beta_0 / \alpha_0) \le \ln \Delta$ and $\alpha_0 \mathcal{T} \mathbf{1} \preceq_{4 d s} \mathcal{T}^{k + 1} \mathbf{1} \preceq_{4 d s} \beta_0 \mathcal{T} \mathbf{1}$. Applying~\eqref{eq:52} $m - 1$ times yields $0 < \alpha \le \beta$ with $\ln(\beta / \alpha) \le \kappa^{m - 1} \ln \Delta$ and $\alpha \mathcal{T}^m \mathbf{1} \preceq_{4 d s} \mathcal{T}^{m + k} \mathbf{1} \preceq_{4 d s} \beta \mathcal{T}^m \mathbf{1}$. Rescaling by the positive basepoint ratio gives $\widetilde{\alpha} f_m \preceq_{4 d s} f_{m + k} \preceq_{4 d s} \widetilde{\beta} f_m$ with $\ln(\widetilde{\beta} / \widetilde{\alpha}) = \ln(\beta / \alpha) \le \kappa^{m - 1} \ln \Delta$. Evaluating at $(y_0, v_0)$ forces $\widetilde{\alpha} \le 1 \le \widetilde{\beta}$, so $e^{-\delta_m} \le \widetilde{\alpha} \le 1 \le \widetilde{\beta} \le e^{\delta_m}$ with $\delta_m = \kappa^{m - 1} \ln \Delta$. For every $(y, v) \in \mathcal{X}$, whenever $\delta_m \le 1$ we have $e^{\delta_m} - 1 \le 2 \delta_m$ and $1 - e^{-\delta_m} \le \delta_m \le 2 \delta_m$ (since $e^1 < 3$ and convexity of $\exp$ on $[0, 1]$ gives $e^\delta \le (1 - \delta) e^0 + \delta e^1 = 1 + (e - 1) \delta \le 1 + 2 \delta$ for $\delta \in [0, 1]$), giving
+
+\begin{equation}\label{eq:54}
+|f_{m + k}(y, v) - f_m(y, v)| \le 2 H \kappa^{m - 1} \ln \Delta.
+\end{equation}
+
+Thus $(f_n)$ is uniformly Cauchy on $\mathcal{X}$ and converges uniformly to a limit $g \in \mathcal{K}_{3 d s}$ satisfying $g(y_0, v_0) = 1$ and $H^{-1} \le g \le H$. Because $\mathcal{T}$ is continuous for uniform convergence (having at most $9$ bounded summands), $\mathcal{T} f_n \to \mathcal{T} g$ uniformly; since $\mathcal{T} f_n = \mu_n f_{n + 1}$ with $\mu_n = (\mathcal{T} f_n)(y_0, v_0) \to (\mathcal{T} g)(y_0, v_0) = \nu > 0$, we obtain $\mathcal{T} g = \nu g$.
+
+Now let $\lambda = \sqrt{\nu} > 0$ and form the symmetrized function
+
+\[
+\widetilde{h} = \lambda g + \mathcal{L} g, \qquad h_{s, u}(y, v) = \frac{\widetilde{h}(y, v)}{\widetilde{h}(y_0, v_0)}.
+\]
+
+Clearly $\widetilde{h} > 0$, and $\mathcal{L} \widetilde{h} = \lambda \mathcal{L} g + \mathcal{T} g = \lambda \mathcal{L} g + \lambda^2 g = \lambda \widetilde{h}$, so $\mathcal{L} h_{s, u} = \lambda h_{s, u}$ and $h_{s, u}(y_0, v_0) = 1$. Since $g \in \mathcal{K}_{3 d s}$ and $\mathcal{L}(\mathcal{K}_{3 d s}) \subseteq \mathcal{K}_{3 d s}$ by~\eqref{eq:50} ($\frac{17}{8} + \frac{3}{4} = \frac{23}{8} < 3$), we have $h_{s, u} \in \mathcal{K}_{3 d s}$. Finally, $\mathcal{L}^2 h_{s, u} = \lambda^2 h_{s, u}$ together with~\eqref{eq:51} yields $h_{s, u}(y_1, v_1) \le H h_{s, u}(y_2, v_2)$, and setting $(y_2, v_2) = (y_0, v_0)$ (respectively $(y_1, v_1) = (y_0, v_0)$) gives $H^{-1} \le h_{s, u} \le H$.
+
+(2) Since $f$ is continuous and strictly positive on the compact space $\mathcal{X}$, there exist $0 < c_1 \le c_2$ with $c_1 h_{s, u} \le f \le c_2 h_{s, u}$. If $\mathcal{L} f \le \mu f$ (so $\mu > 0$), iterating monotonicity of $\mathcal{L}$ gives $c_1 \lambda^n h_{s, u} = \mathcal{L}^n(c_1 h_{s, u}) \le \mathcal{L}^n f \le \mu^n f \le c_2 \mu^n h_{s, u}$ for all $n \ge 1$; evaluating at $(y_0, v_0)$ gives $(\lambda / \mu)^n \le c_2 / c_1$ for all $n \ge 1$, forcing $\lambda \le \mu$. The reverse inequality when $\mathcal{L} f \ge \mu f$ is identical.
+
+(3) Write $R = \tau_{\max} |s_1 - s_2| + |u_1 - u_2|$. For every admissible transition $(x, y, v)$, $|(-s_1 \tau(x, y, v) - u_1 \chi(x)) - (-s_2 \tau(x, y, v) - u_2 \chi(x))| \le R$ (as $|\chi(x)| \le 1$). Multiplying by $h_{s_2, u_2} > 0$ and summing gives $\mathcal{L}_{s_1, u_1} h_{s_2, u_2} \le e^R \mathcal{L}_{s_2, u_2} h_{s_2, u_2} = e^R \lambda(s_2, u_2) h_{s_2, u_2}$, so $\lambda(s_1, u_1) \le e^R \lambda(s_2, u_2)$ by (2). Exchanging $(s_1, u_1)$ and $(s_2, u_2)$ yields~\eqref{eq:53}.
+\end{proof}
+
+\subsection{Explicit asymmetry gap, construction of $(\delta_*, u_*)$, and critical exponent}
+
+We now combine the comparison principle (Theorem~\ref{thm:5.2}(2)) with elementary rational bounds to exploit the top-to-bottom Lyapunov asymmetry $a_+ > a_-$ and construct a critical pair $(\delta_*, u_*)$ satisfying~\eqref{eq:9} for every $d \ge 3$. Recall $M = 3^{d - 2} \ge 3$, $a_- = 4 M$, and $7 M \le a_+ < 8 M$, so $11 M \le a_+ + a_- < 12 M$ and $3 M \le a_+ - a_- < 4 M$. Define the test exponent
+
+\begin{equation}\label{eq:55}
+\bar{s}_d = \frac{2 (\ln 3 + 3 / 100)}{(a_+ + a_-) \mu_d} > 0.
+\end{equation}
+
+We record three elementary numerical inequalities (each checked by truncating the exponential series $\exp(x) = \sum_{k = 0}^\infty x^k / k!$ with rational arithmetic): $\ln 3 < 11 / 10$ (since $e^{11 / 10} > 3$), $e^{-83 / 100} > 43 / 100$ (since $e^{83 / 100} < 100 / 43$), and $e^{-151 / 100} > 22 / 100$ (since $e^{151 / 100} < 100 / 22$).
+
+\begin{lemma}[Coercivity in $u$ and the asymmetric test-exponent gap]\label{lem:5.3}
+For every $d \ge 3$:
+
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em]
+
+\item For every $s > 0$ and $u \in \mathbb{R}$,
+
+\begin{equation}\label{eq:56}
+\lambda(s, u) \ge 2 e^{-s (\mu_d a_+ + \ln(2 d) + 1) + |u|};
+\end{equation}
+
+in particular, $\lambda(s, u) \to \infty$ as $|u| \to \infty$.
+
+\item At $s = \bar{s}_d$ and $u_0 = -\frac{1}{2} \bar{s}_d \mu_d (a_+ - a_-) < 0$, one has $\lambda(\bar{s}_d, u_0) < 1$.
+\item For every $s \in (0, \bar{s}_d]$ and every $u \ge 0$, one has $\lambda(s, u) > 1$.
+
+\end{enumerate}
+
+\end{lemma}
+
+\begin{proof}
+(1) Suppose $u \ge 0$ (when $u < 0$, swap $\{a^-, b^-\}$ with $\{a^+, b^+\}$). Consider the closed two-cap subset $\mathcal{X}_- = C_{a^-} \sqcup C_{b^-} \subseteq \mathcal{X}$. For every $y \in \{a^-, b^-\}$, both letters $x \in \{a^-, b^-\}$ satisfy $x \ne y^{-1}$, $\chi(x) = -1$, and $\tau(x, y, v) \le \mu_d a_- + 1 \le \mu_d a_+ + \ln(2 d) + 1$ by~\eqref{eq:39}. Restricting the sum in $(\mathcal{L}_{s, u} h_{s, u})(y, v)$ to $x \in \{a^-, b^-\}$ and choosing $(y_*, v_*) \in \mathcal{X}_-$ minimizing the continuous positive function $h_{s, u}$ on $\mathcal{X}_-$ gives
+
+\[
+\lambda(s, u) h_{s, u}(y_*, v_*) = (\mathcal{L}_{s, u} h_{s, u})(y_*, v_*) \ge 2 e^{-s (\mu_d a_+ + \ln(2 d) + 1) + u} h_{s, u}(y_*, v_*).
+\]
+
+Dividing by $h_{s, u}(y_*, v_*) > 0$ yields~\eqref{eq:56}.
+
+(2) Put $s = \bar{s}_d$ and $u_0 = -\frac{1}{2} s \mu_d (a_+ - a_-) < 0$. By~\eqref{eq:28}, every $x \in \mathcal{A}$ satisfies either $(a(x), \chi(x)) = (a_+, 1)$ or $(a(x), \chi(x)) = (a_-, -1)$, so in both cases
+
+\[
+-s \mu_d a(x) - u_0 \chi(x) = -\frac{1}{2} s \mu_d (a_+ + a_-) = -\left(\ln 3 + \frac{3}{100}\right).
+\]
+
+Since $\mu_d = 100 d \ln(4 d) > 100 d \ln(2 d)$, $d \ge 3$, $a_+ + a_- \ge 11 M \ge 33$, and $\ln 3 < 11 / 10$, we have
+
+\begin{equation}\label{eq:57}
+s \ln(2 d) = \frac{2 (\ln 3 + 3 / 100) \ln(2 d)}{(a_+ + a_-) \cdot 100 d \ln(4 d)} < \frac{2.26}{33 \cdot 300} < \frac{1}{100}.
+\end{equation}
+
+By~\eqref{eq:39}, for every $(y, v) \in \mathcal{X}$ the constant test function $\mathbf{1}$ satisfies
+
+\[
+(\mathcal{L}_{\bar{s}_d, u_0} \mathbf{1})(y, v) \le 3 e^{s \ln(2 d) - \ln 3 - 3 / 100} = e^{s \ln(2 d) - 3 / 100} \le e^{-2 / 100} < 1,
+\]
+
+so $\lambda(\bar{s}_d, u_0) \le e^{-2 / 100} < 1$ by Theorem~\ref{thm:5.2}(2).
+
+(3) Let $0 < s \le \bar{s}_d$ and $u \ge 0$. Since $\tau(x, y, v) \le \mu_d a(x) + 1$ by~\eqref{eq:39}, with $1 < \ln(4 d)$, we have $\bar{s}_d < 2.26 / (33 \cdot 300 \ln 12) < 1 / 4000$. Using $a_- = 4 M$, $a_+ + a_- \ge 11 M$, and $\ln 3 + 3 / 100 < 113 / 100$,
+
+\[
+s (\mu_d a_- + 1) \le \bar{s}_d \mu_d a_- + \bar{s}_d < \frac{8}{11} \cdot \frac{113}{100} + \frac{1}{4000} = \frac{904}{1100} + \frac{1}{4000} < \frac{83}{100}.
+\]
+
+Likewise, since $x \mapsto 2 x / (x + a_-)$ is strictly increasing on $(0, \infty)$ and $a_+ < 8 M = 2 a_-$,
+
+\[
+s (\mu_d a_+ + 1) \le \bar{s}_d \mu_d a_+ + \bar{s}_d < \frac{4}{3} \cdot \frac{113}{100} + \frac{1}{4000} = \frac{452}{300} + \frac{1}{4000} < \frac{151}{100}.
+\]
+
+Consequently, $e^{-s \tau(x, y, v) - u \chi(x)}$ is strictly greater than $\frac{43}{100} e^u$ for $x \in \{a^-, b^-\}$ and strictly greater than $\frac{22}{100} e^{-u}$ for $x \in \{a^+, b^+\}$. Define the positive piecewise-constant test function $f(y, v) = 1$ for $y \in \{a^-, b^-\}$ and $f(y, v) = 7 / 10$ for $y \in \{a^+, b^+\}$ (continuous since the caps $C_y$ are disjoint). Write $\xi = e^u \ge 1$. For $y \in \{a^-, b^-\}$, the three admissible letters $x \ne y^{-1}$ consist of both negative letters and one positive letter, so
+
+\[
+\frac{(\mathcal{L}_{s, u} f)(y, v)}{f(y, v)} > 2 \cdot \frac{43}{100} \xi + \frac{7}{10} \cdot \frac{22}{100} \xi^{-1} = \frac{860 \xi + 154 \xi^{-1}}{1000} \ge \frac{1014}{1000}
+\]
+
+(because $860 \xi + 154 \xi^{-1} - 1014 = (\xi - 1)(860 - 154 \xi^{-1}) \ge 0$ for $\xi \ge 1$). For $y \in \{a^+, b^+\}$, the three admissible letters consist of one negative letter and both positive letters, so
+
+\[
+\frac{(\mathcal{L}_{s, u} f)(y, v)}{f(y, v)} > \frac{10}{7} \cdot \frac{43}{100} \xi + 2 \cdot \frac{22}{100} \xi^{-1} = \frac{430 \xi + 308 \xi^{-1}}{700} \ge \frac{738}{700}
+\]
+
+(because $430 \xi + 308 \xi^{-1} - 738 = (\xi - 1)(430 - 308 \xi^{-1}) \ge 0$ for $\xi \ge 1$). Thus $\mathcal{L}_{s, u} f \ge \frac{1014}{1000} f$ everywhere on $\mathcal{X}$, so $\lambda(s, u) \ge \frac{1014}{1000} > 1$ by Theorem~\ref{thm:5.2}(2).
+\end{proof}
+
+\begin{proposition}[Existence of the tilted critical pair $(\delta_*, u_*)$]\label{prop:5.4}
+For every $d \ge 3$, there exist real numbers $\delta_* \in (0, \bar{s}_d)$ and $u_* < 0$ such that:
+
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em]
+
+\item $\lambda(\delta_*, u_*) = 1$;
+\item $\lambda(\delta_*, u) \ge 1$ for every $u \in \mathbb{R}$; and
+\item for every $x, y \in \mathcal{A}$ with $x \ne y^{-1}$ and every $v \in C_y$, the shifted roof function is uniformly positive:
+
+\begin{equation}\label{eq:58}
+\tau(x, y, v) + \frac{u_*}{\delta_*} \chi(x) \ge 4 \mu_d > 0.
+\end{equation}
+
+\end{enumerate}
+
+\end{proposition}
+
+\begin{proof}
+Define the function $\Phi : (0, \bar{s}_d] \to \mathbb{R}$ by $\Phi(s) = \inf_{u \in \mathbb{R}} \lambda(s, u)$. For every $s \in (0, \bar{s}_d]$, Lemma~\ref{lem:5.3}(1) gives a finite radius $U(s) > 0$ such that $\lambda(s, u) \ge \lambda(s, 0)$ whenever $|u| > U(s)$; by continuity of $u \mapsto \lambda(s, u)$ (Theorem~\ref{thm:5.2}(3)) and compactness of $[-U(s), U(s)]$, the global minimum $\Phi(s)$ is attained at some $u_*(s) \in [-U(s), U(s)]$. Furthermore, with a single uniform radius $U_0 = \bar{s}_d (\mu_d a_+ + \ln(2 d) + 1) + 2$, Lemma~\ref{lem:5.3}(1) gives $\lambda(s, u) \ge 2 e^2 > 2$ whenever $s \in (0, \bar{s}_d]$ and $|u| > U_0$. Since $\lambda(\bar{s}_d, u_0) < 1$ (with $|u_0| < U_0$), every $s \in (0, \bar{s}_d]$ with $\Phi(s) \le 2$ attains $\Phi(s)$ inside the fixed compact interval $[-U_0, U_0]$, and~\eqref{eq:53} implies that $s \mapsto \min_{u \in [-U_0, U_0]} \lambda(s, u)$ is continuous on $(0, \bar{s}_d]$.
+
+At the right endpoint $s = \bar{s}_d$, Lemma~\ref{lem:5.3}(2) gives $\min_{u \in [-U_0, U_0]} \lambda(\bar{s}_d, u) \le \lambda(\bar{s}_d, u_0) < 1$. Near $s = 0$, take any $s_1 \in (0, \bar{s}_d]$ small enough that $s_1 (\mu_d a_+ + \ln(2 d) + 1) < \ln(3 / 2)$. Then for every $u \in \mathbb{R}$,~\eqref{eq:56} yields $\lambda(s_1, u) \ge 2 e^{-\ln(3 / 2) + |u|} \ge \frac{4}{3} > 1$, so $\min_{u \in [-U_0, U_0]} \lambda(s_1, u) \ge \frac{4}{3} > 1$. By the intermediate value theorem on $[s_1, \bar{s}_d]$, there exists $\delta_* \in (s_1, \bar{s}_d)$ with $\min_{u \in [-U_0, U_0]} \lambda(\delta_*, u) = 1$. Since $\lambda(\delta_*, u) > 2 > 1$ for all $|u| > U_0$, choosing $u_* \in [-U_0, U_0]$ with $\lambda(\delta_*, u_*) = 1$ establishes (1) and (2).
+
+By Lemma~\ref{lem:5.3}(3), since $0 < \delta_* < \bar{s}_d$ and $\lambda(\delta_*, u_*) = 1$, we cannot have $u_* \ge 0$; hence $u_* < 0$. It remains to verify~\eqref{eq:58}. Put $t_* = u_* / \delta_* < 0$. Applying~\eqref{eq:56} at $(\delta_*, u_*)$ with $\lambda(\delta_*, u_*) = 1$ and $|u_*| = -u_*$ gives $2 e^{-\delta_* (\mu_d a_+ + \ln(2 d) + 1) - u_*} \le 1$, so taking logarithms yields
+
+\[
+-u_* \le \delta_* (\mu_d a_+ + \ln(2 d) + 1) - \ln 2.
+\]
+
+In fact we obtain a sharper bound on $|t_*|$ by pairing $a^+$ and $a^-$ (or directly noticing that from $y = a^+$, the self-loop $a^+ \to a^+$ satisfies $h_{\delta_*, u_*} = \mathcal{L}_{\delta_*, u_*} h_{\delta_*, u_*}$, and restricting to the two-state positive sub-alphabet $\mathcal{X}_+ = C_{a^+} \sqcup C_{b^+}$ in~\eqref{eq:56} is what produced $2 e^{-\delta_* (\mu_d a_+ + \ln(2 d) + 1) - u_*} \le 1$): dividing by $\delta_* > 0$ and noting $-\ln(2) / \delta_* \le -(\ln 2) / \bar{s}_d$ gives
+
+\begin{equation}\label{eq:59}
+-t_* = \frac{-u_*}{\delta_*} \le \mu_d a_+ + \ln(2 d) + 1 - \frac{\ln 2}{\bar{s}_d}.
+\end{equation}
+
+Substitute~\eqref{eq:55} into $(\ln 2) / \bar{s}_d$: using $\ln 2 > 1 / 2$ (as $e^{1 / 2} < 2$) and $\ln 3 + 3 / 100 < 113 / 100$,
+
+\[
+\frac{\ln 2}{\bar{s}_d} = \frac{\ln 2}{2 (\ln 3 + 3 / 100)} (a_+ + a_-) \mu_d > \frac{25}{113} (a_+ + a_-) \mu_d.
+\]
+
+Therefore, for $x \in \{a^+, b^+\}$ ($\chi(x) = 1$, $a(x) = a_+$), combining~\eqref{eq:39} with~\eqref{eq:59} gives
+
+\[
+\tau(x, y, v) + t_* \ge (\mu_d a_+ - \ln(2 d)) - (\mu_d a_+ + \ln(2 d) + 1) + \frac{25}{113} (a_+ + a_-) \mu_d = \frac{25}{113} (a_+ + a_-) \mu_d - 2 \ln(2 d) - 1.
+\]
+
+Since $a_+ + a_- \ge 11 M \ge 33$, we have $\frac{25}{113} (a_+ + a_-) \ge \frac{825}{113} > 7$, while $2 \ln(2 d) + 1 < \mu_d$, so $\tau(x, y, v) + t_* \ge 6 \mu_d > 4 \mu_d$. For $x \in \{a^-, b^-\}$ ($\chi(x) = -1$, $a(x) = a_-$), since $t_* < 0$ we have $-t_* > 0$, so
+
+\[
+\tau(x, y, v) - t_* > \mu_d a_- - \ln(2 d) \ge 12 \mu_d - \mu_d = 11 \mu_d > 4 \mu_d.
+\]
+
+Thus~\eqref{eq:58} holds for every admissible transition.
+\end{proof}
+
+\begin{proposition}[Identification of the critical exponent $\delta(\Gamma_{t_*}) = \delta_*$]\label{prop:5.5}
+Let $(\delta_*, u_*)$ be as in Proposition~\ref{prop:5.4}, and set $t_* = u_* / \delta_* < 0$ and $\Gamma = \Gamma_{t_*}$. Then $(\delta_*, \infty) \subseteq \mathcal{C}(\Gamma) \subseteq [\delta_*, \infty)$, so $\mathcal{C}(\Gamma)$ is nonempty and $\delta(\Gamma) = \delta_* > 0$.
+
+\end{proposition}
+
+\begin{proof}
+Write $h = h_{\delta_*, u_*}$ and $H = H(\delta_*, u_*) \ge 1$, so $\mathcal{L}_{\delta_*, u_*} h = h$ and $H^{-1} \le h \le H$.
+
+First let $s > \delta_*$, so $s - \delta_* > 0$ and $s > 0$. For every admissible transition $(x, y, v)$, using $u_* = \delta_* t_*$ and~\eqref{eq:58},
+
+\[
+\begin{aligned}
+-s (\tau(x, y, v) + t_* \chi(x)) &= -(\delta_* \tau(x, y, v) + u_* \chi(x)) - (s - \delta_*) (\tau(x, y, v) + t_* \chi(x)) \\
+&\le -(\delta_* \tau(x, y, v) + u_* \chi(x)) - 4 (s - \delta_*) \mu_d.
+\end{aligned}
+\]
+
+Setting $\rho = e^{-4 (s - \delta_*) \mu_d} \in (0, 1)$, multiplying by $h(x, T_{x, y}(v)) > 0$, and summing over $x \ne y^{-1}$ gives $\mathcal{L}_{s, s t_*} h \le \rho \mathcal{L}_{\delta_*, u_*} h = \rho h$. By induction, $\mathcal{L}_{s, s t_*}^n h \le \rho^n h$, and using $H^{-1} \mathbf{1} \le h \le H \mathbf{1}$ gives $(\mathcal{L}_{s, s t_*}^n \mathbf{1})(y, c_y) \le H^2 \rho^n$ for all $n \ge 0$ and $y \in \mathcal{A}$. Since $\bigsqcup_{n = 0}^\infty \bigsqcup_{y \in \mathcal{A}} \mathcal{W}_n(y)$ surjects onto $\Gamma$ and the lower bound in~\eqref{eq:44} together with $s > 0$ gives $\|g_{t_*}(w)\|_F^{-s} \le e^{-s \tau_n(w, y, c_y) - s t_* \chi(w)}$, we deduce from~\eqref{eq:46} that
+
+\[
+\mathcal{P}_\Gamma(s) \le \sum_{n = 0}^\infty \sum_{y \in \mathcal{A}} (\mathcal{L}_{s, s t_*}^n \mathbf{1})(y, c_y) \le \sum_{n = 0}^\infty 4 H^2 \rho^n = \frac{4 H^2}{1 - \rho} < \infty.
+\]
+
+Hence $s \in \mathcal{C}(\Gamma)$, proving $(\delta_*, \infty) \subseteq \mathcal{C}(\Gamma)$ and $\mathcal{C}(\Gamma) \ne \varnothing$.
+
+Next let $s \in \mathcal{C}(\Gamma)$. By Proposition~\ref{prop:3.11}(1) (since $t_* \ne 0$) and Theorem~\ref{thm:1.2}(a), $s > 0$. Suppose for contradiction that $s < \delta_*$. Then for every admissible transition $(x, y, v)$,~\eqref{eq:58} implies $-s (\tau(x, y, v) + t_* \chi(x)) \ge -(\delta_* \tau(x, y, v) + u_* \chi(x))$, so $\mathcal{L}_{s, s t_*} h \ge \mathcal{L}_{\delta_*, u_*} h = h$, and iterating gives $(\mathcal{L}_{s, s t_*}^n \mathbf{1})(y_0, v_0) \ge H^{-2}$ for all $n \ge 0$. Because $w \mapsto g_{t_*}(w)$ injects $\bigsqcup_{n = 0}^\infty \mathcal{W}_n(y_0)$ into $\Gamma$ (Proposition~\ref{prop:4.2}(3)) and the upper bound in~\eqref{eq:44} gives $\|g_{t_*}(w)\|_F^{-s} \ge (4 d^{3 / 2})^{-s} e^{-s \tau_n(w, y_0, v_0) - s t_* \chi(w)}$, we obtain
+
+\[
+\mathcal{P}_\Gamma(s) \ge (4 d^{3 / 2})^{-s} \sum_{n = 0}^\infty (\mathcal{L}_{s, s t_*}^n \mathbf{1})(y_0, v_0) \ge (4 d^{3 / 2})^{-s} \sum_{n = 0}^\infty H^{-2} = \infty,
+\]
+
+contradicting $s \in \mathcal{C}(\Gamma)$. Therefore $\delta_* \le s$ for all $s \in \mathcal{C}(\Gamma)$, and combining with $(\delta_*, \infty) \subseteq \mathcal{C}(\Gamma)$ yields $\delta(\Gamma) = \delta_*$.
+\end{proof}
+
+\section{Complex Spectral Gap, Local Central Limit Theorem, and Critical Divergence on $N$}
+
+Fix $d \ge 3$ and a critical pair $(\delta_*, u_*)$ given by Proposition~\ref{prop:5.4}, with $t_* = u_* / \delta_* < 0$, $\Gamma = \Gamma_{t_*}$, and $N = N_{t_*} = \Gamma \cap \mathrm{SL}_d(\mathbb{R})$. Write $h = h_{\delta_*, u_*} \in \mathcal{K}_{3 d \delta_*}$ and $H = H(\delta_*, u_*) \ge 1$, so $\mathcal{L}_{\delta_*, u_*} h = h$, $h(y_0, v_0) = 1$, and $H^{-1} \le h \le H$.
+
+\subsection{The normalized complex Markov operator and its spectral gap}
+
+Let $C_{\mathrm{Lip}}(\mathcal{X}, \mathbb{C})$ be the complex Banach space of functions $f : \mathcal{X} \to \mathbb{C}$ having finite Lipschitz norm
+
+\begin{equation}\label{eq:60}
+\|f\|_{\mathrm{Lip}} = \|f\|_\infty + [f]_{\mathrm{Lip}}, \quad \|f\|_\infty = \sup_{(y, v) \in \mathcal{X}} |f(y, v)|, \quad [f]_{\mathrm{Lip}} = \sup_{y \in \mathcal{A}} \sup_{v, w \in C_y, \, v \ne w} \frac{|f(y, v) - f(y, w)|}{d_F(v, w)}.
+\end{equation}
+
+Completeness holds by standard uniform-plus-pointwise estimation: if $\sum_{n = 0}^\infty \|F_n\|_{\mathrm{Lip}} < \infty$, then $\sum_{n = 0}^\infty F_n$ converges uniformly on $\mathcal{X}$ to a function $F \in C_{\mathrm{Lip}}(\mathcal{X}, \mathbb{C})$ with $\|F\|_{\mathrm{Lip}} \le \sum_{n = 0}^\infty \|F_n\|_{\mathrm{Lip}}$, and similarly any $\|\cdot\|_{\mathrm{Lip}}$-Cauchy sequence converges in $\|\cdot\|_{\mathrm{Lip}}$. Notice also that $\|\mathbf{1} \cdot c\|_{\mathrm{Lip}} = |c|$ for every constant $c \in \mathbb{C}$, and that $C_{\mathrm{Lip}}(\mathcal{X}, \mathbb{C})$ is a Banach algebra with $\|f g\|_{\mathrm{Lip}} \le \|f\|_{\mathrm{Lip}} \|g\|_{\mathrm{Lip}}$.
+
+Define the Doob-normalized Markov transition weights for $x, y \in \mathcal{A}$ with $x \ne y^{-1}$ and $v \in C_y$ by
+
+\begin{equation}\label{eq:61}
+p(x, y, v) = h(y, v)^{-1} e^{-\delta_* \tau(x, y, v) - u_* \chi(x)} h(x, T_{x, y}(v)).
+\end{equation}
+
+Since $\mathcal{L}_{\delta_*, u_*} h = h$, we have $\sum_{x \ne y^{-1}} p(x, y, v) = 1$ for every $(y, v) \in \mathcal{X}$. Moreover, there exist explicit constants $p_{\min} \in (0, 1]$ and $L_p > 0$ such that $p_{\min} \le p(x, y, v) \le 1$ and $|p(x, y, v) - p(x, y, w)| \le L_p d_F(v, w)$ for all $x \ne y^{-1}$ and $v, w \in C_y$ (using $h \in \mathcal{K}_{3 d \delta_*}$,~\eqref{eq:36}, and~\eqref{eq:41}, since $p(x, y, v) \le e^{7 d \delta_* d_F(v, w)} p(x, y, w)$ and $7 d \delta_* d_F(v, w) \le 7 \delta_*$ imply $p(x, y, v) - p(x, y, w) \le 7 d \delta_* e^{7 \delta_*} d_F(v, w)$).
+
+For any multiplier $\phi : \mathcal{A} \to \mathbb{C}$, define the bounded linear operator $\mathcal{K}_\phi$ on $C_{\mathrm{Lip}}(\mathcal{X}, \mathbb{C})$ by
+
+\begin{equation}\label{eq:62}
+(\mathcal{K}_\phi f)(y, v) = \sum_{x \ne y^{-1}} p(x, y, v) \phi(x) f(x, T_{x, y}(v)).
+\end{equation}
+
+If $|\phi(x)| \le M_\phi$ for all $x \in \mathcal{A}$, then using $\sum_{x \ne y^{-1}} p(x, y, v) = 1$ and~\eqref{eq:36} yields the fundamental Lasota--Yorke inequality
+
+\begin{equation}\label{eq:63}
+\|\mathcal{K}_\phi f\|_\infty \le M_\phi \|f\|_\infty, \qquad [\mathcal{K}_\phi f]_{\mathrm{Lip}} \le 3 L_p M_\phi \|f\|_\infty + \frac{1}{4} M_\phi [f]_{\mathrm{Lip}},
+\end{equation}
+
+and hence $\|\mathcal{K}_\phi f\|_{\mathrm{Lip}} \le (1 + 3 L_p) M_\phi \|f\|_{\mathrm{Lip}}$. Specializing to $\phi(x) = e^{z \chi(x)}$ ($z \in \mathbb{C}$) and to $\phi(x) = \chi(x)$ defines the complex perturbed transfer operator $\mathcal{M}_z$ and its first derivative operator $\mathcal{D}$:
+
+\begin{equation}\label{eq:64}
+(\mathcal{M}_z f)(y, v) = \sum_{x \ne y^{-1}} p(x, y, v) e^{z \chi(x)} f(x, T_{x, y}(v)), \qquad (\mathcal{D} f)(y, v) = \sum_{x \ne y^{-1}} p(x, y, v) \chi(x) f(x, T_{x, y}(v)).
+\end{equation}
+
+In particular, $\mathcal{M}_0 \mathbf{1} = \mathbf{1}$, and for real functions $r : \mathcal{X} \to \mathbb{R}$, induction gives $(\mathcal{M}_0^n r)(y, v) = h(y, v)^{-1} (\mathcal{L}_{\delta_*, u_*}^n (h r))(y, v)$. Because $\chi(x) \in \{-1, 1\}$ gives $\chi(x)^2 = 1$ (so $\mathcal{M}_0'' = \mathcal{M}_0$ identically), the elementary Taylor estimates $|e^{\pm z} - 1| \le 2 |z|$, $|e^{\pm z} - (1 \pm z)| \le |z|^2$, and $|e^{\pm z} - (1 \pm z + \frac{1}{2} z^2)| \le |z|^3$ for $|z| \le 1$ combined with~\eqref{eq:63} yield, for $K_{\mathrm{op}} = 1 + 3 L_p$, every $f \in C_{\mathrm{Lip}}(\mathcal{X}, \mathbb{C})$, and every $|z|, |z_1|, |z_2| \le 1$:
+
+\begin{equation}\label{eq:65}
+\begin{aligned}
+\|\mathcal{M}_z f - \mathcal{M}_0 f\|_{\mathrm{Lip}} &\le 2 K_{\mathrm{op}} |z| \|f\|_{\mathrm{Lip}}, \\
+\|\mathcal{M}_{z_1} f - \mathcal{M}_{z_2} f\|_{\mathrm{Lip}} &\le 3 K_{\mathrm{op}} |z_1 - z_2| \|f\|_{\mathrm{Lip}}, \\
+\|\mathcal{M}_z f - \mathcal{M}_0 f - z \mathcal{D} f\|_{\mathrm{Lip}} &\le K_{\mathrm{op}} |z|^2 \|f\|_{\mathrm{Lip}}, \\
+\left\|\mathcal{M}_z f - \mathcal{M}_0 f - z \mathcal{D} f - \tfrac{1}{2} z^2 \mathcal{M}_0 f\right\|_{\mathrm{Lip}} &\le K_{\mathrm{op}} |z|^3 \|f\|_{\mathrm{Lip}}.
+\end{aligned}
+\end{equation}
+
+\begin{proposition}[Invariant probability functional and exponential spectral gap of $\mathcal{M}_0$]\label{prop:6.1}
+There exist constants $C_0 \ge 1$, $\gamma_0 \in (0, 1)$, and a complex-linear functional $\ell : C_{\mathrm{Lip}}(\mathcal{X}, \mathbb{C}) \to \mathbb{C}$ such that:
+
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em]
+
+\item $\ell(\mathbf{1} \cdot c) = c$ for all $c \in \mathbb{C}$, $|\ell(f)| \le \|f\|_{\mathrm{Lip}}$, and $\ell(\mathcal{M}_0 f) = \ell(f)$ for all $f \in C_{\mathrm{Lip}}(\mathcal{X}, \mathbb{C})$; if $f$ is real-valued then $\ell(f) \in \mathbb{R}$, and if $f$ is real-valued with $f \ge 0$ everywhere then $\ell(f) \ge 0$ (and $\ell(f) \ge \inf_{\mathcal{X}} f$); and
+\item for every $f \in C_{\mathrm{Lip}}(\mathcal{X}, \mathbb{C})$ and every $n \ge 0$,
+
+\begin{equation}\label{eq:66}
+\|\mathcal{M}_0^n f - \ell(f) \mathbf{1}\|_{\mathrm{Lip}} \le C_0 \gamma_0^n \|f\|_{\mathrm{Lip}}.
+\end{equation}
+
+\end{enumerate}
+
+\end{proposition}
+
+\begin{proof}
+Set $\kappa = \kappa(\delta_*, u_*) \in (0, 1)$ and $\gamma_0 = \sqrt{\kappa} \in (0, 1)$ from Lemma~\ref{lem:5.1}(3), and write $\mathcal{L} = \mathcal{L}_{\delta_*, u_*}$. First let $q : \mathcal{X} \to \mathbb{R}$ be a positive real function such that $g = h q \in \mathcal{K}_{4 d \delta_*}$ and $0 < q \le Q$ everywhere. Both $\mathcal{L}^2 g$ and $\mathcal{L}^2 h = h$ lie in $\mathcal{L}^2(\mathcal{K}_{4 d \delta_*})$, so by Lemma~\ref{lem:5.1}(3) and $m$-fold iteration of~\eqref{eq:52}, for every $m \ge 0$ there exist $0 < \alpha_m \le \beta_m$ with $\ln(\beta_m / \alpha_m) \le \kappa^m \ln \Delta(\delta_*, u_*) = \varepsilon_m$ and $\alpha_m h \preceq_{4 d \delta_*} \mathcal{L}^{2 (m + 1)} g \preceq_{4 d \delta_*} \beta_m h$. Write $q_m(y, v) = h(y, v)^{-1} (\mathcal{L}^{2 (m + 1)} g)(y, v) = (\mathcal{M}_0^{2 (m + 1)} q)(y, v)$ and $c_m = q_m(y_0, v_0) \in [\alpha_m, \beta_m] \cap [0, Q]$. Whenever $\varepsilon_m \le 1$, we have $\beta_m - \alpha_m \le 2 \varepsilon_m \alpha_m \le 2 \varepsilon_m Q$, which gives the uniform bound $|q_m(y, v) - c_m| \le 2 \varepsilon_m Q$ and, using the cone inequality $(q_m - \alpha_m) h \in \overline{\mathcal{K}}_{4 d \delta_*}$ together with $h \in \mathcal{K}_{3 d \delta_*}$, yields $(q_m(y, v) - \alpha_m) \le e^{7 d \delta_* d_F(v, w)} (q_m(y, w) - \alpha_m)$ and hence the matching Lipschitz bound
+
+\[
+[q_m - c_m]_{\mathrm{Lip}} = [q_m]_{\mathrm{Lip}} \le 7 d \delta_* e^{7 \delta_*} \|q_m - \alpha_m\|_\infty \le 14 d \delta_* e^{7 \delta_*} \varepsilon_m Q.
+\]
+
+Thus $\|q_m - c_m \mathbf{1}\|_{\mathrm{Lip}} \le C_{\mathrm{cone}} Q \kappa^m$ once $\varepsilon_m \le 1$. Moreover, $\mathcal{M}_0^{2 k} q_m = q_{m + k}$ preserves pointwise bounds between $c_m - 2 \varepsilon_m Q$ and $c_m + 2 \varepsilon_m Q$, so $|c_{m + k} - c_m| \le 2 \varepsilon_m Q \to 0$; hence $c_m$ converges to a limit $c(q) \in [0, Q]$ satisfying $\|\mathcal{M}_0^{2 (m + 1)} q - c(q) \mathbf{1}\|_{\mathrm{Lip}} \le 2 C_{\mathrm{cone}} Q \kappa^m$ for all $m \ge M_0$ (where $M_0$ depends only on $\kappa$ and $\Delta(\delta_*, u_*)$, not on $q$ or $Q$).
+
+Next let $r : \mathcal{X} \to \mathbb{R}$ be any real Lipschitz function with $N_r = \|r\|_{\mathrm{Lip}} > 0$ (if $N_r = 0$, $r = 0$ and $c = 0$). Shift $r$ by $A = K_{\mathrm{shift}} N_r$ with $K_{\mathrm{shift}} = 1 + 1 / (d \delta_*)$: then $q = r + A$ satisfies $N_r / (d \delta_*) \le q \le (K_{\mathrm{shift}} + 1) N_r$ and $|q(y, v) - q(y, w)| \le N_r d_F(v, w) \le d \delta_* q(y, w) d_F(v, w) \le (e^{d \delta_* d_F(v, w)} - 1) q(y, w)$, so $q \in \mathcal{K}_{d \delta_*}$ and therefore $g = h q \in \mathcal{K}_{4 d \delta_*}$ (as $h \in \mathcal{K}_{3 d \delta_*}$). Setting $\ell_{\mathbb{R}}(r) = c(q) - A \in [-N_r, N_r]$ and using $\mathcal{M}_0^n q = \mathcal{M}_0^n r + A \mathbf{1}$ transfers the even-step decay (and odd steps $2 j + 1$ via $\|\mathcal{M}_0 (\mathcal{M}_0^{2 j} q - c(q) \mathbf{1})\|_{\mathrm{Lip}} \le K_{\mathrm{op}} \|\mathcal{M}_0^{2 j} q - c(q) \mathbf{1}\|_{\mathrm{Lip}}$, and the finitely many indices $n < 2 (M_0 + 1)$ by inflating the constant) to $\|\mathcal{M}_0^n r - \ell_{\mathbb{R}}(r) \mathbf{1}\|_{\mathrm{Lip}} \le C_{\mathrm{real}} \gamma_0^n \|r\|_{\mathrm{Lip}}$ for all $n \ge 0$.
+
+Finally, decompose any $f \in C_{\mathrm{Lip}}(\mathcal{X}, \mathbb{C})$ into its real and imaginary parts $f = f_1 + i f_2$ (each with $\|f_j\|_{\mathrm{Lip}} \le \|f\|_{\mathrm{Lip}}$) and set $\ell(f) = \ell_{\mathbb{R}}(f_1) + i \ell_{\mathbb{R}}(f_2)$. Because $\mathcal{M}_0$ has real positive weights,~\eqref{eq:66} follows with $C_0 = \max(1, 2 C_{\mathrm{real}})$. In particular, $\ell(f) = \lim_{n \to \infty} (\mathcal{M}_0^n f)(y_0, v_0)$ holds pointwise for every $f \in C_{\mathrm{Lip}}(\mathcal{X}, \mathbb{C})$, which yields immediately $\mathbb{C}$-linearity, $\ell(\mathbf{1} \cdot c) = c$, $|\ell(f)| \le \|f\|_\infty \le \|f\|_{\mathrm{Lip}}$, invariance $\ell(\mathcal{M}_0 f) = \lim_{n \to \infty} (\mathcal{M}_0^{n + 1} f)(y_0, v_0) = \ell(f)$, reality on real functions, and monotonicity $\ell(f) \ge \inf_{\mathcal{X}} f$ from $\mathcal{M}_0^n \mathbf{1} = \mathbf{1}$ and positivity of $p$.
+\end{proof}
+
+\subsection{Analytic Schur perturbation, vanishing drift, and positive variance}
+
+\begin{proposition}[Vanishing-drift local spectral expansion with $\sigma^2 > 0$]\label{prop:6.2}
+There exist constants $\theta_0 \in (0, \min(1, \pi / 2)]$, $\sigma^2 > 0$, $C_\alpha > 0$, $C_{\mathrm{err}} > 0$, $\gamma_1 \in (0, 1)$, and functions $\lambda_F, \alpha_F : \mathbb{R} \to \mathbb{C}$ such that for every $\theta \in [-\theta_0, \theta_0]$:
+
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em]
+
+\item $|\lambda_F(\theta) - (1 - \sigma^2 \theta^2)| \le \frac{1}{4} \sigma^2 \theta^2$;
+\item $|\mathrm{Im}\,\lambda_F(\theta)| \le C_\alpha |\theta|^3$;
+\item $|\alpha_F(\theta)| \le \min(1 / 4, C_\alpha |\theta|)$; and
+\item for every integer $n \ge 0$,
+
+\begin{equation}\label{eq:67}
+\left|(\mathcal{M}_{i \theta}^n \mathbf{1})(y_0, v_0) - \lambda_F(\theta)^n (1 + \alpha_F(\theta))\right| \le C_{\mathrm{err}} \gamma_1^n.
+\end{equation}
+
+\end{enumerate}
+
+\end{proposition}
+
+\begin{proof}
+Set $\mathcal{V}_0 = \{r \in C_{\mathrm{Lip}}(\mathcal{X}, \mathbb{C}) : \ell(r) = 0\}$ and introduce the projection $\mathcal{Q} f = f - \ell(f) \mathbf{1} \in \mathcal{V}_0$, which satisfies $\|\mathcal{Q} f\|_{\mathrm{Lip}} \le 2 \|f\|_{\mathrm{Lip}}$ and $\mathcal{Q} \mathcal{M}_0 = \mathcal{M}_0 \mathcal{Q}$ (as $\mathcal{M}_0 \mathbf{1} = \mathbf{1}$ and $\ell \circ \mathcal{M}_0 = \ell$).
+
+\emph{Step 1: Neumann resolvent on $\mathcal{V}_0$.} For every $r \in \mathcal{V}_0$,~\eqref{eq:66} gives $\|\mathcal{M}_0^n r\|_{\mathrm{Lip}} \le C_0 \gamma_0^n \|r\|_{\mathrm{Lip}}$, so $\sum_{n = 0}^\infty \|\mathcal{M}_0^n r\|_{\mathrm{Lip}} \le C_{\mathrm{res}} \|r\|_{\mathrm{Lip}}$ with $C_{\mathrm{res}} = C_0 / (1 - \gamma_0)$. Thus the Neumann series $\mathcal{R}_0 r = \sum_{n = 0}^\infty \mathcal{M}_0^n r$ converges in $C_{\mathrm{Lip}}(\mathcal{X}, \mathbb{C})$ and defines a linear operator $\mathcal{R}_0 : \mathcal{V}_0 \to \mathcal{V}_0$ satisfying $\|\mathcal{R}_0 r\|_{\mathrm{Lip}} \le C_{\mathrm{res}} \|r\|_{\mathrm{Lip}}$, $(I - \mathcal{M}_0) \mathcal{R}_0 r = \mathcal{R}_0 (I - \mathcal{M}_0) r = r$, and reality preservation (if $r \in \mathcal{V}_0$ is real-valued, so is $\mathcal{R}_0 r$).
+
+\emph{Step 2: Banach-fixed-point eigenpair $(\mu(z), \mathbf{1} + w(z))$.} For small $|z| \le r_0 \le 1$, seek an eigenfunction $f_z = \mathbf{1} + w(z)$ with $w(z) \in \mathcal{V}_0$, $\|w(z)\|_{\mathrm{Lip}} \le 1 / 2$, and eigenvalue $\mu(z) = \ell(\mathcal{M}_z(\mathbf{1} + w(z)))$. Applying $\mathcal{Q}$ to $\mathcal{M}_z(\mathbf{1} + w) = \mu \cdot (\mathbf{1} + w)$ yields the equivalent fixed-point equation in $\mathcal{V}_0$:
+
+\begin{equation}\label{eq:68}
+w = \Phi_z(w) = \mathcal{R}_0\left(\mathcal{Q}(\mathcal{M}_z \mathbf{1}) + \mathcal{Q}((\mathcal{M}_z - \mathcal{M}_0) w) + (1 - \ell(\mathcal{M}_z(\mathbf{1} + w))) w\right),
+\end{equation}
+
+since subtracting $\mathcal{M}_0 w$ from $\mathcal{Q}(\mathcal{M}_z(\mathbf{1} + w)) = \ell(\mathcal{M}_z(\mathbf{1} + w)) w$ leaves $(I - \mathcal{M}_0) w$ equal to the argument of $\mathcal{R}_0$ (which lies in $\mathcal{V}_0$). Writing $\mathcal{E}_z = \mathcal{M}_z - \mathcal{M}_0$,~\eqref{eq:65} gives $\|\mathcal{E}_z f\|_{\mathrm{Lip}} \le 2 K_{\mathrm{op}} |z| \|f\|_{\mathrm{Lip}}$ and $|1 - \ell(\mathcal{M}_z(\mathbf{1} + w))| = |\ell(\mathcal{E}_z(\mathbf{1} + w))| \le 3 K_{\mathrm{op}} |z|$ whenever $\|w\|_{\mathrm{Lip}} \le 1 / 2$. Choosing $r_0 \in (0, 1]$ with $20 C_{\mathrm{res}} K_{\mathrm{op}} r_0 \le 1 / 2$, for every $|z| \le r_0$ the map $\Phi_z$ sends the closed ball $\mathcal{B} = \{w \in \mathcal{V}_0 : \|w\|_{\mathrm{Lip}} \le 1 / 2\}$ into itself and satisfies $\|\Phi_z(w) - \Phi_z(w')\|_{\mathrm{Lip}} \le \frac{1}{2} \|w - w'\|_{\mathrm{Lip}}$ on $\mathcal{B}$. Iterating from $0$ produces a unique fixed point $w(z) \in \mathcal{B}$ (real-valued when $z \in [-r_0, r_0]$ is real, since $\Phi_z$ then preserves real-valued functions), satisfying
+
+\begin{equation}\label{eq:69}
+\mathcal{M}_z(\mathbf{1} + w(z)) = \mu(z) (\mathbf{1} + w(z)), \qquad \mu(z) = \ell(\mathcal{M}_z(\mathbf{1} + w(z))), \qquad \|w(z)\|_{\mathrm{Lip}} \le C_w |z|,
+\end{equation}
+
+with $C_w = 8 C_{\mathrm{res}} K_{\mathrm{op}}$. Moreover, setting $d_1 = \mathcal{D} \mathbf{1}$ and $w_1 = \mathcal{R}_0(\mathcal{Q} d_1) \in \mathcal{V}_0$ (which solves $(I - \mathcal{M}_0) w_1 = d_1 - \ell(d_1) \mathbf{1}$), subtracting $z w_1$ from~\eqref{eq:68} and applying~\eqref{eq:65} yields the first-order eigenvector expansion
+
+\begin{equation}\label{eq:70}
+\|w(z) - z w_1\|_{\mathrm{Lip}} \le C_{w, 2} |z|^2 \qquad (|z| \le r_0).
+\end{equation}
+
+\emph{Step 3: Vanishing drift $\ell(d_1) = 0$.} For real $x \in [-r_0, r_0]$ sufficiently small that $C_w |x| \le 1 / 2$, the real eigenfunction $1 + w(x)$ satisfies $1 + w(x) \ge 1 / 2 > 0$ everywhere, so $g_x = h (1 + w(x)) > 0$ is continuous and satisfies $\mathcal{L}_{\delta_*, u_* - x} g_x = \mu(x) g_x$ with $\mu(x) \in \mathbb{R}$. By Theorem~\ref{thm:5.2}(2) and Proposition~\ref{prop:5.4}(2), $\mu(x) = \lambda(\delta_*, u_* - x) \ge 1$ for all small real $x$. On the other hand, expanding $\mu(x) = \ell(\mathcal{M}_x \mathbf{1}) + \ell(\mathcal{E}_x w(x))$ via~\eqref{eq:65} and~\eqref{eq:69} gives $|\mu(x) - (1 + x \ell(d_1))| \le K_{\mathrm{op}} (1 + 2 C_w) x^2$. Combined with $\mu(x) \ge 1$, this gives $x \ell(d_1) \ge -K_{\mathrm{op}} (1 + 2 C_w) x^2$ for all small positive and negative $x$; dividing by $x > 0$ and sending $x \downarrow 0$ yields $\ell(d_1) \ge 0$, while taking $x < 0$ yields $\ell(d_1) \le 0$. Hence $\ell(d_1) = 0$, so $d_1 \in \mathcal{V}_0$, $w_1 = \mathcal{R}_0 d_1$ is real-valued, and
+
+\begin{equation}\label{eq:71}
+w_1(y, v) - (\mathcal{M}_0 w_1)(y, v) = (\mathcal{D} \mathbf{1})(y, v) \qquad ((y, v) \in \mathcal{X}).
+\end{equation}
+
+\emph{Step 4: Quadratic coefficient and strictly positive variance $\sigma^2 > 0$.} Using $\ell(d_1) = 0$, $\ell(w(z)) = 0$, $\ell(\mathcal{M}_0 f) = \ell(f)$,~\eqref{eq:65}, and~\eqref{eq:70}, we expand $\mu(z) = \ell(\mathcal{M}_z \mathbf{1}) + \ell((\mathcal{M}_z - \mathcal{M}_0) w(z))$ to third order:
+
+\begin{equation}\label{eq:72}
+\left|\mu(z) - \left(1 + z^2 \left(\tfrac{1}{2} + \ell(\mathcal{D} w_1)\right)\right)\right| \le C_3 |z|^3 \qquad (|z| \le r_0),
+\end{equation}
+
+where $C_3 = K_{\mathrm{op}} (1 + C_{w, 2} + \|w_1\|_{\mathrm{Lip}} + C_w)$. Define $\sigma^2 = \frac{1}{2} + \ell(\mathcal{D} w_1) \in \mathbb{R}$. We recognize $2 \sigma^2$ as an explicit nonnegative coboundary square via~\eqref{eq:71}: define the real continuous cocycle defect
+
+\begin{equation}\label{eq:73}
+\psi(x, y, v) = \chi(x) + w_1(x, T_{x, y}(v)) - w_1(y, v), \qquad V(y, v) = \sum_{x \ne y^{-1}} p(x, y, v) \psi(x, y, v)^2 \ge 0.
+\end{equation}
+
+Because $\chi(x)^2 = 1$ and $\sum_{x \ne y^{-1}} p(x, y, v) = 1$, while~\eqref{eq:71} states that the weighted sum $\sum_{x \ne y^{-1}} p(x, y, v) \psi(x, y, v)$ vanishes, expanding $V(y, v)$ directly yields
+
+\[
+\begin{aligned}
+V(y, v) &= \sum_{x \ne y^{-1}} p(x, y, v) \left(1 + 2 \chi(x) w_1(x, T_{x, y}(v)) + w_1(x, T_{x, y}(v))^2\right) \\
+&\quad - 2 w_1(y, v) \sum_{x \ne y^{-1}} p(x, y, v) \left(\chi(x) + w_1(x, T_{x, y}(v))\right) + w_1(y, v)^2 \\
+&= 1 + 2 (\mathcal{D} w_1)(y, v) + (\mathcal{M}_0 (w_1^2))(y, v) - w_1(y, v)^2,
+\end{aligned}
+\]
+
+because the middle sum equals $w_1(y, v)$ by~\eqref{eq:71}, giving $-2 w_1(y, v)^2 + w_1(y, v)^2 = -w_1(y, v)^2$. Note that $w_1^2 \in C_{\mathrm{Lip}}(\mathcal{X}, \mathbb{C})$, so $\ell(\mathcal{M}_0(w_1^2)) = \ell(w_1^2)$ cancels $-\ell(w_1^2)$, leaving the exact identity
+
+\begin{equation}\label{eq:74}
+2 \sigma^2 = 1 + 2 \ell(\mathcal{D} w_1) = \ell(V).
+\end{equation}
+
+To prove $\sigma^2 > 0$, consider the self-admissible letter $y_0 = a^+$ ($y_0 \ne y_0^{-1}$) with $\chi(y_0) = 1$. Because $T_{y_0, y_0} : C_{y_0} \to C_{y_0}$ satisfies $d_F(T_{y_0, y_0}(v), T_{y_0, y_0}(w)) \le \frac{1}{4} d_F(v, w)$ on the compact metric space $C_{y_0}$, the iterates $T_{y_0, y_0}^m(v_0)$ are Cauchy and converge to a fixed point $v_{\mathrm{fix}} \in C_{y_0}$ with $T_{y_0, y_0}(v_{\mathrm{fix}}) = v_{\mathrm{fix}}$. At $v_{\mathrm{fix}}$, the coboundary cancels identically:
+
+\[
+\psi(y_0, y_0, v_{\mathrm{fix}}) = \chi(y_0) + w_1(y_0, v_{\mathrm{fix}}) - w_1(y_0, v_{\mathrm{fix}}) = 1, \qquad V(y_0, v_{\mathrm{fix}}) \ge p_{\min} > 0.
+\]
+
+Choose $\rho_1 > 0$ so that $V(y_0, v) \ge \frac{1}{2} p_{\min}$ for all $v \in C_{y_0}$ with $d_F(v, v_{\mathrm{fix}}) \le \rho_1$, and choose $K \ge 1$ with $4^{-K} / d \le \rho_1$. Then for \emph{every} $w \in C_{y_0}$, $d_F(T_{y_0, y_0}^K(w), v_{\mathrm{fix}}) = d_F(T_{y_0, y_0}^K(w), T_{y_0, y_0}^K(v_{\mathrm{fix}})) \le 4^{-K} d_F(w, v_{\mathrm{fix}}) \le 4^{-K} / d \le \rho_1$, so $V(y_0, T_{y_0, y_0}^K(w)) \ge \frac{1}{2} p_{\min}$. Given any $(y, v) \in \mathcal{X}$, pick $x_1 \in \mathcal{A} \setminus \{y^{-1}, y_0^{-1}\}$, step $y \to x_1 \to y_0$, and then apply $y_0$ a further $K$ times: since $V \ge 0$ everywhere, this single path of length $K + 2$ shows
+
+\[
+(\mathcal{M}_0^{K + 2} V)(y, v) \ge p_{\min}^{K + 2} \cdot \frac{1}{2} p_{\min} = \frac{1}{2} p_{\min}^{K + 3} > 0 \qquad ((y, v) \in \mathcal{X}).
+\]
+
+By invariance and positivity of $\ell$ (Proposition~\ref{prop:6.1}(1)), $2 \sigma^2 = \ell(V) = \ell(\mathcal{M}_0^{K + 2} V) \ge \frac{1}{2} p_{\min}^{K + 3} > 0$, so $\sigma^2 > 0$.
+
+\emph{Step 5: Imaginary-axis specialization and spectral-projection iteration.} Set $\lambda_F(\theta) = \mu(i \theta)$ for $|\theta| \le r_0$. Substituting $z = i \theta$ ($z^2 = -\theta^2$, $|z| = |\theta|$) into~\eqref{eq:72} yields $|\lambda_F(\theta) - (1 - \sigma^2 \theta^2)| \le C_3 |\theta|^3$, so whenever $|\theta| \le \sigma^2 / (4 C_3)$ we obtain (1), and since $1 - \sigma^2 \theta^2 \in \mathbb{R}$ we also get $|\mathrm{Im}\,\lambda_F(\theta)| \le C_3 |\theta|^3$, yielding (2).
+
+To obtain the iterate formula~\eqref{eq:67}, we use the rank-one decomposition relative to $f_z = \mathbf{1} + w(z)$: for any $f \in C_{\mathrm{Lip}}(\mathcal{X}, \mathbb{C})$, write $f = \ell(f) f_z + r$ with $r = \mathcal{Q} f - \ell(f) w(z) \in \mathcal{V}_0$. Applying $\mathcal{M}_z$ writes $\mathcal{M}_z^n \mathbf{1} = c_n(z) f_z + r_n(z)$ with $c_0 = 1$, $r_0 = -w(z) \in \mathcal{V}_0$, and the coupled recurrence
+
+\begin{equation}\label{eq:75}
+c_{n + 1}(z) = \mu(z) c_n(z) + \ell(\mathcal{E}_z r_n(z)), \qquad r_{n + 1}(z) = \mathcal{M}_0 r_n(z) + \mathcal{S}_z r_n(z),
+\end{equation}
+
+where $\mathcal{S}_z r = \mathcal{Q}(\mathcal{E}_z r) - \ell(\mathcal{E}_z r) w(z)$ maps $\mathcal{V}_0$ into $\mathcal{V}_0$ (using $\ell(\mathcal{M}_0 r) = \ell(r) = 0$) with operator bound $\|\mathcal{S}_z r\|_{\mathrm{Lip}} \le 6 K_{\mathrm{op}} |z| \|r\|_{\mathrm{Lip}}$. By variation of constants, $r_n(z) = \mathcal{M}_0^n r_0(z) + \sum_{j = 0}^{n - 1} \mathcal{M}_0^{n - 1 - j} \mathcal{S}_z r_j(z)$, so~\eqref{eq:66} gives $\|r_n(z)\|_{\mathrm{Lip}} \le C_0 \gamma_0^n \|r_0(z)\|_{\mathrm{Lip}} + 6 C_0 K_{\mathrm{op}} |z| \sum_{j = 0}^{n - 1} \gamma_0^{n - 1 - j} \|r_j(z)\|_{\mathrm{Lip}}$. Choosing $\theta_0 > 0$ so small that $6 C_0 K_{\mathrm{op}} \theta_0 \le (\gamma_1 - \gamma_0) / 2$ (where $\gamma_1 = (1 + \gamma_0) / 2 \in (0, 1)$), strong induction on $n$ immediately yields $\|r_n(i \theta)\|_{\mathrm{Lip}} \le C_0 C_w |\theta| \gamma_1^n$ for all $n \ge 0$, and shrinking $\theta_0$ further ensures $|\lambda_F(\theta)| \ge (1 + \gamma_1) / 2 > \gamma_1$. Then dividing the scalar recurrence in~\eqref{eq:75} by $\lambda_F(\theta)^{n + 1}$ shows that
+
+\[
+c_n(i \theta) = \lambda_F(\theta)^n \left(1 + \sum_{j = 0}^\infty \frac{\ell(\mathcal{E}_{i \theta} r_j(i \theta))}{\lambda_F(\theta)^{j + 1}}\right) - \lambda_F(\theta)^n \sum_{j = n}^\infty \frac{\ell(\mathcal{E}_{i \theta} r_j(i \theta))}{\lambda_F(\theta)^{j + 1}},
+\]
+
+with $|\ell(\mathcal{E}_{i \theta} r_j(i \theta))| \le 2 K_{\mathrm{op}} C_0 C_w |\theta|^2 \gamma_1^j$ and tail bounded by $C' |\theta|^2 \gamma_1^n$ (since $|\lambda_F(\theta)|^{n - j - 1} \le (\gamma_1 / |\lambda_F(\theta)|)^{j - n} |\lambda_F(\theta)|^{-1}$ and $|\lambda_F(\theta)| \le 1$ on $[-\theta_0, \theta_0]$). Defining
+
+\[
+\beta(\theta) = \sum_{j = 0}^\infty \frac{\ell(\mathcal{E}_{i \theta} r_j(i \theta))}{\lambda_F(\theta)^{j + 1}}, \qquad 1 + \alpha_F(\theta) = (1 + \beta(\theta)) (1 + w(i \theta)(y_0, v_0)),
+\]
+
+gives $|\beta(\theta)| = O(|\theta|^2)$, $|\alpha_F(\theta)| \le C_\alpha |\theta|$ (and $\le 1 / 4$ upon shrinking $\theta_0 \le \min(1, \pi / 2)$), and~\eqref{eq:67} by evaluating $\mathcal{M}_{i \theta}^n \mathbf{1} = c_n(i \theta) (\mathbf{1} + w(i \theta)) + r_n(i \theta)$ at $(y_0, v_0)$.
+\end{proof}
+
+\subsection{Uniform exponential contraction away from $\theta = 0$}
+
+For any word $w \in \mathcal{W}_n(y)$ and $v \in C_y$, define recursively its Markov path probability $P_0(\varepsilon, y, v) = 1$ and $P_n(w' x_n, y, v) = p(x_n, y, v) P_{n - 1}(w', x_n, T_{x_n, y}(v))$, so that $\sum_{w \in \mathcal{W}_n(y)} P_n(w, y, v) = 1$, $P_n(w, y, v) \ge p_{\min}^n$, telescoping~\eqref{eq:61} yields
+
+\begin{equation}\label{eq:76}
+P_n(w, y, v) = h(y, v)^{-1} e^{-\delta_* \tau_n(w, y, v) - u_* \chi(w)} h(e(w, y), T_w(y, v)),
+\end{equation}
+
+and iterates of $\mathcal{M}_{i \theta}$ expand as
+
+\begin{equation}\label{eq:77}
+(\mathcal{M}_{i \theta}^n f)(y, v) = \sum_{w \in \mathcal{W}_n(y)} P_n(w, y, v) e^{i \theta \chi(w)} f(e(w, y), T_w(y, v)).
+\end{equation}
+
+\begin{proposition}[Quantitative off-origin exponential decay]\label{prop:6.3}
+For every $\theta_1 \in (0, \pi / 2]$, there exist constants $C_2 > 0$ and $\gamma_2 \in (0, 1)$ such that for all $\theta \in \mathbb{R}$ with $\theta_1 \le |\theta| \le \pi / 2$ and all $n \ge 0$,
+
+\begin{equation}\label{eq:78}
+\left|(\mathcal{M}_{i \theta}^n \mathbf{1})(y_0, v_0)\right| \le C_2 \gamma_2^n.
+\end{equation}
+
+\end{proposition}
+
+\begin{proof}
+Set $M_0 = 6 L_p > 0$ and $s_0 = \sin \theta_1 \in (0, 1]$. For every $\theta \in \mathbb{R}$, $|e^{i \theta \chi(x)}| = 1$, so the Lasota--Yorke inequality~\eqref{eq:63} shows that $\mathcal{M}_{i \theta}$ preserves the cone $\mathcal{B}_0 = \{f \in C_{\mathrm{Lip}}(\mathcal{X}, \mathbb{C}) : \|f\|_\infty \le 1, \, [f]_{\mathrm{Lip}} \le M_0\}$ (since $3 L_p + \frac{1}{4} (6 L_p) = \frac{9}{2} L_p \le M_0$). Choose an integer $K_1 \ge 0$ with $M_0 \cdot 4^{-K_1} / d \le s_0 / 4$, set $N = K_1 + 2 \ge 2$, and set $\eta = \frac{1}{16} p_{\min}^N s_0^2 \in (0, 1 / 16]$.
+
+We claim that $\|\mathcal{M}_{i \theta}^N f\|_\infty \le 1 - \eta$ for every $f \in \mathcal{B}_0$ and every $\theta$ with $\theta_1 \le |\theta| \le \pi / 2$. Fix $(y, v) \in \mathcal{X}$. Construct two distinct words $w_+, w_- \in \mathcal{W}_N(y)$ of length $N = K_1 + 2$ that land in the \emph{same} terminal cap $C_{y_0}$ after the last $K_1$ identical steps $y_0^{K_1}$, while differing in character by $2$:
+
+\begin{itemize}[leftmargin=1.8em]
+\item At step $1$ (reading right to left from $y$): the two letters $a^+$ ($\chi = +1$) and $a^-$ ($\chi = -1$) are mutually inverse, so at least one is distinct from $y^{-1}$; in fact, looking at the two positive letters $\{a^+, b^+\}$ and two negative letters $\{a^-, b^-\}$, only the single letter $y^{-1}$ is forbidden from $y$, so there exist a positive letter $x_+ \in \{a^+, b^+\} \setminus \{y^{-1}\}$ ($\chi(x_+) = +1$) and a negative letter $x_- \in \{a^-, b^-\} \setminus \{y^{-1}\}$ ($\chi(x_-) = -1$).
+\item At step $2$: we transition from $x_+$ (respectively $x_-$) into $y_0 = a^+$, which requires $x_\pm \ne (a^+)^{-1} = a^-$. For $x_+ \in \{a^+, b^+\}$ this is automatic ($x_+ \ne a^-$). For $x_-$, simply choose $x_- = b^-$ whenever $y \ne b^+$ ($b^- \ne y^{-1}$ and $b^- \ne a^-$); and if $y = b^+$, replace the target cap $y_0 = a^+$ by $z_0 = b^+$ (taking $x_+ = b^+ \ne b^-$ and $x_- = a^- \ne b^-$, both of which transition admissibly into $z_0 = b^+$ since neither equals $b^-$).
+\item For the remaining $K_1$ steps, repeat $z_0 \in \{a^+, b^+\}$ (valid since $z_0 \ne z_0^{-1}$).
+\end{itemize}
+
+Thus $w_+ = z_0^{K_1 + 1} x_+$ and $w_- = z_0^{K_1 + 1} x_-$ are distinct elements of $\mathcal{W}_N(y)$ satisfying $\chi(w_+) - \chi(w_-) = \chi(x_+) - \chi(x_-) = 2$, $e(w_+, y) = e(w_-, y) = z_0$, and, by $K_1$-fold $1 / 4$-contraction~\eqref{eq:36} inside $C_{z_0}$,
+
+\[
+d_F(T_{w_+}(y, v), T_{w_-}(y, v)) \le 4^{-K_1} \cdot \frac{1}{d}.
+\]
+
+Set $\zeta_+ = e^{i \theta \chi(w_+)} f(z_0, T_{w_+}(y, v))$ and $\zeta_- = e^{i \theta \chi(w_-)} f(z_0, T_{w_-}(y, v))$, with $|\zeta_\pm| \le 1$. If either $|\zeta_+| \le 1 / 2$ or $|\zeta_-| \le 1 / 2$, say $|\zeta_+| \le 1 / 2$, then $|P_N(w_+, y, v) \zeta_+| \le \frac{1}{2} P_N(w_+, y, v) = P_N(w_+, y, v) - \frac{1}{2} P_N(w_+, y, v) \le P_N(w_+, y, v) - \eta$ (since $\frac{1}{2} p_{\min}^N > \eta$), and bounding all other summands in~\eqref{eq:77} by $P_N(w, y, v)$ gives $|(\mathcal{M}_{i \theta}^N f)(y, v)| \le 1 - \eta$. Suppose therefore that $|\zeta_+| > 1 / 2$ and $|\zeta_-| > 1 / 2$. Since $[f]_{\mathrm{Lip}} \le M_0$,
+
+\[
+|f(z_0, T_{w_+}(y, v)) - f(z_0, T_{w_-}(y, v))| \le M_0 \cdot 4^{-K_1} \cdot \frac{1}{d} \le \frac{s_0}{4}.
+\]
+
+Since $\chi(w_+) - \chi(w_-) = 2$, we have $|e^{i \theta \chi(w_+)} - e^{i \theta \chi(w_-)}| = |e^{2 i \theta} - 1| = 2 |\sin \theta| \ge 2 \sin \theta_1 = 2 s_0$ (because $\theta_1 \le |\theta| \le \pi / 2$ and $\sin$ is increasing on $[0, \pi / 2]$). Hence
+
+\[
+\begin{aligned}
+|\zeta_+ - \zeta_-| &\ge |e^{i \theta \chi(w_+)} - e^{i \theta \chi(w_-)}| \, |f(z_0, T_{w_+}(y, v))| - |f(z_0, T_{w_+}(y, v)) - f(z_0, T_{w_-}(y, v))| \\
+&\ge 2 s_0 \cdot \frac{1}{2} - \frac{s_0}{4} = \frac{3 s_0}{4} > \frac{s_0}{2}.
+\end{aligned}
+\]
+
+Apply the parallelogram identity to the midpoint: for any two complex numbers $\zeta_+, \zeta_-$ in the closed unit disk, $|\zeta_+ + \zeta_-|^2 = 2 |\zeta_+|^2 + 2 |\zeta_-|^2 - |\zeta_+ - \zeta_-|^2 \le 4 - |\zeta_+ - \zeta_-|^2$, whence $\frac{1}{2} |\zeta_+ + \zeta_-| \le (1 - |\zeta_+ - \zeta_-|^2 / 4)^{1/2} \le 1 - |\zeta_+ - \zeta_-|^2 / 8 \le 1 - s_0^2 / 32$; writing $q = p_{\min}^N \le \min(P_N(w_+, y, v), P_N(w_-, y, v))$, giving
+
+\[
+|P_N(w_+, y, v) \zeta_+ + P_N(w_-, y, v) \zeta_-| \le q |\zeta_+ + \zeta_-| + (P_N(w_+, y, v) - q) + (P_N(w_-, y, v) - q)
+\]
+
+\[
+\le P_N(w_+, y, v) + P_N(w_-, y, v) - 2 q \cdot \frac{|\zeta_+ - \zeta_-|^2}{8} \le P_N(w_+, y, v) + P_N(w_-, y, v) - \frac{9}{64} p_{\min}^N s_0^2.
+\]
+
+Since $\frac{9}{64} > \frac{1}{16}$, adding $\sum_{w \notin \{w_+, w_-\}} P_N(w, y, v)$ yields $|(\mathcal{M}_{i \theta}^N f)(y, v)| \le 1 - \eta$, proving the claim.
+
+By homogeneity and the second inequality in~\eqref{eq:63}, since $\mathbf{1} \in \mathcal{B}_0$, induction on $q \ge 0$ shows that $g_q = (1 - \eta)^{-q} \mathcal{M}_{i \theta}^{q N} \mathbf{1}$ lies in $\mathcal{B}_0$ for every $q \ge 0$ (indeed, $\mathcal{M}_{i \theta}^N g_q$ has $\|\cdot\|_\infty \le 1 - \eta$, while iterating~\eqref{eq:63} keeps $[\mathcal{M}_{i \theta}^N g_q]_{\mathrm{Lip}} \le M_0$; specifically, since $N \ge 2$ and $1 - \eta \ge 15 / 16$, two applications of~\eqref{eq:63} reduce $[g_q]_{\mathrm{Lip}} \le M_0 = 6 L_p$ to $3 L_p + \frac{3}{4} L_p + \frac{1}{16} (6 L_p) = \frac{33}{8} L_p \le \frac{45}{8} L_p = \frac{15}{16} M_0$, and every subsequent application preserves $[\cdot]_{\mathrm{Lip}} \le \frac{45}{8} L_p \le (1 - \eta) M_0$ since $3 L_p + \frac{1}{4} \cdot \frac{45}{8} L_p = \frac{141}{32} L_p < \frac{45}{8} L_p$). Thus $\|\mathcal{M}_{i \theta}^{q N} \mathbf{1}\|_\infty \le (1 - \eta)^q$ for all $q \ge 0$. For arbitrary $n = q N + r$ ($0 \le r < N$), contraction $\|\mathcal{M}_{i \theta}\|_\infty \le 1$ gives $\|\mathcal{M}_{i \theta}^n \mathbf{1}\|_\infty \le (1 - \eta)^q \le (1 - \eta)^{-1} \gamma_2^n$ with $\gamma_2 = (1 - \eta)^{1 / N} \in (0, 1)$ and $C_2 = (1 - \eta)^{-1}$.
+\end{proof}
+
+\subsection{Half-period Fourier identity, seven-interval estimate, and proof of Theorem~\ref{thm:1.1}}
+
+\begin{lemma}[Even-character half-period Fourier orthogonality]\label{lem:6.4}
+For every even integer $m = 2 r \in 2 \mathbb{Z}$,
+
+\begin{equation}\label{eq:79}
+\int_{-\pi / 2}^{\pi / 2} \mathrm{Re}(e^{i m \theta}) \, d\theta = \int_{-\pi / 2}^{\pi / 2} \cos(m \theta) \, d\theta = \begin{cases}
+\pi & \text{if } m = 0, \\
+0 & \text{if } m \ne 0.
+\end{cases}
+\end{equation}
+
+\end{lemma}
+
+\begin{proof}
+If $m = 0$, the integrand is $1$ and the integral equals $\pi / 2 - (-\pi / 2) = \pi$. If $m = 2 r \ne 0$, the fundamental theorem of calculus gives $m^{-1} (\sin(r \pi) - \sin(-r \pi)) = 0$ since $\sin(r \pi) = 0$ for every $r \in \mathbb{Z}$.
+\end{proof}
+
+\begin{theorem}[Divergence of the Poincar\'e series on the unimodular normal subgroup $N$]\label{thm:6.5}
+For every $d \ge 3$ and $(\delta_*, u_*)$ as in Proposition~\ref{prop:5.4}, with $t_* = u_* / \delta_*$ and $N = N_{t_*} = \Gamma_{t_*} \cap \mathrm{SL}_d(\mathbb{R})$, one has
+
+\begin{equation}\label{eq:80}
+\mathcal{P}_N(\delta_*) = \infty.
+\end{equation}
+
+\end{theorem}
+
+\begin{proof}
+Let $\theta_0, \sigma^2, C_\alpha, C_{\mathrm{err}}, \gamma_1, \lambda_F, \alpha_F$ be given by Proposition~\ref{prop:6.2}, set $\theta_1 = \min(\theta_0, (2 \sigma^2)^{-1/2}) \in (0, \pi / 2]$, and let $C_2, \gamma_2 \in (0, 1)$ be given by Proposition~\ref{prop:6.3} applied to $\theta_1$. For each integer $k \ge 0$, define the continuous even function
+
+\begin{equation}\label{eq:81}
+F_k(\theta) = \mathrm{Re}\left((\mathcal{M}_{i \theta}^{2 k} \mathbf{1})(y_0, v_0)\right) = \sum_{w \in \mathcal{W}_{2 k}(y_0)} P_{2 k}(w, y_0, v_0) \cos(\chi(w) \theta) \qquad (\theta \in \mathbb{R}),
+\end{equation}
+
+using~\eqref{eq:77}. Since $\chi(x) \in \{-1, 1\}$ is odd for every $x \in \mathcal{A}$, every word $w \in \mathcal{W}_{2 k}(y_0)$ has even character value $\chi(w) \in 2 \mathbb{Z}$. Integrating~\eqref{eq:81} termwise over $[-\pi / 2, \pi / 2]$ via Lemma~\ref{lem:6.4} and substituting~\eqref{eq:76} together with $h(y_0, v_0) = 1$, $h \le H$, and $\chi(w) = 0$ on the surviving terms yields
+
+\begin{equation}\label{eq:82}
+\int_{-\pi / 2}^{\pi / 2} F_k(\theta) \, d\theta = \pi \sum_{w \in \mathcal{W}_{2 k}(y_0), \, \chi(w) = 0} P_{2 k}(w, y_0, v_0) \le \pi H \sum_{w \in \mathcal{W}_{2 k}(y_0), \, \chi(w) = 0} e^{-\delta_* \tau_{2 k}(w, y_0, v_0)}.
+\end{equation}
+
+Define the explicit positive parameters
+
+\[
+a_{\mathrm{in}} = \frac{1}{\sqrt{10 \sigma^2 + 1}}, \quad c_g = \frac{3}{2} \sigma^2, \quad A_{\mathrm{mid}} = \max\left(a_{\mathrm{in}} + 1, \, \frac{20}{c_g a_{\mathrm{in}}}\right), \quad C_{\mathrm{mid}} = 2 C_\alpha A_{\mathrm{mid}}^3 + C_\alpha A_{\mathrm{mid}}.
+\]
+
+For every $k \ge 1$ large enough that $A_{\mathrm{mid}} / \sqrt{k} \le \theta_1$ and $\frac{5}{4} \sigma^2 (A_{\mathrm{mid}} / \sqrt{k})^2 \le 1 / 2$, we establish pointwise lower bounds on $F_k(\theta)$ across four regimes covering $[-\pi / 2, \pi / 2]$:
+
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em]
+\item \emph{Gaussian core $|\theta| \le a_{\mathrm{in}} / \sqrt{k}$:} By Proposition~\ref{prop:6.2}(1), $\mathrm{Re}\,\lambda_F(\theta) \ge 1 - \frac{5}{4} \sigma^2 \theta^2 \ge 1 - \frac{5}{4} \sigma^2 a_{\mathrm{in}}^2 / k \ge 1 - 1 / (8 k) > 0$, so Bernoulli's inequality gives $(\mathrm{Re}\,\lambda_F(\theta))^{2 k} \ge 1 - 2 k / (8 k) = 3 / 4$, while $|\lambda_F(\theta)| \le 1 - \frac{3}{4} \sigma^2 \theta^2 \le 1$ (since $\sigma^2 \theta^2 \le 1 / 2$ on $[-\theta_1, \theta_1]$) and $|\mathrm{Im}\,\lambda_F(\theta)| \le \frac{1}{4} \sigma^2 \theta^2 \le 1 / (40 k)$. Using $|z_1^n - z_2^n| \le n |z_1 - z_2|$ for $|z_1|, |z_2| \le 1$ gives $|\lambda_F(\theta)^{2 k} - (\mathrm{Re}\,\lambda_F(\theta))^{2 k}| \le 2 k |\mathrm{Im}\,\lambda_F(\theta)| \le 1 / 20$, so $\mathrm{Re}(\lambda_F(\theta)^{2 k}) \ge 3 / 4 - 1 / 20 = 7 / 10$ and $|\mathrm{Im}(\lambda_F(\theta)^{2 k})| \le 1 / 20$. Combining with $|\alpha_F(\theta)| \le 1 / 4$ gives $\mathrm{Re}(\lambda_F(\theta)^{2 k} (1 + \alpha_F(\theta))) \ge \frac{7}{10} \cdot \frac{3}{4} - \frac{1}{20} \cdot \frac{1}{4} = \frac{41}{80} > \frac{1}{2}$, and~\eqref{eq:67} yields $F_k(\theta) \ge \frac{1}{2} - C_{\mathrm{err}} \gamma_1^{2 k}$.
+
+\item \emph{Intermediate shoulder $|\theta| \le A_{\mathrm{mid}} / \sqrt{k}$:} Here $\mathrm{Re}\,\lambda_F(\theta) \ge 1 - \frac{5}{4} \sigma^2 (A_{\mathrm{mid}} / \sqrt{k})^2 \ge 1 / 2 > 0$, so $(\mathrm{Re}\,\lambda_F(\theta))^{2 k} > 0$, while Proposition~\ref{prop:6.2}(2) yields $|\lambda_F(\theta)^{2 k} - (\mathrm{Re}\,\lambda_F(\theta))^{2 k}| \le 2 k C_\alpha |\theta|^3 \le 2 C_\alpha A_{\mathrm{mid}}^3 / \sqrt{k}$, and therefore $\mathrm{Re}(\lambda_F(\theta)^{2 k}) \ge -2 C_\alpha A_{\mathrm{mid}}^3 / \sqrt{k}$. Also $|\lambda_F(\theta)^{2 k} \alpha_F(\theta)| \le C_\alpha |\theta| \le C_\alpha A_{\mathrm{mid}} / \sqrt{k}$ by Proposition~\ref{prop:6.2}(3). Together with~\eqref{eq:67}, this gives $F_k(\theta) \ge -C_{\mathrm{mid}} / \sqrt{k} - C_{\mathrm{err}} \gamma_1^{2 k}$.
+
+\item \emph{Sub-Gaussian tail $A_{\mathrm{mid}} / \sqrt{k} \le |\theta| \le \theta_1$:} From $|\lambda_F(\theta)| \le 1 - \frac{3}{4} \sigma^2 \theta^2 \le e^{-(3 / 4) \sigma^2 \theta^2}$, raising to the $2 k$-th power and using $e^{-x} \le 1 / x$ for $x = \frac{3}{2} \sigma^2 k \theta^2 = c_g k \theta^2 > 0$ (since $e^x \ge 1 + x > x$) gives $|\lambda_F(\theta)|^{2 k} \le (c_g k \theta^2)^{-1}$. Since $|1 + \alpha_F(\theta)| \le 5 / 4$,~\eqref{eq:67} yields $F_k(\theta) \ge -\frac{5}{4} (c_g k \theta^2)^{-1} - C_{\mathrm{err}} \gamma_1^{2 k}$.
+
+\item \emph{Peripheral region $\theta_1 \le |\theta| \le \pi / 2$:} Proposition~\ref{prop:6.3} directly gives $F_k(\theta) \ge -C_2 \gamma_2^{2 k}$.
+\end{enumerate}
+
+Split $[-\pi / 2, \pi / 2]$ into the seven adjacent subintervals delimited by $-\pi / 2 < -\theta_1 \le -r_2 < -r_1 < r_1 < r_2 \le \theta_1 \le \pi / 2$, where $r_1 = a_{\mathrm{in}} / \sqrt{k}$ and $r_2 = A_{\mathrm{mid}} / \sqrt{k}$. Using evenness of $F_k$ and the elementary integral $\int_{r_2}^{\theta_1} \theta^{-2} \, d\theta = r_2^{-1} - \theta_1^{-1} \le r_2^{-1} = \sqrt{k} / A_{\mathrm{mid}}$, we sum the four lower bounds:
+
+\begin{itemize}[leftmargin=1.8em]
+\item on $[-r_1, r_1]$: contribution at least $\frac{1}{2} (2 r_1) = a_{\mathrm{in}} / \sqrt{k}$, minus $2 r_1 C_{\mathrm{err}} \gamma_1^{2 k}$;
+\item on $[-r_2, -r_1] \cup [r_1, r_2]$: loss at most $2 (r_2 - r_1) (C_{\mathrm{mid}} / \sqrt{k}) \le (2 A_{\mathrm{mid}} C_{\mathrm{mid}} / \sqrt{k}) / \sqrt{k} \le \frac{1}{4} a_{\mathrm{in}} / \sqrt{k}$ for $k$ large, plus $2 (r_2 - r_1) C_{\mathrm{err}} \gamma_1^{2 k}$;
+\item on $[-\theta_1, -r_2] \cup [r_2, \theta_1]$: since $A_{\mathrm{mid}} \ge 20 / (c_g a_{\mathrm{in}})$, the main loss is at most $2 \cdot \frac{5}{4} (c_g k)^{-1} (\sqrt{k} / A_{\mathrm{mid}}) = \frac{5}{2} (c_g A_{\mathrm{mid}})^{-1} k^{-1/2} \le \frac{1}{8} a_{\mathrm{in}} k^{-1/2}$, plus $2 (\theta_1 - r_2) C_{\mathrm{err}} \gamma_1^{2 k}$ (note that the three $C_{\mathrm{err}}$-terms telescope cleanly to $2 \theta_1 C_{\mathrm{err}} \gamma_1^{2 k} \le \frac{1}{8} a_{\mathrm{in}} / \sqrt{k}$ for $k$ large since $\sqrt{k} \gamma_1^{2 k} \to 0$);
+\item on $[-\pi / 2, -\theta_1] \cup [\theta_1, \pi / 2]$: loss at most $2 (\pi / 2 - \theta_1) C_2 \gamma_2^{2 k} \le \pi C_2 \gamma_2^{2 k} \le \frac{1}{8} a_{\mathrm{in}} / \sqrt{k}$ for $k$ large since $\sqrt{k} \gamma_2^{2 k} \to 0$.
+\end{itemize}
+
+Therefore, there exists an integer $K_* \ge 1$ such that for every $k \ge K_*$,
+
+\begin{equation}\label{eq:83}
+\int_{-\pi / 2}^{\pi / 2} F_k(\theta) \, d\theta \ge \left(1 - \frac{1}{4} - \frac{1}{8} - \frac{1}{8} - \frac{1}{8}\right) \frac{a_{\mathrm{in}}}{\sqrt{k}} = \frac{3 a_{\mathrm{in}}}{8 \sqrt{k}} \ge \frac{a_{\mathrm{in}}}{4 \sqrt{k}}.
+\end{equation}
+
+Combining~\eqref{eq:82},~\eqref{eq:83}, and the Frobenius-norm upper bound~\eqref{eq:44} (with $\chi(w) = 0$ and $\delta_* > 0$) yields, for every $k \ge K_*$,
+
+\begin{equation}\label{eq:84}
+\sum_{w \in \mathcal{W}_{2 k}(y_0), \, \chi(w) = 0} \|g_{t_*}(w)\|_F^{-\delta_*} \ge \frac{c_*}{\sqrt{k}}, \qquad c_* = \frac{a_{\mathrm{in}} (4 d^{3 / 2})^{-\delta_*}}{4 \pi H} > 0.
+\end{equation}
+
+By Proposition~\ref{prop:4.2}(3)--(4), since $t_* \ne 0$, the map $(k, w) \mapsto g_{t_*}(w)$ injects $\bigsqcup_{k = K_*}^\infty \{w \in \mathcal{W}_{2 k}(y_0) : \chi(w) = 0\}$ into $N$. Summing~\eqref{eq:84} over $K_* \le k < K_* + M$ for arbitrary $M \ge 1$ and using $\sum_{k = K_*}^{K_* + M - 1} k^{-1/2} \ge M (K_* + M)^{-1/2} \to \infty$ as $M \to \infty$ gives $\mathcal{P}_N(\delta_*) = \infty$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:1.1}]
+Let $d \ge 3$. Choose $(\delta_*, u_*)$ with $\delta_* > 0$ and $u_* < 0$ by Proposition~\ref{prop:5.4}, set $t_* = u_* / \delta_* < 0$ (in particular $t_* \ne 0$), and define $\Gamma = \Gamma_{t_*} < \mathrm{GL}_d(\mathbb{R})$ and $N = N_{t_*} = \Gamma \cap \mathrm{SL}_d(\mathbb{R})$ as in Definition~\ref{def:3.5}.
+
+\begin{itemize}[leftmargin=1.8em]
+\item By Proposition~\ref{prop:3.6} and Proposition~\ref{prop:4.2}(4), $N$ is a normal subgroup of $\Gamma$ with $\det(n) = 1$ for all $n \in N$, $\Gamma / N \cong \mathbb{Z}$, and $N$ is not Zariski dense in $\mathrm{GL}_d(\mathbb{R})$.
+\item By Proposition~\ref{prop:3.11}, $\Gamma$ is Zariski dense in $\mathrm{GL}_d(\mathbb{R})$ and $N$ is Zariski dense in $\mathrm{SL}_d(\mathbb{R})$.
+\item By Proposition~\ref{prop:5.5}, $\mathcal{C}(\Gamma)$ is nonempty and $\delta(\Gamma) = \delta_* > 0$.
+\item By Proposition~\ref{prop:4.2}(3) and Theorem~\ref{thm:1.2}(a), $\Gamma \cong F_2$ and $\Gamma$ is discrete in $\mathrm{GL}_d(\mathbb{R})$.
+\item By Theorem~\ref{thm:6.5}, $\mathcal{P}_N(\delta(\Gamma)) = \mathcal{P}_N(\delta_*) = \infty$. Since $N \subseteq \Gamma$ and all summands of $\mathcal{P}_\Gamma(\delta_*)$ are nonnegative, monotonicity gives $\mathcal{P}_\Gamma(\delta(\Gamma)) \ge \mathcal{P}_N(\delta(\Gamma)) = \infty$, and for every $s > \delta(\Gamma)$, $\mathcal{P}_N(s) \le \mathcal{P}_\Gamma(s) < \infty$, so $\delta(N) = \delta(\Gamma)$.
+\end{itemize}
+
+Finally, setting $d = 3$ and regarding the subgroup $N$ as a subsemigroup of $\mathrm{GL}_3(\mathbb{R})$ contained in $\Gamma$, all hypotheses of Zestylemonzi's question~\cite{Zes21} are satisfied, while $N$ is not Zariski dense in $\mathrm{GL}_3(\mathbb{R})$.
+\end{proof}
+
+\section{Explicit Quantitative Parameters in Small Dimensions}
+
+Because $e^{-3 \mu_d} = (4 d)^{-300 d}$ is astronomically small (already for $d = 3$, $\mu_3 = 300 \ln 12 \approx 745.471995$ gives $e^{-3 \mu_3} = 12^{-900} < 10^{-971}$), the transfer operator $\mathcal{L}_{s, u}$ agrees to more than $970$ decimal digits with the exact $4 \times 4$ rank-one transition matrix
+
+\begin{equation}\label{eq:85}
+(L_{s, u}^{(0)})_{y, x} = \mathbf{1}_{x \ne y^{-1}} \, e^{-s \mu_d a(x) - u \chi(x)} \, |\langle c_x, c_y \rangle|^{-s} \qquad (x, y \in \mathcal{A}).
+\end{equation}
+
+By~\eqref{eq:31}, for every $y \in \mathcal{A}$ the three admissible couplings $|\langle c_x, c_y \rangle|$ ($x \ne y^{-1}$) are a permutation of $\{1, 1 - 2 / d, 2 / d\}$. Hence at the exact balancing tilt $u_* = -\frac{1}{2} \delta_* \mu_d (a_+ - a_-)$, every row of $L_{\delta_*, u_*}^{(0)}$ has the identical sum, yielding the closed-form implicit equation
+
+\begin{equation}\label{eq:86}
+e^{-\delta_* \mu_d (a_+ + a_-) / 2} \left(1 + \left(1 - \frac{2}{d}\right)^{-\delta_*} + \left(\frac{2}{d}\right)^{-\delta_*}\right) = 1, \qquad t_* = -\frac{\mu_d (a_+ - a_-)}{2},
+\end{equation}
+
+accurate to within $O(e^{-3 \mu_d}) < 10^{-970}$ (and with normalized Markov transition probabilities summing to $1$ with cohomological variance $\sigma^2 = 1 + O(\delta_*)$, because the steps $\chi(x_r) \in \{-1, 1\}$ form an almost-symmetric three-branch non-backtracking walk in which any step from a letter $y$ chooses the same sign $\chi(y)$ with probability $\approx 2 / 3$ and the opposite sign $-\chi(y)$ with probability $\approx 1 / 3$, giving asymptotic variance $\frac{1 + 1 / 3}{1 - 1 / 3} \cdot \frac{1}{2} = 1$ per step, that is, $\mathrm{Var}(\chi(w)) \sim 2 |w|$ and $\lambda_F(\theta) = 1 - \sigma^2 \theta^2 + O(|\theta|^3)$ with $\sigma^2 \approx 1$). Table~\ref{tab:params} lists the resulting numerical parameters of our canonical family across $d \in \{3, 4, 5, 6, 8\}$, where $\delta_0 = \delta(\Gamma_0) > \delta_*$ denotes the critical exponent of the untwisted unimodular group $\Gamma_0 < \mathrm{SL}_d(\mathbb{R})$. As $d \to \infty$, $a_+ / a_- \to 43 / 24$, $\frac{1}{2} \delta_* \mu_d (a_+ + a_-) \to \ln 3$, $u_* \to -\frac{19}{67} \ln 3 \approx -0.311547$, and $\lambda(\delta_*, 0) \to 1.093825$.
+
+\begin{table}[htbp]
+\centering
+\caption{Canonical counterexample parameters across representative dimensions $d \ge 3$.}\label{tab:params}
+\footnotesize
+\setlength{\tabcolsep}{3.6pt}
+\begin{tabular}{@{}cccccccc@{}}
+\toprule
+$d$ & $(a_+, a_-)$ & $\mu_d$ & $\delta_* = \delta(\Gamma_{t_*})$ & $u_*$ & $t_* = u_*/\delta_*$ & $\lambda(\delta_*, 0)$ & $\delta_0 = \delta(\Gamma_0)$ \\
+\midrule
+$3$ & $(21, 12)$ & $745.472$ & $8.931962 \times 10^{-5}$ & $-0.299634$ & $-3354.62$ & $1.086975$ & $9.726282 \times 10^{-5}$ \\
+$4$ & $(64, 36)$ & $1109.035$ & $1.981220 \times 10^{-5}$ & $-0.307614$ & $-15526.50$ & $1.091536$ & $2.167803 \times 10^{-5}$ \\
+$5$ & $(193, 108)$ & $1497.866$ & $4.873443 \times 10^{-6}$ & $-0.310240$ & $-63659.31$ & $1.093061$ & $5.341022 \times 10^{-6}$ \\
+$6$ & $(580, 324)$ & $1906.832$ & $1.274658 \times 10^{-6}$ & $-0.311112$ & $-244074.53$ & $1.093570$ & $1.397709 \times 10^{-6}$ \\
+$8$ & $(5224, 2916)$ & $2772.589$ & $9.735642 \times 10^{-8}$ & $-0.311498$ & $-3199567.39$ & $1.093797$ & $1.067805 \times 10^{-7}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For the canonical three-dimensional counterexample ($d = 3$), we have explicitly
+
+\[
+v_3 = (21, -9, -12), \qquad \mu_3 = 300 \ln 12, \qquad R_3 = \frac{1}{3} \begin{pmatrix} 1 & 2 & -2 \\ -2 & -1 & -2 \\ -2 & 2 & 1 \end{pmatrix} \in \mathrm{SO}_3(\mathbb{R}),
+\]
+
+with $A_{t_*} = e^{t_*} \mathrm{diag}(12^{6300}, 12^{-2700}, 12^{-3600})$ and $B_{t_*} = e^{t_*} R_3 \, \mathrm{diag}(12^{6300}, 12^{-2700}, 12^{-3600}) \, R_3^{\mathsf{T}}$, $\mu_3 \delta_* \approx 0.06658528$, and $\sigma^2 \approx 1.000013$. Writing $W_{2 k}$ for the set of all $4 \cdot 3^{2 k - 1}$ reduced words of even length $2 k$ in $\mathcal{A}^*$, $W_{2 k}^0 = \{w \in W_{2 k} : \chi(w) = 0\}$ for its unimodular subset indexing $N$, and $S_{2 k}(\Gamma_{t_*})$ and $S_{2 k}(N)$ for the rank-one critical slice sums $\sum_w \exp(-\delta_* (\mu_3 \sum_{r = 1}^{2 k} a(x_r) + \sum_{r = 1}^{2 k - 1} \ln |\langle c_{x_r}, c_{x_{r + 1}} \rangle| + t_* \chi(w)))$ over $W_{2 k}$ and $W_{2 k}^0$ respectively (which match the exact leading cocycle slice sums to within $10^{-960}$), Table~\ref{tab:slices} displays the monotone convergence of $\sqrt{k} \, S_{2 k}(N)$ to the local-central-limit constant $0.531896 \approx \frac{4}{3 \sqrt{2 \pi}} \approx 0.531923$, illustrating directly the harmonic-root divergence $\mathcal{P}_N(\delta_*) = \sum_{k \ge 1} c k^{-1/2} = \infty$.
+
+\begin{table}[htbp]
+\centering
+\caption{Even-length critical slice sums at $d = 3$ and convergence of $\sqrt{k}\,S_{2k}(N)$ to $0.531896$.}\label{tab:slices}
+\small
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+$2k$ & $|W_{2k}|$ & $|W_{2k}^0|$ & $S_{2k}(\Gamma_{t_*})$ & $S_{2k}(N)$ & $\sqrt{k}\,S_{2k}(N)$ \\
+\midrule
+$2$ & $12$ & $4$ & $1.333274$ & $0.444421$ & $0.444421$ \\
+$4$ & $108$ & $28$ & $1.333274$ & $0.345661$ & $0.488838$ \\
+$6$ & $972$ & $212$ & $1.333274$ & $0.290794$ & $0.503670$ \\
+$8$ & $8748$ & $1676$ & $1.333274$ & $0.255436$ & $0.510871$ \\
+$10$ & $78732$ & $13604$ & $1.333274$ & $0.230373$ & $0.515130$ \\
+$20$ & $4 \cdot 3^{19}$ & $5.773 \times 10^{8}$ & $1.333274$ & $0.165562$ & $0.523553$ \\
+$50$ & $4 \cdot 3^{49}$ & $7.590 \times 10^{22}$ & $1.333274$ & $0.105713$ & $0.528567$ \\
+$100$ & $4 \cdot 3^{99}$ & $3.865 \times 10^{46}$ & $1.333274$ & $0.074986$ & $0.530232$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Public definitions and exported theorems in \texttt{Mathoverflow393324.lean} (namespace \texttt{Mathoverflow393324}).}\label{tab:lean}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Lean declaration (line) & Mathematical content \\
+\midrule
+\leandecl{frobNorm}{43} & Eq.~\eqref{eq:1}: Frobenius norm $\|g\|_F$ on $\mathrm{GL}_d(\mathbb{R})$ \\
+\leandecl{poincareSeries}{47} & Eq.~\eqref{eq:2}: Poincar\'e series $\mathcal{P}_S(s) \in [0, \infty]$ \\
+\leandecl{convergenceSet}{52} & Eq.~\eqref{eq:3}: convergence set $\mathcal{C}(S)$ \\
+\leandecl{convergenceAbscissa}{56} & Eq.~\eqref{eq:3}: abscissa $\delta(S) = \inf \mathcal{C}(S)$ \\
+\leandecl{IsZariskiDense}{62} & Sec.~1.1: Zariski density of $S \subseteq \mathrm{GL}_d(\mathbb{R})$ \\
+\leandecl{finite\ub frobNorm\ub ball}{238} & Theorem~\ref{thm:1.2}(a): finiteness of $\{g \in \Gamma : \|g\|_F \le R\}$ \\
+\leandecl{convergenceAbscissa\ub nonneg}{273} & Theorem~\ref{thm:1.2}(a): $\delta(\Gamma) \ge 0$ for $d \ge 1$ \\
+\leandecl{discreteTopology\ub of\ub isZariskiDense}{281} & Theorem~\ref{thm:1.2}(a): discreteness of $\Gamma$ in $\mathrm{GL}_d(\mathbb{R})$ \\
+\leandecl{mathoverflow\ub 393324\ub of\ub le\ub one}{310} & Theorem~\ref{thm:1.2}(b): affirmative answer for $d \le 1$ \\
+\leandecl{isZariskiDense\ub iff\ub subgroup\ub closure}{407} & Theorem~\ref{thm:1.2}(c): subsemigroup vs.\ $\langle N \rangle$ density \\
+\leandecl{normal\ub zariskiClosure\ub conj\ub invariant}{497} & Theorem~\ref{thm:1.2}(d): $\mathrm{GL}_d(\mathbb{R})$-conjugation invariance \\
+\leandecl{frobNorm\ub inv\ub dim\ub two}{576} & Theorem~\ref{thm:1.3}(a): $\|h^{-1}\|_F = |\det(h)|^{-1}\|h\|_F$ ($d = 2$) \\
+\leandecl{expScaleGL}{597} & Sec.~1.2: central scalar twist $e^t h \in \mathrm{GL}_d(\mathbb{R})$ \\
+\leandecl{dim\ub two\ub scalar\ub twist\ub poincareSeries\ub le}{618} & Theorem~\ref{thm:1.3}(b): $\mathcal{P}_{\Gamma_0}(s) \le \mathcal{P}_{\Gamma_t}(s)$ ($d = 2$) \\
+\leandecl{exists\ub counterexample\ub of\ub three\ub le}{8516} & Theorem~\ref{thm:1.1}: counterexamples $N \trianglelefteq \Gamma$ for $d \ge 3$ \\
+\leandecl{not\ub mathoverflow\ub 393324}{8562} & Theorem~\ref{thm:1.1}: disproof of Question~393324 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{thebibliography}{12}
+
+\bibitem{Ben97}
+Yves Benoist, \emph{Propri\'et\'es asymptotiques des groupes lin\'eaires},
+Geom.\ Funct.\ Anal.\ \textbf{7} (1997), no.~1, 1--47,
+\url{https://doi.org/10.1007/PL00001613}.
+
+\bibitem{Bir57}
+Garrett Birkhoff, \emph{Extensions of Jentzsch's theorem},
+Trans.\ Amer.\ Math.\ Soc.\ \textbf{85} (1957), no.~1, 219--227,
+\url{https://doi.org/10.2307/1992971}.
+
+\bibitem{Bro85}
+Robert Brooks, \emph{The bottom of the spectrum of a Riemannian covering},
+J.\ Reine Angew.\ Math.\ \textbf{357} (1985), 101--114,
+\url{https://doi.org/10.1515/crll.1985.357.101}.
+
+\bibitem{BLLO23}
+Marc Burger, Or Landesberg, Minju Lee, and Hee Oh,
+\emph{The Hopf--Tsuji--Sullivan dichotomy in higher rank and applications to Anosov subgroups},
+J.\ Mod.\ Dyn.\ \textbf{19} (2023), 301--330,
+\url{https://doi.org/10.3934/jmd.2023008}.
+
+\bibitem{DOT26}
+Subhadip Dey, Hee Oh, and Konstantinos Tsouvalas,
+\emph{Directional growth of coamenable normal subgroups: counterexamples and rigidity},
+preprint (2026), arXiv:2606.01459,
+\url{https://arxiv.org/abs/2606.01459}.
+
+\bibitem{DS16}
+Rhiannon Dougall and Richard Sharp,
+\emph{Amenability, critical exponents of subgroups and growth of closed geodesics},
+Math.\ Ann.\ \textbf{365} (2016), no.~3--4, 1359--1377,
+\url{https://doi.org/10.1007/s00208-015-1338-1}.
+
+\bibitem{Qui02}
+Jean-Fran\c{c}ois Quint,
+\emph{Divergence exponentielle des sous-groupes discrets en rang sup\'erieur},
+Comment.\ Math.\ Helv.\ \textbf{77} (2002), no.~3, 563--608,
+\url{https://doi.org/10.1007/s00014-002-8352-0}.
+
+\bibitem{Ree81}
+Mary Rees,
+\emph{Checking ergodicity of some geodesic flows with infinite Gibbs measure},
+Ergodic Theory Dynam.\ Systems \textbf{1} (1981), no.~1, 107--133,
+\url{https://doi.org/10.1017/S0143385700001206}.
+
+\bibitem{Rob05}
+Thomas Roblin,
+\emph{Un th\'eor\`eme de Fatou pour les densit\'es conformes avec applications aux rev\^etements galoisiens en courbure n\'egative},
+Israel J.\ Math.\ \textbf{147} (2005), 333--357,
+\url{https://doi.org/10.1007/BF02785371}.
+
+\bibitem{Sam14}
+Andr\'es Sambarino,
+\emph{Quantitative properties of convex representations},
+Comment.\ Math.\ Helv.\ \textbf{89} (2014), no.~2, 443--488,
+\url{https://doi.org/10.4171/CMH/324}.
+
+\bibitem{Sha93}
+Richard Sharp,
+\emph{Closed orbits in homology classes for Anosov flows},
+Ergodic Theory Dynam.\ Systems \textbf{13} (1993), no.~2, 387--408,
+\url{https://doi.org/10.1017/S0143385700007434}.
+
+\bibitem{Zes21}
+Zestylemonzi,
+\emph{Zariski density for certain subsemigroups},
+MathOverflow question 393324, May 20, 2021 (revised July 9, 2021),
+\url{https://mathoverflow.net/questions/393324}.
+
+\end{thebibliography}
+
+\end{document}

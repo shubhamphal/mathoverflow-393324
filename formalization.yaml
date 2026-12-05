@@ -1,0 +1,250 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Poincare Series of Proper Zariski-Closed Normal Subgroups in General Linear Groups (MathOverflow 393324)"
+  description: >-
+    Complete, self-contained Lean 4 negative resolution of MathOverflow question
+    393324 ("Zariski density for certain subsemigroups", posed by Zestylemonzi
+    on May 20, 2021 and revised on July 9, 2021), together with the companion
+    AMS LaTeX paper in paper/mathoverflow_393324.tex. For every integer d >= 3,
+    we construct an explicit discrete two-generator free Zariski-dense subgroup
+    Gamma of GL(d, R) whose Frobenius-norm Poincare series sum_{g in Gamma}
+    ||g||_F^{-s} has nonempty convergence set, strictly positive finite abscissa
+    of convergence delta(Gamma), and diverges at s = delta(Gamma), together with
+    the normal subgroup N = Gamma cap SL(d, R) (satisfying det(n) = 1 for all
+    n in N, hence not Zariski dense in GL(d, R)) whose Poincare series also
+    diverges at s = delta(Gamma). The construction applies an explicitly tuned
+    negative central scalar twist A_t = exp(t) A_0, B_t = exp(t) B_0 to a
+    proximal unimodular Schottky group with asymmetric trace-zero integer
+    weights and signed Householder conjugation, using Birkhoff Hilbert-metric
+    contraction for a two-parameter Ruelle transfer operator, first-principles
+    analytic Schur spectral perturbation and half-period Fourier inversion for a
+    c / sqrt(k) unimodular even-slice lower bound, and Lie-Trotter plus shifted
+    Vandermonde root extraction for Zariski density. We also prove finiteness of
+    Frobenius-norm balls, nonnegativity of the abscissa, and discreteness for
+    d >= 1, the affirmative answer for d <= 1, Zariski-closure invariance for
+    subsemigroups and normal subgroups, and the d = 2 Frobenius-norm inversion
+    symmetry and scalar-twist obstruction.
+  authors:
+    - "Shubham Milind Phal"
+    - "Gemini (Google DeepMind)"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Shubham Milind Phal"
+
+classification:
+  arxiv: ["math.GR", "math.DS"]
+  msc2020: ["20H20", "22E40", "37D35", "15A60", "20E05", "37C30"]
+
+sources:
+  - title: "Poincare Series of Proper Zariski-Closed Normal Subgroups in General Linear Groups"
+    authors:
+      - "Shubham Milind Phal"
+      - "Gemini (Google DeepMind)"
+    type: "original-proof"
+    location: "paper/mathoverflow_393324.tex"
+    relationship: "other"
+    note: "Original negative resolution of MathOverflow question 393324 via an explicit all-(d >= 3) central scalar twist of an asymmetric proximal unimodular Schottky group, two-parameter Ruelle transfer-operator Birkhoff contraction, vanishing-drift local central limit theorem with positive cohomological variance on the unimodular normal subgroup N = Gamma cap SL(d, R), Lie-Trotter and shifted-Vandermonde Zariski density, affirmative resolution for d <= 1, Zariski-closure invariance for subsemigroups and normal subgroups, and the d = 2 scalar-twist obstruction; all ten main theorems are proved completely in Mathoverflow393324.lean."
+  - title: "Zariski density for certain subsemigroups"
+    authors:
+      - "Zestylemonzi"
+    type: "web"
+    location: "https://mathoverflow.net/questions/393324"
+    relationship: "background"
+    note: "Original open problem posed on MathOverflow on May 20, 2021 (revised July 9, 2021), asking whether every subsemigroup N of a Zariski-dense subgroup Gamma of GL(d, R) whose Poincare series diverges at the finite abscissa of convergence delta(Gamma) (where the Poincare series of Gamma also diverges) must be Zariski dense in GL(d, R)."
+  - title: "Proprietes asymptotiques des groupes lineaires"
+    authors:
+      - "Yves Benoist"
+    type: "paper"
+    location: "https://doi.org/10.1007/PL00001613"
+    relationship: "background"
+    note: "Asymptotic cones, Jordan projections, and Zariski closures of discrete subsemigroups of reductive linear groups (Geom. Funct. Anal. 7 (1997), no. 1, 1-47)."
+  - title: "Extensions of Jentzsch's theorem"
+    authors:
+      - "Garrett Birkhoff"
+    type: "paper"
+    location: "https://doi.org/10.2307/1992971"
+    relationship: "background"
+    note: "Projective Hilbert-metric contraction principle for positive linear operators on cones (Trans. Amer. Math. Soc. 85 (1957), no. 1, 219-227)."
+  - title: "The bottom of the spectrum of a Riemannian covering"
+    authors:
+      - "Robert Brooks"
+    type: "paper"
+    location: "https://doi.org/10.1515/crll.1985.357.101"
+    relationship: "background"
+    note: "Amenability and spectral/critical-exponent behavior of normal coverings (J. Reine Angew. Math. 357 (1985), 101-114)."
+  - title: "The Hopf-Tsuji-Sullivan dichotomy in higher rank and applications to Anosov subgroups"
+    authors:
+      - "Marc Burger"
+      - "Or Landesberg"
+      - "Minju Lee"
+      - "Hee Oh"
+    type: "paper"
+    location: "https://doi.org/10.3934/jmd.2023008"
+    relationship: "background"
+    note: "Higher-rank directional Poincare series and applications to normal subgroups of Anosov subgroups (J. Mod. Dyn. 19 (2023), 301-330)."
+  - title: "Directional growth of coamenable normal subgroups: counterexamples and rigidity"
+    authors:
+      - "Subhadip Dey"
+      - "Hee Oh"
+      - "Konstantinos Tsouvalas"
+    type: "preprint"
+    location: "https://arxiv.org/abs/2606.01459"
+    relationship: "background"
+    note: "Directional growth indicators of coamenable normal subgroups in semisimple Lie groups (arXiv:2606.01459, 2026)."
+  - title: "Amenability, critical exponents of subgroups and growth of closed geodesics"
+    authors:
+      - "Rhiannon Dougall"
+      - "Richard Sharp"
+    type: "paper"
+    location: "https://doi.org/10.1007/s00208-015-1338-1"
+    relationship: "background"
+    note: "Coamenability criterion for equality of critical exponents of normal subgroups (Math. Ann. 365 (2016), no. 3-4, 1359-1377)."
+  - title: "Divergence exponentielle des sous-groupes discrets en rang superieur"
+    authors:
+      - "Jean-Francois Quint"
+    type: "paper"
+    location: "https://doi.org/10.1007/s00014-002-8352-0"
+    relationship: "background"
+    note: "Growth indicators and critical exponents of Zariski-dense discrete subgroups in higher rank (Comment. Math. Helv. 77 (2002), no. 3, 563-608)."
+  - title: "Checking ergodicity of some geodesic flows with infinite Gibbs measure"
+    authors:
+      - "Mary Rees"
+    type: "paper"
+    location: "https://doi.org/10.1017/S0143385700001206"
+    relationship: "background"
+    note: "Critical-exponent Poincare-series divergence for Z- and Z^2-covers of hyperbolic manifolds (Ergodic Theory Dynam. Systems 1 (1981), no. 1, 107-133)."
+  - title: "Un theoreme de Fatou pour les densites conformes avec applications aux revetements galoisiens en courbure negative"
+    authors:
+      - "Thomas Roblin"
+    type: "paper"
+    location: "https://doi.org/10.1007/BF02785371"
+    relationship: "background"
+    note: "Conformal densities and critical exponents of normal subgroups in negative curvature (Israel J. Math. 147 (2005), 333-357)."
+  - title: "Quantitative properties of convex representations"
+    authors:
+      - "Andres Sambarino"
+    type: "paper"
+    location: "https://doi.org/10.4171/CMH/324"
+    relationship: "background"
+    note: "Thermodynamic formalism and counting asymptotics for projective and linear representations (Comment. Math. Helv. 89 (2014), no. 2, 443-488)."
+  - title: "Closed orbits in homology classes for Anosov flows"
+    authors:
+      - "Richard Sharp"
+    type: "paper"
+    location: "https://doi.org/10.1017/S0143385700007434"
+    relationship: "background"
+    note: "Twisted Ruelle transfer operators and local central limit asymptotics along homology classes (Ergodic Theory Dynam. Systems 13 (1993), no. 2, 387-408)."
+
+toolchain:
+  lean: "leanprover/lean4:v4.35.0-rc2"
+  build_system: "lake"
+  dependencies:
+    - name: "mathlib"
+      version: "v4.35.0-rc2"
+
+declarations:
+  main:
+    - "Mathoverflow393324.finite_frobNorm_ball"
+    - "Mathoverflow393324.convergenceAbscissa_nonneg"
+    - "Mathoverflow393324.discreteTopology_of_isZariskiDense"
+    - "Mathoverflow393324.mathoverflow_393324_of_le_one"
+    - "Mathoverflow393324.isZariskiDense_iff_subgroup_closure"
+    - "Mathoverflow393324.normal_zariskiClosure_conj_invariant"
+    - "Mathoverflow393324.frobNorm_inv_dim_two"
+    - "Mathoverflow393324.dim_two_scalar_twist_poincareSeries_le"
+    - "Mathoverflow393324.exists_counterexample_of_three_le"
+    - "Mathoverflow393324.not_mathoverflow_393324"
+  definitions:
+    - "Mathoverflow393324.frobNorm"
+    - "Mathoverflow393324.poincareSeries"
+    - "Mathoverflow393324.convergenceSet"
+    - "Mathoverflow393324.convergenceAbscissa"
+    - "Mathoverflow393324.IsZariskiDense"
+    - "Mathoverflow393324.expScaleGL"
+
+status:
+  completeness: "complete"
+  scope: >-
+    Complete formalization in Mathoverflow393324.lean without sorry, custom
+    axioms, decide tactic, native_decide, or heartbeat overrides of all ten
+    exported main theorems and all six public Frobenius-norm, Poincare-series,
+    abscissa, Zariski-density, and scalar-twist definitions, relying only on
+    nine standard Mathlib modules.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini"]
+      framework: "Google DeepMind multi-agent proving harness"
+      tool_setup: "Gemini multi-agent system performing mathematical proof discovery, Lean 4 formalization, independent referee and comparator verification, and companion AMS LaTeX paper authoring."
+      cost:
+        wall_time: "approximately 180 minutes end-to-end"
+        spend_usd: "not tracked"
+        hardware: "cloud compute"
+      prompting_notes: "Problem sourced from MathOverflow question 393324 (Zestylemonzi, May 2021); formalized completely from matrix exponentials, Vandermonde determinants, elementary transvections, free-group ping-pong, Birkhoff cone contraction, Banach-space spectral perturbation, and Fourier integrals without sorry, decide tactic, native_decide, heartbeat overrides, or custom axioms, and audited independently."
+  spend_usd: "not tracked"
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Shubham Milind Phal"
+  notes: "Verified via the Lean 4 kernel and comparator across all ten exported theorems (zero sorry, zero decide tactic or native_decide, zero maxHeartbeats overrides, strictly standard axioms propext, Classical.choice, and Quot.sound), verbatim fidelity audit against MathOverflow question 393324, independent Python numerical verification of all quantitative Schottky critical-exponent parameters for d in {3, 4, 5, 6, 8} and even-slice local-central-limit convergence at d = 3, and programmatic alignment audit against paper/mathoverflow_393324.tex."
+
+alignment:
+  namespace: "Mathoverflow393324"
+  statements:
+    - source: "Theorem 1.2(a) (paper/mathoverflow_393324.tex); finiteness of Frobenius-norm balls in Zariski-dense subgroups"
+      lean: "Mathoverflow393324.finite_frobNorm_ball"
+      module: "Mathoverflow393324"
+      status: "proved"
+      note: "Proves {g in Gamma | frobNorm g <= R} is finite for every R in R whenever d >= 1, Gamma <= GL(d, R) is Zariski dense, and convergenceSet Gamma is nonempty."
+    - source: "Theorem 1.2(a) (paper/mathoverflow_393324.tex); nonnegativity of the abscissa of convergence"
+      lean: "Mathoverflow393324.convergenceAbscissa_nonneg"
+      module: "Mathoverflow393324"
+      status: "proved"
+      note: "Proves 0 <= convergenceAbscissa Gamma for every d >= 1 and every Zariski-dense subgroup Gamma <= GL(d, R)."
+    - source: "Theorem 1.2(a) (paper/mathoverflow_393324.tex); discreteness of Zariski-dense subgroups with finite Poincare exponent"
+      lean: "Mathoverflow393324.discreteTopology_of_isZariskiDense"
+      module: "Mathoverflow393324"
+      status: "proved"
+      note: "Proves DiscreteTopology Gamma in the subspace topology from GL(d, R) for every d >= 1 and Zariski-dense Gamma <= GL(d, R) with nonempty convergenceSet."
+    - source: "Theorem 1.2(b) (paper/mathoverflow_393324.tex); unconditional affirmative resolution for d <= 1"
+      lean: "Mathoverflow393324.mathoverflow_393324_of_le_one"
+      module: "Mathoverflow393324"
+      status: "proved"
+      note: "Proves that for d <= 1, any subsemigroup N of GL(d, R) with divergent Poincare series at convergenceAbscissa Gamma is Zariski dense in GL(d, R)."
+    - source: "Theorem 1.2(c) (paper/mathoverflow_393324.tex); equivalence of Zariski density for a subsemigroup and its generated subgroup"
+      lean: "Mathoverflow393324.isZariskiDense_iff_subgroup_closure"
+      module: "Mathoverflow393324"
+      status: "proved"
+      note: "Proves IsZariskiDense N <-> IsZariskiDense (Subgroup.closure N) for every nonempty subsemigroup N of GL(d, R)."
+    - source: "Theorem 1.2(d) (paper/mathoverflow_393324.tex); GL(d, R)-conjugation invariance of the vanishing ideal of a normal subgroup"
+      lean: "Mathoverflow393324.normal_zariskiClosure_conj_invariant"
+      module: "Mathoverflow393324"
+      status: "proved"
+      note: "Proves via homogeneous adjugate clearing that every polynomial vanishing on a normal subgroup N of a Zariski-dense subgroup Gamma <= GL(d, R) vanishes on g * n * g^{-1} for all g in GL(d, R) and n in N."
+    - source: "Theorem 1.3(a) (paper/mathoverflow_393324.tex); two-dimensional Frobenius-norm inversion identity"
+      lean: "Mathoverflow393324.frobNorm_inv_dim_two"
+      module: "Mathoverflow393324"
+      status: "proved"
+      note: "Proves frobNorm h^{-1} = |det h|^{-1} * frobNorm h for every h in GL(2, R)."
+    - source: "Theorem 1.3(b) (paper/mathoverflow_393324.tex); two-dimensional central scalar-twist Poincare-series obstruction"
+      lean: "Mathoverflow393324.dim_two_scalar_twist_poincareSeries_le"
+      module: "Mathoverflow393324"
+      status: "proved"
+      note: "Proves poincareSeries Gamma_0 s <= poincareSeries Gamma_t s for every s > 0 and every injective scalar character twist Gamma_t = {expScaleGL (t * chi h) h | h in Gamma_0} of a subgroup Gamma_0 <= GL(2, R) with |det h| = 1."
+    - source: "Theorem 1.1 (paper/mathoverflow_393324.tex); counterexamples in every dimension d >= 3"
+      lean: "Mathoverflow393324.exists_counterexample_of_three_le"
+      module: "Mathoverflow393324"
+      status: "proved"
+      note: "Constructs for every d >= 3 a discrete two-generator free Zariski-dense subgroup Gamma <= GL(d, R) with nonempty convergenceSet, 0 < convergenceAbscissa Gamma, and divergent Poincare series at its abscissa, together with a normal subgroup N <= Gamma cap SL(d, R) whose Poincare series also diverges at convergenceAbscissa Gamma while N is not Zariski dense in GL(d, R)."
+    - source: "Corollary of Theorem 1.1 (paper/mathoverflow_393324.tex); negative resolution of MathOverflow question 393324"
+      lean: "Mathoverflow393324.not_mathoverflow_393324"
+      module: "Mathoverflow393324"
+      status: "proved"
+      note: "Refutes Zestylemonzi's conjecture (MathOverflow 393324) by specializing exists_counterexample_of_three_le to d = 3 and viewing the normal subgroup N as a subsemigroup of Gamma."
